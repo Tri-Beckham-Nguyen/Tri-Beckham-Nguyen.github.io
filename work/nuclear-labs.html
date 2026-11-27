@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTMFD repair and maintenance · Tri Nguyen</title>
+<meta name="description" content="Diagnosed and repaired the lab&#x27;s centrifugally tensioned metastable fluid detectors (CTMFDs). In spring 2026, four of six broken AC units were restored and verified.">
+<meta property="og:title" content="CTMFD repair and maintenance · Tri Nguyen"><meta property="og:description" content="Diagnosed and repaired the lab&#x27;s centrifugally tensioned metastable fluid detectors (CTMFDs). In spring 2026, four of six broken AC units were restored and verified."><meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0d10'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23d9a35b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23e9e6df'/%3E%3C/svg%3E"><link rel="icon" type="image/png" sizes="48x48" href="../favicon.png">
+<meta property="og:image" content="https://tri-beckham-nguyen.github.io/assets/img/social/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Tri Nguyen: engineering portfolio"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://tri-beckham-nguyen.github.io/assets/img/social/preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=f59cbe7b">
+<script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="../index.html">Tri Nguyen</a><nav aria-label="Primary"><a href="../index.html#about">About</a><a href="../index.html#work">Work</a><a href="../domains/fun-facts.html">Fun facts</a><a href="../index.html#contact">Contact</a></nav></header>
+<main id="main">
+<div class="wrap">
+<header class="cs-head"><a class="mono crumb" href="../domains/research.html">← 03 Research</a>
+<h1>CTMFD repair and maintenance</h1><p class="lede">Diagnosed and repaired the lab&#x27;s centrifugally tensioned metastable fluid detectors (CTMFDs). In spring 2026, four of six broken AC units were restored and verified.</p>
+<div class="cs-meta mono"><div>Year<b>2025–</b></div><div>Role<b>Test/Maintenance Engineer, Purdue Nuclear Laboratories (Prof. Rusi Taleyarkhan)</b></div><div>Tools<b>Oscilloscope · hand soldering · PCB assembly · optical sensors</b></div></div></header>
+<section class="cs-body"><div class="text reveal"><p>Maintained and troubleshot centrifugally and acoustically tensioned metastable fluid detectors (CTMFDs and ATMFDs), used to detect stray neutrons from special nuclear materials.</p><p>In spring 2026 I took on the broken AC CTMFDs. I isolated each fault with an oscilloscope, probing the signals into and out of every subsystem. The motor-side signals were consistent; the PCB side was not, even after replacing wiring, sensors and connectors.</p><p>Every unit I repaired needed a new controller PCB, hand-soldered from a blank board with new off-the-shelf components. I designed a replacement speed-sensor PCB (Ver 3) to replace the old layout, and built four sensors with it, one needed, three as spares.</p><p>One approach did not work: reusing components from the failed boards. It cost about a month, and I documented it so the next person skips it. Once the process matured, each repair took one to one and a half weeks.</p><p>I also found that the units misbehave on the lab&#x27;s regular wall outlets but run cleanly on the closet outlet or a generator. It is worth checking the outlet before blaming a repair. For the future, I recommended a Raspberry Pi 5 for data acquisition and control.</p></div><aside class="spec" aria-label="Specifications"><div class=""><span>Units restored</span><span>4 of 6 broken AC CTMFDs</span></div><div class=""><span>Fault isolation</span><span>Oscilloscope, subsystem by subsystem</span></div><div class=""><span>Controller PCBs</span><span>Rebuilt from blanks, hand-soldered</span></div><div class=""><span>Speed sensor PCB</span><span>Ver 3, my layout</span></div><div class=""><span>Speed sensors built</span><span>4 (1 needed, 3 spares)</span></div><div class=""><span>Repair time</span><span>1–1.5 weeks each, once mature</span></div><div class=""><span>Recommended upgrade</span><span>Raspberry Pi 5 DAQ and control</span></div></aside></section>
+<section class="figs" aria-label="Figures"><figure class="reveal dark"><img src="../assets/img/research/ctmfd_control_enclosure.webp" alt="CTMFD control enclosure with a rebuilt PCB" loading="lazy" decoding="async"><figcaption class="mono">Fig. 1: CTMFD control enclosure with a rebuilt PCB</figcaption></figure><figure class="reveal dark"><img src="../assets/img/research/ctmfd_unit_on_base.webp" alt="A CTMFD unit with its control enclosure" loading="lazy" decoding="async"><figcaption class="mono">Fig. 2: A CTMFD unit with its control enclosure</figcaption></figure><figure class="reveal wide"><img src="../assets/img/research/ctmfd_speed_sensor_pcb_v3.svg" alt="Speed sensor board, Ver 3: my PCB layout, designed to replace the lab&#x27;s old one" loading="lazy" decoding="async"><figcaption class="mono">Fig. 3: Speed sensor board, Ver 3: my PCB layout, designed to replace the lab&#x27;s old one</figcaption></figure></section>
+<section class="open-items reveal"><h2 class="mono" style="margin-bottom:8px">Open items</h2><ul><li>Two of the six AC units were not finished this semester.</li><li>The DC variants have not been assessed yet.</li><li>Why the original PCBs failed is still unknown; aged traces are a guess, not a finding.</li></ul></section>
+<p class="mono source">Source: Spring 2026 semester report, CTMFD repair and maintenance.</p>
+<nav class="pager" aria-label="More work"><a href="mycobotic.html"><span class="mono">← Previous</span><span>Mycobotic: bio-powered robot</span></a><a href="octa-drone.html"><span class="mono">Next →</span><span>ARIES octa-rotor drone</span></a></nav>
+</div>
+</main>
+<div class="wrap"><footer><span class="q">“Anything under 100% is 50/50.” — Either a very determined engineer or a high roller</span><span class="mono">© 2026 Tri Nguyen · No trackers</span></footer></div>
+<script type="module" src="../assets/js/site.js?v=dd96fab9"></script>
+<script type="module">import { autoMount } from "../assets/js/model-viewer.js?v=4a12bad6"; autoMount();</script>
+</body>
+</html>

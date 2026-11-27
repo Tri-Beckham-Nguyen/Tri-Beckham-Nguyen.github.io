@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadcopter frame · Tri Nguyen</title>
+<meta name="description" content="A 450 mm X-frame for 10-inch props and a 500 g camera payload, at 1.978 kg. Twelve of twelve requirements met on the current meshes; the arm FE still needs a converged mesh.">
+<meta property="og:title" content="Quadcopter frame · Tri Nguyen"><meta property="og:description" content="A 450 mm X-frame for 10-inch props and a 500 g camera payload, at 1.978 kg. Twelve of twelve requirements met on the current meshes; the arm FE still needs a converged mesh."><meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0d10'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23d9a35b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23e9e6df'/%3E%3C/svg%3E"><link rel="icon" type="image/png" sizes="48x48" href="../favicon.png">
+<meta property="og:image" content="https://tri-beckham-nguyen.github.io/assets/img/social/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Tri Nguyen: engineering portfolio"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://tri-beckham-nguyen.github.io/assets/img/social/preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=f59cbe7b">
+<script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="../index.html">Tri Nguyen</a><nav aria-label="Primary"><a href="../index.html#about">About</a><a href="../index.html#work">Work</a><a href="../domains/fun-facts.html">Fun facts</a><a href="../index.html#contact">Contact</a></nav></header>
+<main id="main">
+<section class="cs-hero glb" aria-label="Interactive 3D model of the Quadcopter frame"><img class="poster" src="../assets/img/quad/quad_iso.webp" alt="Studio render of the quadcopter: X-frame, twisted props, motors, battery and gimbal pod" decoding="async"><canvas data-glb="quadcopter" data-base="../" data-opts='{"fitMargin": 0.75}' aria-label="Interactive 3D model of the Quadcopter frame. Drag to orbit, scroll to zoom."></canvas><div class="v-tools mono"><button type="button" data-v="ghost" aria-pressed="false">Ghost housing</button><button type="button" data-v="explode" aria-pressed="false">Exploded</button><button type="button" data-v="reset">Reset view</button></div><span class="mono hint">Drag to orbit</span><span class="mono" data-status>Studio render</span><span class="badge mono on-banner">Original design · made with LEO</span></section>
+<div class="wrap">
+<header class="cs-head"><a class="mono crumb" href="../domains/cad.html">← 01 CAD &amp; simulation</a>
+<h1>Quadcopter frame</h1><p class="lede">A 450 mm X-frame for 10-inch props and a 500 g camera payload, at 1.978 kg. Twelve of twelve requirements met on the current meshes; the arm FE still needs a converged mesh.</p><p class="credit">Original design — not a downloaded model. Built in Siemens NX through LEO.</p>
+<div class="cs-meta mono"><div>Year<b>2026</b></div><div>Role<b>Built by my LEO CAD pipeline</b></div><div>Tools<b>Siemens NX · NX Open · Gmsh · CalculiX</b></div></div></header>
+<section class="cs-body"><div class="text reveal"><p>Laid out a 450 mm X-configuration frame: two 2 mm carbon plates on aluminium standoffs, four clamped carbon tube arms, aluminium motor mounts and a 4S battery under the bottom plate.</p><p>Checked thrust-to-weight at 2.12 and ran static FE on the arms and the bottom plate under the camera load. The arm FE has not yet converged under mesh refinement, so its result is listed as open.</p></div><aside class="spec" aria-label="Specifications"><div class=""><span>Wheelbase</span><span>450 mm</span></div><div class=""><span>Props</span><span>10 in, two-blade</span></div><div class=""><span>Payload</span><span>500 g camera</span></div><div class=""><span>Requirements</span><span>12 of 12 met on the current meshes (arm FE not yet converged)</span></div><div class=""><span>Mass</span><span>1.978 kg</span></div><div class=""><span>Thrust / weight</span><span>2.12</span></div><div class="open"><span>Arm FE</span><span>margin over 10x; mesh not yet converged</span></div><div class=""><span>Arm tip deflection</span><span>0.29 mm (same unconverged mesh)</span></div></aside></section>
+<section class="figs" aria-label="Figures"><figure class="reveal dark"><img src="../assets/img/quad/quad_iso.webp" alt="Studio render of the NX model: 450 mm X-frame, twisted props, motors, battery and gimbal pod" loading="lazy" decoding="async"><figcaption class="mono">Fig. 1: Studio render of the NX model: 450 mm X-frame, twisted props, motors, battery and gimbal pod</figcaption></figure><figure class="reveal "><img src="../assets/img/quad/quad_exploded.webp" alt="Exploded view: props, motors, mounts, arms, plates, battery and gimbal pod" loading="lazy" decoding="async"><figcaption class="mono">Fig. 2: Exploded view: props, motors, mounts, arms, plates, battery and gimbal pod</figcaption></figure><figure class="reveal "><img src="../assets/img/quad/plate_bottom_static_vm.png" alt="Bottom plate von Mises under the camera load" loading="lazy" decoding="async"><figcaption class="mono">Fig. 3: Bottom plate von Mises under the camera load</figcaption></figure><figure class="reveal "><img src="../assets/img/quad/arm_static_vm.png" alt="Arm tube von Mises (mesh not yet converged)" loading="lazy" decoding="async"><figcaption class="mono">Fig. 4: Arm tube von Mises (mesh not yet converged)</figcaption></figure></section>
+<section class="open-items reveal"><h2 class="mono" style="margin-bottom:8px">Open items</h2><ul><li>Arm static FE: rerun at a converged mesh before its result counts.</li></ul></section>
+<p class="mono source">Source: Design review, quadcopter job, 25 Nov 2026.</p>
+<nav class="pager" aria-label="More work"><a href="gearbox.html"><span class="mono">← Previous</span><span>Two-stage gearbox</span></a><a href="fsae-front-end.html"><span class="mono">Next →</span><span>Double-wishbone corner &amp; steering</span></a></nav>
+</div>
+</main>
+<div class="wrap"><footer><span class="q">“Anything under 100% is 50/50.” — Either a very determined engineer or a high roller</span><span class="mono">© 2026 Tri Nguyen · No trackers</span></footer></div>
+<script type="module" src="../assets/js/site.js?v=dd96fab9"></script>
+<script type="module">import { autoMount } from "../assets/js/model-viewer.js?v=4a12bad6"; autoMount();</script>
+</body>
+</html>

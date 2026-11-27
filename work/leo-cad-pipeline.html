@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEO: AI-driven CAD pipeline · Tri Nguyen</title>
+<meta name="description" content="Software I built that turns a design request into Siemens NX parts and assemblies, then meshes, solves and checks them and writes a design review.">
+<meta property="og:title" content="LEO: AI-driven CAD pipeline · Tri Nguyen"><meta property="og:description" content="Software I built that turns a design request into Siemens NX parts and assemblies, then meshes, solves and checks them and writes a design review."><meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0d10'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23d9a35b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23e9e6df'/%3E%3C/svg%3E"><link rel="icon" type="image/png" sizes="48x48" href="../favicon.png">
+<meta property="og:image" content="https://tri-beckham-nguyen.github.io/assets/img/social/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Tri Nguyen: engineering portfolio"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://tri-beckham-nguyen.github.io/assets/img/social/preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=f59cbe7b">
+<script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="../index.html">Tri Nguyen</a><nav aria-label="Primary"><a href="../index.html#about">About</a><a href="../index.html#work">Work</a><a href="../domains/fun-facts.html">Fun facts</a><a href="../index.html#contact">Contact</a></nav></header>
+<main id="main">
+<div class="wrap">
+<header class="cs-head"><a class="mono crumb" href="../domains/ai.html">← 05 AI for engineering</a>
+<h1>LEO: AI-driven CAD pipeline</h1><p class="lede">Software I built that turns a design request into Siemens NX parts and assemblies, then meshes, solves and checks them and writes a design review.</p><p class="credit">Original design — not a downloaded model. Built in Siemens NX through LEO.</p>
+<div class="cs-meta mono"><div>Year<b>2026</b></div><div>Role<b>Built the pipeline</b></div><div>Tools<b>Python · Siemens NX Open · Gmsh · CalculiX · NX Motion</b></div></div></header>
+<section class="gallery reveal" aria-label="What the pipeline produced"><h2 class="mono grp-h">What the pipeline produced</h2><div class="gal"><a class="gal-item" href="../work/turbofan.html"><img src="../assets/img/renders/hero_turbofan.webp" alt="First project: the two-spool turbofan" loading="lazy" decoding="async"><span class="mono">First project: the two-spool turbofan (ongoing) →</span></a><a class="gal-item" href="../work/gearbox.html"><img src="../assets/img/gearbox/gearbox_iso.webp" alt="Two-stage gearbox" loading="lazy" decoding="async"><span class="mono">Two-stage gearbox →</span></a><a class="gal-item" href="../work/fsae-front-end.html"><img src="../assets/img/renders/cs_fsae_corner.webp" alt="Double-wishbone corner &amp; steering" loading="lazy" decoding="async"><span class="mono">Double-wishbone corner &amp; steering →</span></a><a class="gal-item" href="../work/quadcopter.html"><img src="../assets/img/quad/quad_iso.webp" alt="Quadcopter frame" loading="lazy" decoding="async"><span class="mono">Quadcopter frame →</span></a></div></section>
+<section class="cs-body"><div class="text reveal"><p>A design request and a parameter file go in. NX Open code builds the parts and assemblies, Gmsh and CalculiX mesh and solve them, NX Motion runs the mechanisms, and a design review is written at the end.</p><p>Each design is checked before it counts: hand checks, a connectivity check that every part is joined and nothing interferes, and drawing checks.</p><p>The turbofan was the first project run through the pipeline; building and validating it is what launched LEO-CAD. The gearbox, quadcopter frame and FSAE corner were then built by it.</p></div></section>
+<p class="mono source">Source: LEO README and design pipeline; the design reviews linked above.</p>
+<nav class="pager" aria-label="More work"><a href="leo.html"><span class="mono">← Previous</span><span>LEO: engineering assistant</span></a><a href="robotic-arm.html"><span class="mono">Next →</span><span>3D-printed robotic arm</span></a></nav>
+</div>
+</main>
+<div class="wrap"><footer><span class="q">“Anything under 100% is 50/50.” — Either a very determined engineer or a high roller</span><span class="mono">© 2026 Tri Nguyen · No trackers</span></footer></div>
+<script type="module" src="../assets/js/site.js?v=dd96fab9"></script>
+<script type="module">import { autoMount } from "../assets/js/model-viewer.js?v=4a12bad6"; autoMount();</script>
+</body>
+</html>

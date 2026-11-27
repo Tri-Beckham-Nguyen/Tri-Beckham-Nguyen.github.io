@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEO: engineering assistant · Tri Nguyen</title>
+<meta name="description" content="An engineering assistant that runs Siemens NX and FEA for me, built from scratch in Python. It also keeps memory across sessions, sees the screen and takes voice input.">
+<meta property="og:title" content="LEO: engineering assistant · Tri Nguyen"><meta property="og:description" content="An engineering assistant that runs Siemens NX and FEA for me, built from scratch in Python. It also keeps memory across sessions, sees the screen and takes voice input."><meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0d10'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23d9a35b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23e9e6df'/%3E%3C/svg%3E"><link rel="icon" type="image/png" sizes="48x48" href="../favicon.png">
+<meta property="og:image" content="https://tri-beckham-nguyen.github.io/assets/img/social/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Tri Nguyen: engineering portfolio"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://tri-beckham-nguyen.github.io/assets/img/social/preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=f59cbe7b">
+<script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="../index.html">Tri Nguyen</a><nav aria-label="Primary"><a href="../index.html#about">About</a><a href="../index.html#work">Work</a><a href="../domains/fun-facts.html">Fun facts</a><a href="../index.html#contact">Contact</a></nav></header>
+<main id="main">
+<div class="wrap">
+<header class="cs-head"><a class="mono crumb" href="../domains/ai.html">← 05 AI for engineering</a>
+<h1>LEO: engineering assistant</h1><p class="lede">An engineering assistant that runs Siemens NX and FEA for me, built from scratch in Python. It also keeps memory across sessions, sees the screen and takes voice input.</p>
+<div class="cs-meta mono"><div>Year<b>2026</b></div><div>Role<b>Sole developer</b></div><div>Tools<b>Python · Anthropic API · Ollama · customtkinter · three.js · Siemens NX Open · Gmsh · CalculiX</b></div></div></header>
+<section class="cs-body"><div class="text reveal"><p>Built LEO to take the repetitive work out of design. A part described in plain words becomes a filled-in NX template; all seven templates are proven in NX. A Live view replays what NX builds, meshes and solves, step by step.</p><p>It also runs as a desktop assistant. It greets me with the day&#x27;s agenda, watches for deadlines and new grades, sees the screen, takes voice input, controls the desktop after a confirmation step and remembers across sessions.</p><p>Split the brain in two. Private messages are answered by a local Ollama model on the PC; only messages marked &quot;cloud allowed&quot; go to Claude through the Anthropic API.</p><p>Added a per-action approval gate: LEO shows the exact code or step before it runs. Edits to its own source are backed up and can be reverted.</p></div><aside class="spec" aria-label="Specifications"><div class=""><span>Language</span><span>Python</span></div><div class=""><span>Models</span><span>Ollama (local) · Claude (cloud, opt-in)</span></div><div class=""><span>Interfaces</span><span>Desktop app · local web front end</span></div><div class=""><span>CAD</span><span>Siemens NX via NX Open · Gmsh · CalculiX</span></div><div class=""><span>Safety</span><span>Per-action approval · backups and revert</span></div></aside></section>
+<section class="figs" aria-label="Figures"><figure class="reveal dark"><img src="../assets/img/leo/home_orbs.png" alt="Home: each orb is a set of tools" loading="lazy" decoding="async"><figcaption class="mono">Fig. 1: Home: each orb is a set of tools</figcaption></figure><figure class="reveal dark"><img src="../assets/img/leo/live_view_fan_mesh.png" alt="Live view: the turbofan fan blade mesh during an FE solve" loading="lazy" decoding="async"><figcaption class="mono">Fig. 2: Live view: the turbofan fan blade mesh during an FE solve</figcaption></figure><figure class="reveal dark"><img src="../assets/img/leo/workbench_gearbox_exploded.png" alt="Workbench: the gearbox, exploded" loading="lazy" decoding="async"><figcaption class="mono">Fig. 3: Workbench: the gearbox, exploded</figcaption></figure></section>
+<section class="panel reveal"><h2>How AI helped build the CAD on this site</h2><p>The gearbox, quadcopter frame and FSAE corner were built by LEO&#x27;s scripted NX pipeline: NX Open code builds the parts and assemblies from a parameter file, Gmsh and CalculiX mesh and solve them, NX Motion runs the mechanisms, and a design review is written at the end. AI agents (Claude) working through the pipeline wrote and ran the NX Open code.</p><p>The turbofan was the first project run through it, with me as design lead.</p><p><a class="inline" href="../work/leo-cad-pipeline.html">LEO: AI-driven CAD pipeline →</a></p></section>
+<p class="mono source">Source: LEO README and FEATURES (features marked &quot;Working&quot; only).</p>
+<nav class="pager" aria-label="More work"><a href="octa-drone.html"><span class="mono">← Previous</span><span>ARIES octa-rotor drone</span></a><a href="leo-cad-pipeline.html"><span class="mono">Next →</span><span>LEO: AI-driven CAD pipeline</span></a></nav>
+</div>
+</main>
+<div class="wrap"><footer><span class="q">“Anything under 100% is 50/50.” — Either a very determined engineer or a high roller</span><span class="mono">© 2026 Tri Nguyen · No trackers</span></footer></div>
+<script type="module" src="../assets/js/site.js?v=dd96fab9"></script>
+<script type="module">import { autoMount } from "../assets/js/model-viewer.js?v=4a12bad6"; autoMount();</script>
+</body>
+</html>
