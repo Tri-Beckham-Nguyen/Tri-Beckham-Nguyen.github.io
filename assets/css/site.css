@@ -336,6 +336,7 @@ footer .q { font: italic 300 18px var(--serif); color: var(--ink2); }
 @media (max-width: 1000px) { .gal { grid-template-columns: 1fr 1fr; } }
 
 /* v15: live GLB viewer (poster first, toolbar appears once the model is ready) */
+.card-cap { margin: 6px 0 0; color: var(--mute); font-size: 11px; line-height: 1.5; text-transform: none; letter-spacing: 0; }
 /* v20: every live model sits on the turbofan's dark stage (Tri, 26 Nov 2026); the v19 light plate is retired.
    Dark parts are made readable in the viewer (LOOK.dark in model-viewer.js), not by a light backdrop. */
 .cs-hero.glb .poster { padding: 40px var(--pad); }
