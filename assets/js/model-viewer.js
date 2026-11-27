@@ -28,6 +28,7 @@ export const LOOK = {
   // Material classes by GLB material name, first match wins (Tri, 27 Nov 2026: the turbofan's darker metallic greys,
   // with materials still separating). Colours are sRGB. Unnamed metals fall back by brightness (aluminium if bright).
   metals: [
+    { name: 'tungsten heavy alloy', match: /tungsten|wolfram|densimet|inermet|heavy[\s_-]?alloy|\bw[\s_-]?ni(?:fe|cu)?\b/i, color: 0x5f6369, roughness: 0.36 },
     { name: 'aluminium', match: /alumin|\bal[\s_-]?\d|^m_al|6061|7075|5052|a356|\b2014\b/i, color: 0x9ba1a8, roughness: 0.42 },
     { name: 'steel', match: /steel|4130|4140|4340|maraging|stainless|\bss[\s_-]?\d|zinc/i, color: 0x858d96, roughness: 0.34 },
     { name: 'titanium', match: /titan|ti-6al/i, color: 0x8a8780, roughness: 0.36 },

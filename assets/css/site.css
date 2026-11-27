@@ -124,7 +124,7 @@ footer .q { font: italic 300 18px var(--serif); color: var(--ink2); }
 .figs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; padding: 8px 0 56px; }
 .figs figure { background: var(--plate); border-radius: 3px; padding: 12px; }
 .figs figure.wide { grid-column: 1 / -1; }
-.figs figure.dark { background: #000; padding: 0; overflow: hidden; }
+.figs figure.dark { background: radial-gradient(60% 60% at 50% 45%, #1b1f25, #0b0d10 72%); padding: 0; overflow: hidden; }
 .figs img { width: 100%; height: auto; }
 .figs figcaption { color: #5d6066; margin-top: 10px; }
 .figs figure.dark figcaption { padding: 0 12px 12px; color: var(--mute); }
@@ -322,8 +322,8 @@ footer .q { font: italic 300 18px var(--serif); color: var(--ink2); }
 .grp-note { color: var(--ink2); max-width: 68ch; margin-bottom: 8px; }
 .fu-tag { display: inline-block; padding: 1px 7px; margin-right: 6px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); }
 
-/* v12: case-study photos are never cropped: tall ones letterbox on black instead of losing heads or hardware. */
-.figs figure.dark img { object-fit: contain; object-position: 50% 50%; background: #000; }
+/* v12: case-study photos are never cropped: tall ones letterbox on the dark stage (v21, was black) instead of losing heads or hardware. */
+.figs figure.dark img { object-fit: contain; object-position: 50% 50%; background: transparent; }
 
 /* v14b: pipeline gallery and the home Fun facts section */
 .ff-teaser { padding: 48px 0; border-top: 1px solid var(--rule); }
