@@ -272,21 +272,31 @@ export async function mountModel(canvas, opts) {
   // fitAspect: below this width/height ratio, pull the camera back so the
   // model still fits horizontally (portrait phones, narrow panes).
   // Camera distance that fits a sphere of radius r in whichever field of view is tighter.
-  const fitLen = (r) => {
+  const fitLen = (r, margin = o.fitMargin || 0.78) => {
     const v = THREE.MathUtils.degToRad(camera.fov) / 2, hh = Math.atan(Math.tan(v) * camera.aspect);
-    return r / Math.sin(Math.min(v, hh)) * (o.fitMargin || 0.78);
+    return r / Math.sin(Math.min(v, hh)) * margin;
   };
+  // Camera for frame k (0 assembled, 1 exploded), for every viewer. Fitted models: the frame's centre and fit distance.
+  // Unfitted presets (the turbofan) keep their own close starting crop, then ease to the whole exploded sphere, fitted
+  // with no margin so the full exploded length stays in view at any orbit (its 9.5 m stack would otherwise leave the
+  // frame as auto-rotate swings it across the screen); the target moves with the frame centre.
+  const startTarget = controls.target.clone();
+  const freeLen = () => radius * o.distance * (o.fitAspect ? Math.max(1, o.fitAspect / camera.aspect) : 1);
+  const lenAt = (k) => {
+    if (o.fit) return fitLen(frameAt(k).r);
+    const a = freeLen(), b = Math.max(a * sphE.radius / sphA.radius, fitLen(sphE.radius, 1));
+    return a + (b - a) * k;
+  };
+  const targetAt = (k) => (o.fit ? frameAt(k).c : startTarget.clone().add(frameAt(k).c.sub(sphA.center)));
   const resize = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    if (o.fit) {
-      // Fit the bounding sphere in whichever field of view is tighter.
-      camera.position.sub(controls.target).setLength(fitLen(frameAt(frameK).r)).add(controls.target);
-    } else if (o.fitAspect) {
-      const len = radius * o.distance * Math.max(1, o.fitAspect / camera.aspect);
-      camera.position.sub(controls.target).setLength(len).add(controls.target);
-    }
+    // A narrow phone needs the exploded frame farther out than the usual zoom-out limit.
+    controls.maxDistance = Math.max(sphere.radius * 6, lenAt(1) * 1.25);
+    // Fitted: the bounding sphere fits whichever field of view is tighter. fitAspect: below that width/height ratio,
+    // pull back so the model still fits across.
+    if (o.fit || o.fitAspect) camera.position.sub(controls.target).setLength(lenAt(frameK)).add(controls.target);
   };
   new ResizeObserver(resize).observe(canvas); resize();
 
@@ -311,7 +321,7 @@ export async function mountModel(canvas, opts) {
   const setExploded = (on) => { explodeGoal = on ? 1 : 0; if (reduce) explodeT = explodeGoal; };
   // Reset to the starting direction, framed for the current state (assembled or exploded).
   const resetView = () => {
-    const c = o.fit ? frameAt(frameK).c : home.target, dir = home.pos.clone().sub(home.target);
+    const c = targetAt(frameK), dir = home.pos.clone().sub(home.target).setLength(lenAt(frameK));
     controls.target.copy(c); camera.position.copy(c).add(dir); controls.autoRotate = false; resize(); controls.update();
   };
 
@@ -334,10 +344,9 @@ export async function mountModel(canvas, opts) {
       explodeT = explodeGoal > explodeT ? Math.min(1, explodeT + dt * 2.5) : Math.max(0, explodeT - dt * 2.5);
       const k = explodeT * explodeT * (3 - 2 * explodeT);
       for (const m of movers) m.node.position.lerpVectors(m.from, m.to, k);
-      if (o.fit) {  // ease the framing with the parts, keeping the visitor's orbit direction and zoom ratio
-        const a = frameAt(frameK), b = frameAt(k), off = camera.position.clone().sub(controls.target);
-        const ratio = off.length() / fitLen(a.r);
-        controls.target.copy(b.c); camera.position.copy(b.c).add(off.setLength(fitLen(b.r) * ratio));
+      {  // ease the framing with the parts, keeping the visitor's orbit direction and zoom ratio (every viewer)
+        const off = camera.position.clone().sub(controls.target), ratio = off.length() / lenAt(frameK), c = targetAt(k);
+        controls.target.copy(c); camera.position.copy(c).add(off.setLength(lenAt(k) * ratio));
         frameK = k;
       }
     }
