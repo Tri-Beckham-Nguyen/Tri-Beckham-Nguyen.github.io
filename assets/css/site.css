@@ -397,3 +397,39 @@ footer .q { font: italic 300 18px var(--serif); color: var(--ink2); }
 .analysis .caveat { display: block; margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--accent); color: var(--ink2); font-size: 14px; }
 .glb-note { margin: 12px 0 0; color: var(--mute); font-size: 12px; max-width: 90ch; }
 .staged-banner { margin: 0; padding: 78px var(--pad) 12px; background: #3a2a0a; color: #ffcf7a; font-size: 12px; }
+/* v22: a design in progress carries a Provisional strip under its hero; a project built by subsystem lists them. */
+.prov-strip { margin: 0; padding: 10px var(--pad); border-top: 1px solid var(--accent); border-bottom: 1px solid var(--rule); background: var(--bg2); color: var(--ink2); font-size: 12px; letter-spacing: .04em; }
+.prov-strip b { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; margin-right: 10px; font-weight: 500; }
+.cs-hero.empty { display: grid; place-items: center; height: min(46svh, 420px); min-height: 260px; }
+.cs-hero.empty .lab { color: var(--mute); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.subsys ul { list-style: none; padding: 0; margin: 12px 0 0; }
+.subsys li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--rule); color: var(--ink); }
+.subsys li .mono { color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.subsys li p { grid-column: 1 / -1; margin: 0; color: var(--ink2); font-size: 14px; }
+/* v23: subsystem toggles under the viewer tools; engineering studies told in five fixed rows with a status. */
+.v-tools.v-subs { top: auto; bottom: 54px; left: var(--pad); right: var(--pad); flex-wrap: wrap; justify-content: center; }
+.studies { padding: 0 0 24px; } .studies > h2 { margin: 0 0 16px; }
+.study-index { list-style: none; padding: 0; margin: 0 0 32px; border-top: 1px solid var(--rule); counter-reset: st; }
+.study-index li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.study-index a { color: var(--ink); text-decoration: none; } .study-index a:hover { color: var(--accent); }
+.study header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.study h3 { margin: 0; font: 400 clamp(20px, 2.4vw, 26px) var(--serif, Fraunces, serif); color: var(--ink); }
+.study h3 .n { color: var(--mute); font-size: 12px; margin-right: 8px; }
+.state { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); white-space: nowrap; }
+[data-state="finished"] > header .state, .state[data-state="finished"] { color: #8fc79a; }
+[data-state="in-progress"] > header .state, .state[data-state="in-progress"] { color: var(--accent); }
+[data-state="validation-open"] > header .state, .state[data-state="validation-open"] { color: #e08f6a; }
+.study dl { margin: 0; } .study dl > div { display: grid; grid-template-columns: minmax(150px, 22%) 1fr; gap: 6px 20px; padding: 12px 0; border-top: 1px solid var(--rule); }
+.study dt { color: var(--mute); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; } .study dd { margin: 0; color: var(--ink2); }
+.study dl > div.wait dd { color: var(--mute); font-style: italic; }
+.study .figs { padding: 16px 0 0; }
+@media (max-width: 700px) { .study dl > div { grid-template-columns: 1fr; } }
+/* v24: a study states its validation in its own words beside its status; evidence and limits fold out. */
+.badges { display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+.vstate { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); white-space: nowrap; }
+.vstate[data-val="failed"] { color: #e0705f; }
+.vstate[data-val="validation-open"], .vstate[data-val="verified-not-validated"] { color: #e0b06a; }
+.vstate[data-val="validated-against-published-measurement"] { color: #8fc79a; }
+.evidence { border-top: 1px solid var(--rule); padding: 12px 0 0; } .evidence summary { cursor: pointer; color: var(--mute); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.evidence ul { margin: 10px 0 0; padding-left: 18px; color: var(--ink2); font-size: 14px; } .evidence li { margin: 0 0 6px; }
+.study .figs { grid-template-columns: 1fr; } .study .figs figure { max-width: 900px; }

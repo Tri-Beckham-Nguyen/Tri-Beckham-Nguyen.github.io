@@ -196,6 +196,11 @@ export async function mountModel(canvas, opts) {
   const housing = housingNames.flatMap(byName);
   const explodeMap = Object.assign({}, man.explode || {}, Object.fromEntries((man.parts || []).filter((p) => p.explode).map((p) => [p.name, p.explode])));
   const movers = Object.entries(explodeMap).flatMap(([n, d]) => byName(n).map((node) => ({ node, from: node.position.clone(), to: node.position.clone().add(new THREE.Vector3(...d)) })));
+  // Subsystems (a manifest part may carry "subsystem": "<key>"): the page's subsystem buttons show or hide each group,
+  // so a whole machine made of several assemblies can sit in one viewer.
+  const subsystems = new Map();
+  for (const p of man.parts || []) if (p.subsystem) subsystems.set(p.subsystem, [...(subsystems.get(p.subsystem) || []), ...byName(p.name)]);
+  const setSubsystem = (key, on) => { for (const node of subsystems.get(key) || []) node.visible = on; };
 
   // Axis + centre. If axisFrom is given, the matching parts form an
   // axisymmetric ring: thinnest dimension = axis, centre on the centreline.
@@ -359,8 +364,8 @@ export async function mountModel(canvas, opts) {
   // Dev helper: render one frame and return it as a PNG blob (used to make
   // the poster images shown while the model loads).
   canvas.capture = () => new Promise((res) => { draw(); canvas.toBlob(res, 'image/png'); });
-  return { renderer, scene, camera, controls, setGhost, setExploded, resetView,
-           hasHousing: housing.length > 0, canExplode: movers.length > 0 };
+  return { renderer, scene, camera, controls, setGhost, setExploded, resetView, setSubsystem,
+           hasHousing: housing.length > 0, canExplode: movers.length > 0, subsystems: [...subsystems.keys()] };
 }
 
 // Live 3D only when it will help: WebGL works, the visitor has not asked for
@@ -384,11 +389,13 @@ function viewOf(m) {
 function wireTools(stage, api) {
   for (const b of stage.querySelectorAll('[data-v]')) {
     const kind = b.dataset.v;
-    if ((kind === 'ghost' && !api.hasHousing) || (kind === 'explode' && !api.canExplode)) { b.hidden = true; continue; }
+    if ((kind === 'ghost' && !api.hasHousing) || (kind === 'explode' && !api.canExplode)
+        || (kind === 'sub' && !api.subsystems.includes(b.dataset.sub))) { b.hidden = true; continue; }
     b.addEventListener('click', () => {
       if (kind === 'reset') return api.resetView();
       const on = b.getAttribute('aria-pressed') !== 'true';
       b.setAttribute('aria-pressed', String(on));
+      if (kind === 'sub') return api.setSubsystem(b.dataset.sub, on);  // pressed = shown
       if (kind === 'ghost') api.setGhost(on); else api.setExploded(on);
     });
   }
