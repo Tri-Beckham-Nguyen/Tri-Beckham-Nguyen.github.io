@@ -1,5 +1,5 @@
 {
-"size_mb": 3.84,
+"size_mb": 4.07,
 "parts": [
 {
 "name": "ie_exflange_01",
@@ -101,6 +101,10 @@
 "subsystem": "intake_exhaust"
 },
 {
+"name": "ie_heat_shield_a",
+"subsystem": "intake_exhaust"
+},
+{
 "name": "ie_exflange_06",
 "explode": [
 0.0,
@@ -197,6 +201,10 @@
 -0.04,
 0.17
 ],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_heat_shield_b",
 "subsystem": "intake_exhaust"
 }
 ],

@@ -1,5 +1,5 @@
 {
-"size_mb": 4.9,
+"size_mb": 5.1,
 "parts": [
 {
 "name": "ie_tb_01",
@@ -191,7 +191,33 @@
 "subsystem": "intake_exhaust"
 },
 {
+"name": "ie_throttle_actuator_a",
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tps_a",
+"subsystem": "intake_exhaust"
+},
+{
 "name": "ie_carrier_a",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_post_bush_a1",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_post_bush_a2",
 "explode": [
 0.0,
 0.2188,
@@ -425,11 +451,37 @@
 "subsystem": "intake_exhaust"
 },
 {
+"name": "ie_throttle_actuator_b",
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tps_b",
+"subsystem": "intake_exhaust"
+},
+{
 "name": "ie_carrier_b",
 "explode": [
 0.0,
 0.2188,
 0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_post_bush_b1",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_post_bush_b2",
+"explode": [
+0.0,
+0.2188,
+-0.023
 ],
 "subsystem": "intake_exhaust"
 },

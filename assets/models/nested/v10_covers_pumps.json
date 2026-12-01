@@ -1,5 +1,5 @@
 {
-"size_mb": 0.36,
+"size_mb": 1.16,
 "parts": [
 {
 "name": "cdp_cam_cover_a",
@@ -65,6 +65,78 @@
 "subsystem": "covers_drives_pumps"
 },
 {
+"name": "cdp_idler1_rotor_a",
+"explode": [
+-0.2,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_idler1_stator_cup_a",
+"explode": [
+-0.17,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_idler1_dowel_a1",
+"explode": [
+-0.17,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_idler1_dowel_a2",
+"explode": [
+-0.17,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_idler1_rotor_b",
+"explode": [
+-0.2,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_idler1_stator_cup_b",
+"explode": [
+-0.17,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_idler1_dowel_b1",
+"explode": [
+-0.17,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_idler1_dowel_b2",
+"explode": [
+-0.17,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
 "name": "cdp_gear_water_pump",
 "explode": [
 -0.08,
@@ -86,6 +158,15 @@
 "name": "cdp_gear_fuel_pump_pad",
 "explode": [
 -0.08,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_hp_fuel_pump_body",
+"explode": [
+-0.28,
 0.0,
 -0.0
 ],
@@ -126,11 +207,42 @@
 -0.0
 ],
 "subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_tank_hose_end_body",
+"explode": [
+-0.28,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_oil_filter_body",
+"explode": [
+-0.28,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_oil_banjo_body",
+"explode": [
+-0.28,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
 }
 ],
 "smooth": [
 "cdp_alternator_body",
+"cdp_hp_fuel_pump_body",
 "cdp_hydraulic_pump_body",
+"cdp_oil_banjo_body",
+"cdp_oil_filter_body",
+"cdp_tank_hose_end_body",
 "cdp_water_pump_body"
 ]
 }

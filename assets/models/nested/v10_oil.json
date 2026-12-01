@@ -1,5 +1,5 @@
 {
-"size_mb": 4.4,
+"size_mb": 2.87,
 "parts": [
 {
 "name": "cdp_gear_oil_pump_a",
@@ -309,6 +309,15 @@
 },
 {
 "name": "cdp_scav_b4_inner",
+"explode": [
+0.0,
+0.0,
+0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_feed_inlet_elbow",
 "explode": [
 0.0,
 0.0,
