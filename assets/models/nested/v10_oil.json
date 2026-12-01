@@ -1,0 +1,333 @@
+{
+"size_mb": 4.4,
+"parts": [
+{
+"name": "cdp_gear_oil_pump_a",
+"explode": [
+-0.08,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_gear_oil_pump_b",
+"explode": [
+-0.08,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_feed_a0_housing",
+"explode": [
+0.0,
+0.0,
+-0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_feed_a0_outer",
+"explode": [
+0.0,
+0.0,
+-0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_feed_a0_inner",
+"explode": [
+0.0,
+0.0,
+-0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a1_housing",
+"explode": [
+0.0,
+0.0,
+-0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a1_outer",
+"explode": [
+0.0,
+0.0,
+-0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a1_inner",
+"explode": [
+0.0,
+0.0,
+-0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a2_housing",
+"explode": [
+0.0,
+0.0,
+-0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a2_outer",
+"explode": [
+0.0,
+0.0,
+-0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a2_inner",
+"explode": [
+0.0,
+0.0,
+-0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a3_housing",
+"explode": [
+0.0,
+0.0,
+-0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a3_outer",
+"explode": [
+0.0,
+0.0,
+-0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a3_inner",
+"explode": [
+0.0,
+0.0,
+-0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a4_housing",
+"explode": [
+0.0,
+0.0,
+-0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a4_outer",
+"explode": [
+0.0,
+0.0,
+-0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a4_inner",
+"explode": [
+0.0,
+0.0,
+-0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a5_housing",
+"explode": [
+0.0,
+0.0,
+-0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a5_outer",
+"explode": [
+0.0,
+0.0,
+-0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a5_inner",
+"explode": [
+0.0,
+0.0,
+-0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b0_housing",
+"explode": [
+0.0,
+0.0,
+0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b0_outer",
+"explode": [
+0.0,
+0.0,
+0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b0_inner",
+"explode": [
+0.0,
+0.0,
+0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b1_housing",
+"explode": [
+0.0,
+0.0,
+0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b1_outer",
+"explode": [
+0.0,
+0.0,
+0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b1_inner",
+"explode": [
+0.0,
+0.0,
+0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b2_housing",
+"explode": [
+0.0,
+0.0,
+0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b2_outer",
+"explode": [
+0.0,
+0.0,
+0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b2_inner",
+"explode": [
+0.0,
+0.0,
+0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b3_housing",
+"explode": [
+0.0,
+0.0,
+0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b3_outer",
+"explode": [
+0.0,
+0.0,
+0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b3_inner",
+"explode": [
+0.0,
+0.0,
+0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b4_housing",
+"explode": [
+0.0,
+0.0,
+0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b4_outer",
+"explode": [
+0.0,
+0.0,
+0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b4_inner",
+"explode": [
+0.0,
+0.0,
+0.25
+],
+"subsystem": "covers_drives_pumps"
+}
+],
+"smooth": [
+"cdp_feed_a0_housing",
+"cdp_scav_a1_housing",
+"cdp_scav_a2_housing",
+"cdp_scav_a3_housing",
+"cdp_scav_a4_housing",
+"cdp_scav_a5_housing",
+"cdp_scav_b0_housing",
+"cdp_scav_b1_housing",
+"cdp_scav_b2_housing",
+"cdp_scav_b3_housing",
+"cdp_scav_b4_housing"
+]
+}

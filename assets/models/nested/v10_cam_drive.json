@@ -1,0 +1,177 @@
+{
+"size_mb": 0.35,
+"parts": [
+{
+"name": "vt_crank_gear",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_idler1_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_idler2_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_head_idler_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_head_idler_spring_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_exhaust_cam_gear_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_link_gear_exhaust_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_link_idler_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_link_idler_spring_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_link_gear_inlet_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_idler1_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_idler2_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_head_idler_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_head_idler_spring_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_exhaust_cam_gear_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_link_gear_exhaust_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_link_idler_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_link_idler_spring_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_link_gear_inlet_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+}
+],
+"smooth": []
+}

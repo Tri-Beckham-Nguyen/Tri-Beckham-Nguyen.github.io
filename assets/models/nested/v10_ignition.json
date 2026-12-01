@@ -1,0 +1,204 @@
+{
+"size_mb": 0.21,
+"parts": [
+{
+"name": "cfi_plug_01",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_01",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_02",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_02",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_03",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_03",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_04",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_04",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_05",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_05",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_loom_a",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_06",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_06",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_07",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_07",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_08",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_08",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_09",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_09",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_10",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_10",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_loom_b",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+}
+],
+"smooth": []
+}

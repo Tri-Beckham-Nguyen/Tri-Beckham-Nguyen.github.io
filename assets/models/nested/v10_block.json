@@ -1,0 +1,19 @@
+{
+"size_mb": 0.74,
+"parts": [
+{
+"name": "bh_block",
+"subsystem": "block_heads"
+},
+{
+"name": "bh_bedplate",
+"explode": [
+0.0,
+-0.15,
+-0.0
+],
+"subsystem": "block_heads"
+}
+],
+"smooth": []
+}

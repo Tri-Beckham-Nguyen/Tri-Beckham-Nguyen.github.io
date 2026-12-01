@@ -1,0 +1,75 @@
+{
+"units": "mm, engine axis = GLB x",
+"parts": [
+{
+"name": "centre_cone",
+"explode": [
+-1964.0,
+0.0,
+0.0
+]
+},
+{
+"name": "exhaust_nozzle",
+"explode": [
+-1402.9,
+0.0,
+0.0
+],
+"role": "housing"
+},
+{
+"name": "trf",
+"explode": [
+-841.7,
+0.0,
+0.0
+]
+},
+{
+"name": "core_cowl",
+"explode": [
+-280.6,
+0.0,
+0.0
+],
+"role": "housing"
+},
+{
+"name": "externals",
+"explode": [
+280.6,
+0.0,
+0.0
+],
+"role": "housing"
+},
+{
+"name": "thrust_reverser",
+"explode": [
+841.7,
+0.0,
+0.0
+],
+"role": "housing"
+},
+{
+"name": "fan_cowl",
+"explode": [
+1402.9,
+0.0,
+0.0
+],
+"role": "housing"
+},
+{
+"name": "inlet_cowl",
+"explode": [
+1964.0,
+0.0,
+0.0
+],
+"role": "housing"
+}
+]
+}

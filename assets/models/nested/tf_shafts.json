@@ -1,0 +1,93 @@
+{
+"units": "mm, engine axis = GLB x",
+"parts": [
+{
+"name": "brg5_inner",
+"explode": [
+-1008.0,
+0.0,
+0.0
+]
+},
+{
+"name": "brg5_outer",
+"explode": [
+-806.4,
+0.0,
+0.0
+]
+},
+{
+"name": "brg4_inner",
+"explode": [
+-604.8,
+0.0,
+0.0
+]
+},
+{
+"name": "brg4_outer",
+"explode": [
+-403.2,
+0.0,
+0.0
+]
+},
+{
+"name": "hp_shaft",
+"explode": [
+-201.6,
+0.0,
+0.0
+]
+},
+{
+"name": "brg3_inner",
+"explode": [
+0.0,
+0.0,
+0.0
+]
+},
+{
+"name": "brg3_outer",
+"explode": [
+201.6,
+0.0,
+0.0
+]
+},
+{
+"name": "brg2_inner",
+"explode": [
+403.2,
+0.0,
+0.0
+]
+},
+{
+"name": "brg2_outer",
+"explode": [
+604.8,
+0.0,
+0.0
+]
+},
+{
+"name": "brg1_inner",
+"explode": [
+806.4,
+0.0,
+0.0
+]
+},
+{
+"name": "brg1_outer",
+"explode": [
+1008.0,
+0.0,
+0.0
+]
+}
+]
+}

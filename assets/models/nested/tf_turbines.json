@@ -1,0 +1,997 @@
+{
+"units": "mm, engine axis = GLB x",
+"parts": [
+{
+"name": "lpt_rotor",
+"explode": [
+-372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "lpt_stator",
+"explode": [
+-223.2,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_0",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_1",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_10",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_11",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_12",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_13",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_14",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_15",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_16",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_17",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_18",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_19",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_2",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_20",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_21",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_22",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_23",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_24",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_25",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_26",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_27",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_28",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_29",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_3",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_30",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_31",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_32",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_33",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_34",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_35",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_36",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_37",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_38",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_39",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_4",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_40",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_41",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_42",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_43",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_44",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_45",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_46",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_47",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_48",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_49",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_5",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_50",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_51",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_52",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_53",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_54",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_55",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_56",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_57",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_58",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_59",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_6",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_7",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_8",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s2_9",
+"explode": [
+-74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_rotor",
+"explode": [
+74.4,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_stator",
+"explode": [
+223.2,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_0",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_1",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_10",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_11",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_12",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_13",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_14",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_15",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_16",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_17",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_18",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_19",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_2",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_20",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_21",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_22",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_23",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_24",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_25",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_26",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_27",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_28",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_29",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_3",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_30",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_31",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_32",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_33",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_34",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_35",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_36",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_37",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_38",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_39",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_4",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_40",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_41",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_42",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_43",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_44",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_45",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_46",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_47",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_48",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_49",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_5",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_50",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_51",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_52",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_53",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_54",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_55",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_56",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_57",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_58",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_59",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_6",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_7",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_8",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpt_blade_s1_9",
+"explode": [
+372.0,
+0.0,
+0.0
+]
+}
+]
+}

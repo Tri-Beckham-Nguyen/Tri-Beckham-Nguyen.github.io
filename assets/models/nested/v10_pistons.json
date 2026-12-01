@@ -1,0 +1,546 @@
+{
+"size_mb": 1.69,
+"parts": [
+{
+"name": "piston_01",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_01",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_01_1",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_01_2",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_01",
+"explode": [
+0.0,
+0.080902,
+-0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_01",
+"explode": [
+0.0,
+0.071193,
+-0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_02",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_02",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_02_1",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_02_2",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_02",
+"explode": [
+0.0,
+0.080902,
+-0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_02",
+"explode": [
+0.0,
+0.071193,
+-0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_03",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_03",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_03_1",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_03_2",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_03",
+"explode": [
+0.0,
+0.080902,
+-0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_03",
+"explode": [
+0.0,
+0.071193,
+-0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_04",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_04",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_04_1",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_04_2",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_04",
+"explode": [
+0.0,
+0.080902,
+-0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_04",
+"explode": [
+0.0,
+0.071193,
+-0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_05",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_05",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_05_1",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_05_2",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_05",
+"explode": [
+0.0,
+0.080902,
+-0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_05",
+"explode": [
+0.0,
+0.071193,
+-0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_06",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_06",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_06_1",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_06_2",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_06",
+"explode": [
+0.0,
+0.080902,
+0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_06",
+"explode": [
+0.0,
+0.071193,
+0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_07",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_07",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_07_1",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_07_2",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_07",
+"explode": [
+0.0,
+0.080902,
+0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_07",
+"explode": [
+0.0,
+0.071193,
+0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_08",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_08",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_08_1",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_08_2",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_08",
+"explode": [
+0.0,
+0.080902,
+0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_08",
+"explode": [
+0.0,
+0.071193,
+0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_09",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_09",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_09_1",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_09_2",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_09",
+"explode": [
+0.0,
+0.080902,
+0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_09",
+"explode": [
+0.0,
+0.071193,
+0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_10",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_10",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_10_1",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_10_2",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_10",
+"explode": [
+0.0,
+0.080902,
+0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_10",
+"explode": [
+0.0,
+0.071193,
+0.051725
+],
+"subsystem": "crank_train"
+}
+],
+"smooth": []
+}

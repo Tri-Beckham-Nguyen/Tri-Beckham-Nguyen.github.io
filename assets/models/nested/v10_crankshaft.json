@@ -1,0 +1,388 @@
+{
+"size_mb": 1.43,
+"parts": [
+{
+"name": "crankshaft",
+"subsystem": "crank_train"
+},
+{
+"name": "cw_1a",
+"explode": [
+0.0,
+-0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_1a_1",
+"explode": [
+0.0,
+-0.042688,
+-0.005917
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_1a_2",
+"explode": [
+0.0,
+-0.042688,
+0.005917
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_1b",
+"explode": [
+0.0,
+-0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_1b_1",
+"explode": [
+0.0,
+-0.042688,
+-0.005917
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_1b_2",
+"explode": [
+0.0,
+-0.042688,
+0.005917
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_2a",
+"explode": [
+0.0,
+0.024271,
+0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_2a_1",
+"explode": [
+0.0,
+0.031058,
+0.029878
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_2a_2",
+"explode": [
+0.0,
+0.038013,
+0.020305
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_2b",
+"explode": [
+0.0,
+0.024271,
+0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_2b_1",
+"explode": [
+0.0,
+0.031058,
+0.029878
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_2b_2",
+"explode": [
+0.0,
+0.038013,
+0.020305
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_3a",
+"explode": [
+0.0,
+0.024271,
+-0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_3a_1",
+"explode": [
+0.0,
+0.038013,
+-0.020305
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_3a_2",
+"explode": [
+0.0,
+0.031058,
+-0.029878
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_3b",
+"explode": [
+0.0,
+0.024271,
+-0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_3b_1",
+"explode": [
+0.0,
+0.038013,
+-0.020305
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_3b_2",
+"explode": [
+0.0,
+0.031058,
+-0.029878
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_4a",
+"explode": [
+0.0,
+-0.009271,
+-0.028532
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_4a_1",
+"explode": [
+0.0,
+-0.007564,
+-0.042427
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_4a_2",
+"explode": [
+0.0,
+-0.018818,
+-0.038771
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_4b",
+"explode": [
+0.0,
+-0.009271,
+-0.028532
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_4b_1",
+"explode": [
+0.0,
+-0.007564,
+-0.042427
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_4b_2",
+"explode": [
+0.0,
+-0.018818,
+-0.038771
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_5a",
+"explode": [
+0.0,
+-0.009271,
+0.028532
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_5a_1",
+"explode": [
+0.0,
+-0.018818,
+0.038771
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_5a_2",
+"explode": [
+0.0,
+-0.007564,
+0.042427
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_5b",
+"explode": [
+0.0,
+-0.009271,
+0.028532
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_5b_1",
+"explode": [
+0.0,
+-0.018818,
+0.038771
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_5b_2",
+"explode": [
+0.0,
+-0.007564,
+0.042427
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_1_u",
+"explode": [
+0.0,
+0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_1_l",
+"explode": [
+0.0,
+-0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_2_u",
+"explode": [
+0.0,
+0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_2_l",
+"explode": [
+0.0,
+-0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_3_u",
+"explode": [
+0.0,
+0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_3_l",
+"explode": [
+0.0,
+-0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_4_u",
+"explode": [
+0.0,
+0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_4_l",
+"explode": [
+0.0,
+-0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_5_u",
+"explode": [
+0.0,
+0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_5_l",
+"explode": [
+0.0,
+-0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_6_u",
+"explode": [
+0.0,
+0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_6_l",
+"explode": [
+0.0,
+-0.03,
+-0.0
+],
+"subsystem": "crank_train"
+}
+],
+"smooth": []
+}

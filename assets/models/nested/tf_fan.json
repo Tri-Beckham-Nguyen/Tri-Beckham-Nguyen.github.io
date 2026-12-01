@@ -1,0 +1,206 @@
+{
+"units": "mm, engine axis = GLB x",
+"parts": [
+{
+"name": "fan_disc",
+"explode": [
+-507.3,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_0",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_1",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_10",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_11",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_12",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_13",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_14",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_15",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_16",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_17",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_18",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_19",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_2",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_20",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_21",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_3",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_4",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_5",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_6",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_7",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_8",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_blade_9",
+"explode": [
+-169.1,
+0.0,
+0.0
+]
+},
+{
+"name": "fan_case",
+"explode": [
+169.1,
+0.0,
+0.0
+],
+"role": "housing"
+},
+{
+"name": "spinner",
+"explode": [
+507.3,
+0.0,
+0.0
+]
+}
+]
+}

@@ -1,0 +1,136 @@
+{
+"size_mb": 0.36,
+"parts": [
+{
+"name": "cdp_cam_cover_a",
+"explode": [
+0.0,
+0.1456,
+-0.1058
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_cam_cover_b",
+"explode": [
+0.0,
+0.1456,
+0.1058
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_gear_case_cover",
+"explode": [
+-0.15,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_head_idler_stub_a",
+"explode": [
+0.0,
+0.0,
+-0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_idler2_stub_a",
+"explode": [
+0.0,
+0.0,
+-0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_head_idler_stub_b",
+"explode": [
+0.0,
+0.0,
+0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_idler2_stub_b",
+"explode": [
+0.0,
+0.0,
+0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_gear_water_pump",
+"explode": [
+-0.08,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_water_pump_body",
+"explode": [
+-0.28,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_gear_fuel_pump_pad",
+"explode": [
+-0.08,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_gear_alternator",
+"explode": [
+-0.08,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_alternator_body",
+"explode": [
+-0.28,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_gear_hydraulic_pump",
+"explode": [
+-0.08,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_hydraulic_pump_body",
+"explode": [
+-0.28,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+}
+],
+"smooth": [
+"cdp_alternator_body",
+"cdp_hydraulic_pump_body",
+"cdp_water_pump_body"
+]
+}

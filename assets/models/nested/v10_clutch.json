@@ -1,0 +1,226 @@
+{
+"size_mb": 0.22,
+"parts": [
+{
+"name": "cfi_basket",
+"explode": [
+0.072,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_cover",
+"explode": [
+0.18,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_hub",
+"explode": [
+0.096,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_pressure_plate",
+"explode": [
+0.156,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_diaphragm",
+"explode": [
+0.168,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_central_bolt",
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_insert",
+"explode": [
+0.012,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_driven_1",
+"explode": [
+0.024,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_drive_1",
+"explode": [
+0.036,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_driven_2",
+"explode": [
+0.048,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_drive_2",
+"explode": [
+0.06,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_driven_3",
+"explode": [
+0.084,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_drive_3",
+"explode": [
+0.108,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_driven_4",
+"explode": [
+0.12,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_drive_4",
+"explode": [
+0.132,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_driven_5",
+"explode": [
+0.144,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_damper_housing",
+"explode": [
+0.192,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_damper_lid",
+"explode": [
+0.288,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_damper_ring",
+"explode": [
+0.204,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_housing_bolt_1",
+"explode": [
+0.216,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_housing_bolt_2",
+"explode": [
+0.228,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_housing_bolt_3",
+"explode": [
+0.24,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_housing_bolt_4",
+"explode": [
+0.252,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_housing_bolt_5",
+"explode": [
+0.264,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_housing_bolt_6",
+"explode": [
+0.276,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+}
+],
+"smooth": []
+}

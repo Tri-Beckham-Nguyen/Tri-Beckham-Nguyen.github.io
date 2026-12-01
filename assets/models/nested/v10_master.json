@@ -1,0 +1,5952 @@
+{
+"size_mb": 33.11,
+"parts": [
+{
+"name": "crankshaft",
+"subsystem": "crank_train"
+},
+{
+"name": "cw_1a",
+"explode": [
+0.0,
+-0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_1a_1",
+"explode": [
+0.0,
+-0.042688,
+-0.005917
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_1a_2",
+"explode": [
+0.0,
+-0.042688,
+0.005917
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_1b",
+"explode": [
+0.0,
+-0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_1b_1",
+"explode": [
+0.0,
+-0.042688,
+-0.005917
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_1b_2",
+"explode": [
+0.0,
+-0.042688,
+0.005917
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_2a",
+"explode": [
+0.0,
+0.024271,
+0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_2a_1",
+"explode": [
+0.0,
+0.031058,
+0.029878
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_2a_2",
+"explode": [
+0.0,
+0.038013,
+0.020305
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_2b",
+"explode": [
+0.0,
+0.024271,
+0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_2b_1",
+"explode": [
+0.0,
+0.031058,
+0.029878
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_2b_2",
+"explode": [
+0.0,
+0.038013,
+0.020305
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_3a",
+"explode": [
+0.0,
+0.024271,
+-0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_3a_1",
+"explode": [
+0.0,
+0.038013,
+-0.020305
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_3a_2",
+"explode": [
+0.0,
+0.031058,
+-0.029878
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_3b",
+"explode": [
+0.0,
+0.024271,
+-0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_3b_1",
+"explode": [
+0.0,
+0.038013,
+-0.020305
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_3b_2",
+"explode": [
+0.0,
+0.031058,
+-0.029878
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_4a",
+"explode": [
+0.0,
+-0.009271,
+-0.028532
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_4a_1",
+"explode": [
+0.0,
+-0.007564,
+-0.042427
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_4a_2",
+"explode": [
+0.0,
+-0.018818,
+-0.038771
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_4b",
+"explode": [
+0.0,
+-0.009271,
+-0.028532
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_4b_1",
+"explode": [
+0.0,
+-0.007564,
+-0.042427
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_4b_2",
+"explode": [
+0.0,
+-0.018818,
+-0.038771
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_5a",
+"explode": [
+0.0,
+-0.009271,
+0.028532
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_5a_1",
+"explode": [
+0.0,
+-0.018818,
+0.038771
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_5a_2",
+"explode": [
+0.0,
+-0.007564,
+0.042427
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cw_5b",
+"explode": [
+0.0,
+-0.009271,
+0.028532
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_5b_1",
+"explode": [
+0.0,
+-0.018818,
+0.038771
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cwbolt_5b_2",
+"explode": [
+0.0,
+-0.007564,
+0.042427
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_1_u",
+"explode": [
+0.0,
+0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_1_l",
+"explode": [
+0.0,
+-0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_2_u",
+"explode": [
+0.0,
+0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_2_l",
+"explode": [
+0.0,
+-0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_3_u",
+"explode": [
+0.0,
+0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_3_l",
+"explode": [
+0.0,
+-0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_4_u",
+"explode": [
+0.0,
+0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_4_l",
+"explode": [
+0.0,
+-0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_5_u",
+"explode": [
+0.0,
+0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_5_l",
+"explode": [
+0.0,
+-0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_6_u",
+"explode": [
+0.0,
+0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "main_shell_6_l",
+"explode": [
+0.0,
+-0.03,
+-0.0
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_01",
+"explode": [
+0.0,
+0.024271,
+-0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_01",
+"explode": [
+-0.0,
+-0.018428,
+0.016894
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_01_1",
+"explode": [
+-0.0,
+-0.033171,
+0.030409
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_01_2",
+"explode": [
+-0.0,
+-0.033171,
+0.030409
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_01_u",
+"explode": [
+0.0,
+0.014562,
+-0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_01_l",
+"explode": [
+-0.0,
+-0.008846,
+0.008109
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_01",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_01",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_01_1",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_01_2",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_01",
+"explode": [
+0.0,
+0.080902,
+-0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_01",
+"explode": [
+0.0,
+0.071193,
+-0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_02",
+"explode": [
+0.0,
+0.024271,
+-0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_02",
+"explode": [
+-0.0,
+-0.022579,
+0.010734
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_02_1",
+"explode": [
+-0.0,
+-0.040641,
+0.01932
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_02_2",
+"explode": [
+-0.0,
+-0.040641,
+0.01932
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_02_u",
+"explode": [
+0.0,
+0.014562,
+-0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_02_l",
+"explode": [
+-0.0,
+-0.010838,
+0.005152
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_02",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_02",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_02_1",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_02_2",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_02",
+"explode": [
+0.0,
+0.080902,
+-0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_02",
+"explode": [
+0.0,
+0.071193,
+-0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_03",
+"explode": [
+0.0,
+0.024271,
+-0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_03",
+"explode": [
+-0.0,
+-0.020225,
+0.014695
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_03_1",
+"explode": [
+-0.0,
+-0.036406,
+0.02645
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_03_2",
+"explode": [
+-0.0,
+-0.036406,
+0.02645
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_03_u",
+"explode": [
+0.0,
+0.014562,
+-0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_03_l",
+"explode": [
+-0.0,
+-0.009708,
+0.007053
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_03",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_03",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_03_1",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_03_2",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_03",
+"explode": [
+0.0,
+0.080902,
+-0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_03",
+"explode": [
+0.0,
+0.071193,
+-0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_04",
+"explode": [
+0.0,
+0.024271,
+-0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_04",
+"explode": [
+-0.0,
+-0.017185,
+0.018157
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_04_1",
+"explode": [
+-0.0,
+-0.030934,
+0.032682
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_04_2",
+"explode": [
+-0.0,
+-0.030934,
+0.032682
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_04_u",
+"explode": [
+0.0,
+0.014562,
+-0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_04_l",
+"explode": [
+-0.0,
+-0.008249,
+0.008715
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_04",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_04",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_04_1",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_04_2",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_04",
+"explode": [
+0.0,
+0.080902,
+-0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_04",
+"explode": [
+0.0,
+0.071193,
+-0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_05",
+"explode": [
+0.0,
+0.024271,
+-0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_05",
+"explode": [
+-0.0,
+-0.021762,
+0.012306
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_05_1",
+"explode": [
+-0.0,
+-0.039171,
+0.022151
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_05_2",
+"explode": [
+-0.0,
+-0.039171,
+0.022151
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_05_u",
+"explode": [
+0.0,
+0.014562,
+-0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_05_l",
+"explode": [
+-0.0,
+-0.010446,
+0.005907
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_05",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_05",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_05_1",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_05_2",
+"explode": [
+0.0,
+0.056631,
+-0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_05",
+"explode": [
+0.0,
+0.080902,
+-0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_05",
+"explode": [
+0.0,
+0.071193,
+-0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_06",
+"explode": [
+0.0,
+0.024271,
+0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_06",
+"explode": [
+-0.0,
+-0.018428,
+-0.016894
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_06_1",
+"explode": [
+-0.0,
+-0.033171,
+-0.030409
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_06_2",
+"explode": [
+-0.0,
+-0.033171,
+-0.030409
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_06_u",
+"explode": [
+0.0,
+0.014562,
+0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_06_l",
+"explode": [
+-0.0,
+-0.008846,
+-0.008109
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_06",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_06",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_06_1",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_06_2",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_06",
+"explode": [
+0.0,
+0.080902,
+0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_06",
+"explode": [
+0.0,
+0.071193,
+0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_07",
+"explode": [
+0.0,
+0.024271,
+0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_07",
+"explode": [
+-0.0,
+-0.020225,
+-0.014695
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_07_1",
+"explode": [
+-0.0,
+-0.036406,
+-0.02645
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_07_2",
+"explode": [
+-0.0,
+-0.036406,
+-0.02645
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_07_u",
+"explode": [
+0.0,
+0.014562,
+0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_07_l",
+"explode": [
+-0.0,
+-0.009708,
+-0.007053
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_07",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_07",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_07_1",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_07_2",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_07",
+"explode": [
+0.0,
+0.080902,
+0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_07",
+"explode": [
+0.0,
+0.071193,
+0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_08",
+"explode": [
+0.0,
+0.024271,
+0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_08",
+"explode": [
+-0.0,
+-0.022579,
+-0.010734
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_08_1",
+"explode": [
+-0.0,
+-0.040641,
+-0.01932
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_08_2",
+"explode": [
+-0.0,
+-0.040641,
+-0.01932
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_08_u",
+"explode": [
+0.0,
+0.014562,
+0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_08_l",
+"explode": [
+-0.0,
+-0.010838,
+-0.005152
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_08",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_08",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_08_1",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_08_2",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_08",
+"explode": [
+0.0,
+0.080902,
+0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_08",
+"explode": [
+0.0,
+0.071193,
+0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_09",
+"explode": [
+0.0,
+0.024271,
+0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_09",
+"explode": [
+-0.0,
+-0.021762,
+-0.012306
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_09_1",
+"explode": [
+-0.0,
+-0.039171,
+-0.022151
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_09_2",
+"explode": [
+-0.0,
+-0.039171,
+-0.022151
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_09_u",
+"explode": [
+0.0,
+0.014562,
+0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_09_l",
+"explode": [
+-0.0,
+-0.010446,
+-0.005907
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_09",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_09",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_09_1",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_09_2",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_09",
+"explode": [
+0.0,
+0.080902,
+0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_09",
+"explode": [
+0.0,
+0.071193,
+0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_10",
+"explode": [
+0.0,
+0.024271,
+0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_10",
+"explode": [
+-0.0,
+-0.017185,
+-0.018157
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_10_1",
+"explode": [
+-0.0,
+-0.030934,
+-0.032682
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_10_2",
+"explode": [
+-0.0,
+-0.030934,
+-0.032682
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_10_u",
+"explode": [
+0.0,
+0.014562,
+0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_10_l",
+"explode": [
+-0.0,
+-0.008249,
+-0.008715
+],
+"subsystem": "crank_train"
+},
+{
+"name": "piston_10",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "pin_10",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_10_1",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "clip_10_2",
+"explode": [
+0.0,
+0.056631,
+0.041145
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring1_10",
+"explode": [
+0.0,
+0.080902,
+0.058779
+],
+"subsystem": "crank_train"
+},
+{
+"name": "ring2_10",
+"explode": [
+0.0,
+0.071193,
+0.051725
+],
+"subsystem": "crank_train"
+},
+{
+"name": "vt_c01_in1_valve",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_in1_lash_cap",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_in1_cotters",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_in1_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_in1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_in1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_in1_follower",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_in1_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_in2_valve",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_in2_lash_cap",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_in2_cotters",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_in2_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_in2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_in2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_in2_follower",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_in2_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_in1_valve",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_in1_lash_cap",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_in1_cotters",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_in1_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_in1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_in1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_in1_follower",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_in1_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_in2_valve",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_in2_lash_cap",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_in2_cotters",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_in2_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_in2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_in2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_in2_follower",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_in2_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_in1_valve",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_in1_lash_cap",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_in1_cotters",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_in1_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_in1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_in1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_in1_follower",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_in1_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_in2_valve",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_in2_lash_cap",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_in2_cotters",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_in2_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_in2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_in2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_in2_follower",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_in2_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_in1_valve",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_in1_lash_cap",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_in1_cotters",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_in1_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_in1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_in1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_in1_follower",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_in1_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_in2_valve",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_in2_lash_cap",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_in2_cotters",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_in2_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_in2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_in2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_in2_follower",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_in2_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_in1_valve",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_in1_lash_cap",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_in1_cotters",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_in1_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_in1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_in1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_in1_follower",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_in1_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_in2_valve",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_in2_lash_cap",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_in2_cotters",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_in2_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+-0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_in2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_in2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_in2_follower",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_in2_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+-0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_ex1_valve",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_ex1_lash_cap",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_ex1_cotters",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_ex1_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_ex1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_ex1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_ex1_follower",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_ex1_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_ex2_valve",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_ex2_lash_cap",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_ex2_cotters",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_ex2_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_ex2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_ex2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_ex2_follower",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c01_ex2_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_ex1_valve",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_ex1_lash_cap",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_ex1_cotters",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_ex1_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_ex1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_ex1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_ex1_follower",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_ex1_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_ex2_valve",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_ex2_lash_cap",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_ex2_cotters",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_ex2_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_ex2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_ex2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_ex2_follower",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c02_ex2_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_ex1_valve",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_ex1_lash_cap",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_ex1_cotters",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_ex1_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_ex1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_ex1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_ex1_follower",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_ex1_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_ex2_valve",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_ex2_lash_cap",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_ex2_cotters",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_ex2_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_ex2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_ex2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_ex2_follower",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c03_ex2_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_ex1_valve",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_ex1_lash_cap",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_ex1_cotters",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_ex1_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_ex1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_ex1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_ex1_follower",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_ex1_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_ex2_valve",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_ex2_lash_cap",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_ex2_cotters",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_ex2_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_ex2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_ex2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_ex2_follower",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c04_ex2_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_ex1_valve",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_ex1_lash_cap",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_ex1_cotters",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_ex1_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_ex1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_ex1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_ex1_follower",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_ex1_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_ex2_valve",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_ex2_lash_cap",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_ex2_cotters",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_ex2_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+-0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_ex2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_ex2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_ex2_follower",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c05_ex2_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+-0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_in1_valve",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_in1_lash_cap",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_in1_cotters",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_in1_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_in1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_in1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_in1_follower",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_in1_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_in2_valve",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_in2_lash_cap",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_in2_cotters",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_in2_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_in2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_in2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_in2_follower",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_in2_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_in1_valve",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_in1_lash_cap",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_in1_cotters",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_in1_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_in1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_in1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_in1_follower",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_in1_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_in2_valve",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_in2_lash_cap",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_in2_cotters",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_in2_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_in2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_in2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_in2_follower",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_in2_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_in1_valve",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_in1_lash_cap",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_in1_cotters",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_in1_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_in1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_in1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_in1_follower",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_in1_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_in2_valve",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_in2_lash_cap",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_in2_cotters",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_in2_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_in2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_in2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_in2_follower",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_in2_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_in1_valve",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_in1_lash_cap",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_in1_cotters",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_in1_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_in1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_in1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_in1_follower",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_in1_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_in2_valve",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_in2_lash_cap",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_in2_cotters",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_in2_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_in2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_in2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_in2_follower",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_in2_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_in1_valve",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_in1_lash_cap",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_in1_cotters",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_in1_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_in1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_in1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_in1_follower",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_in1_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_in2_valve",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_in2_lash_cap",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_in2_cotters",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_in2_pvrs_piston",
+"explode": [
+0.0,
+0.0223,
+0.0113
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_in2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_in2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_in2_follower",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_in2_pivot_shaft",
+"explode": [
+0.0,
+0.0446,
+0.0227
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_ex1_valve",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_ex1_lash_cap",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_ex1_cotters",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_ex1_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_ex1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_ex1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_ex1_follower",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_ex1_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_ex2_valve",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_ex2_lash_cap",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_ex2_cotters",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_ex2_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_ex2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_ex2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_ex2_follower",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c06_ex2_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_ex1_valve",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_ex1_lash_cap",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_ex1_cotters",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_ex1_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_ex1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_ex1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_ex1_follower",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_ex1_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_ex2_valve",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_ex2_lash_cap",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_ex2_cotters",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_ex2_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_ex2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_ex2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_ex2_follower",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c07_ex2_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_ex1_valve",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_ex1_lash_cap",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_ex1_cotters",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_ex1_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_ex1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_ex1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_ex1_follower",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_ex1_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_ex2_valve",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_ex2_lash_cap",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_ex2_cotters",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_ex2_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_ex2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_ex2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_ex2_follower",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c08_ex2_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_ex1_valve",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_ex1_lash_cap",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_ex1_cotters",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_ex1_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_ex1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_ex1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_ex1_follower",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_ex1_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_ex2_valve",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_ex2_lash_cap",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_ex2_cotters",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_ex2_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_ex2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_ex2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_ex2_follower",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c09_ex2_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_ex1_valve",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_ex1_lash_cap",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_ex1_cotters",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_ex1_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_ex1_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_ex1_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_ex1_follower",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_ex1_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_ex2_valve",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_ex2_lash_cap",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_ex2_cotters",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_ex2_pvrs_piston",
+"explode": [
+0.0,
+0.0177,
+0.0177
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_ex2_guide",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_ex2_seat",
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_ex2_follower",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_c10_ex2_pivot_shaft",
+"explode": [
+0.0,
+0.0354,
+0.0354
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_camshaft_a_in",
+"explode": [
+0.0,
+0.1,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_quill_a_in",
+"explode": [
+-0.25,
+0.1,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_camshaft_a_ex",
+"explode": [
+0.0,
+0.1,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_quill_a_ex",
+"explode": [
+-0.25,
+0.1,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_camshaft_b_in",
+"explode": [
+0.0,
+0.1,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_quill_b_in",
+"explode": [
+-0.25,
+0.1,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_camshaft_b_ex",
+"explode": [
+0.0,
+0.1,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_quill_b_ex",
+"explode": [
+-0.25,
+0.1,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_crank_gear",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_idler1_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_idler2_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_head_idler_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_head_idler_spring_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_exhaust_cam_gear_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_link_gear_exhaust_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_link_idler_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_link_idler_spring_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_link_gear_inlet_A",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_idler1_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_idler2_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_head_idler_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_head_idler_spring_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_exhaust_cam_gear_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_link_gear_exhaust_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_link_idler_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_link_idler_spring_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_link_gear_inlet_B",
+"explode": [
+-0.12,
+0.0,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "bh_block",
+"subsystem": "block_heads",
+"role": "housing"
+},
+{
+"name": "bh_bedplate",
+"explode": [
+0.0,
+-0.15,
+-0.0
+],
+"subsystem": "block_heads",
+"role": "housing"
+},
+{
+"name": "bh_head_a",
+"explode": [
+0.0,
+0.2023,
+-0.1469
+],
+"subsystem": "block_heads",
+"role": "housing"
+},
+{
+"name": "bh_head_b",
+"explode": [
+0.0,
+0.2023,
+0.1469
+],
+"subsystem": "block_heads",
+"role": "housing"
+},
+{
+"name": "ie_tb_01",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_01",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_01",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_01",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_02",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_02",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_02",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_02",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_03",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_03",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_03",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_03",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_04",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_04",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_04",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_04",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_05",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_05",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_05",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_05",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tshaft_a",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_carrier_a",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_post_a1",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_post_a2",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_actuator_a",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_actrod_a",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_06",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_06",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_06",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_06",
+"explode": [
+0.0,
+0.2188,
+0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_07",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_07",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_07",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_07",
+"explode": [
+0.0,
+0.2188,
+0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_08",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_08",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_08",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_08",
+"explode": [
+0.0,
+0.2188,
+0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_09",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_09",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_09",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_09",
+"explode": [
+0.0,
+0.2188,
+0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_10",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_10",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_10",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_10",
+"explode": [
+0.0,
+0.2188,
+0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tshaft_b",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_carrier_b",
+"explode": [
+0.0,
+0.2188,
+0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_post_b1",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_post_b2",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_actuator_b",
+"explode": [
+0.0,
+0.2188,
+0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_actrod_b",
+"explode": [
+0.0,
+0.2188,
+0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_airbox_tray",
+"explode": [
+0.0,
+0.16,
+-0.0
+],
+"subsystem": "intake_exhaust",
+"role": "housing"
+},
+{
+"name": "ie_airbox_lid",
+"explode": [
+0.0,
+0.42,
+-0.0
+],
+"subsystem": "intake_exhaust",
+"role": "housing"
+},
+{
+"name": "ie_airbox_splitter",
+"explode": [
+0.0,
+0.3,
+-0.0
+],
+"subsystem": "intake_exhaust",
+"role": "housing"
+},
+{
+"name": "ie_airbox_inlet",
+"explode": [
+-0.2,
+0.42,
+-0.0
+],
+"subsystem": "intake_exhaust",
+"role": "housing"
+},
+{
+"name": "ie_exflange_01",
+"explode": [
+0.0,
+-0.0235,
+-0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_01",
+"explode": [
+0.0,
+-0.04,
+-0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_02",
+"explode": [
+0.0,
+-0.0235,
+-0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_02",
+"explode": [
+0.0,
+-0.04,
+-0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_03",
+"explode": [
+0.0,
+-0.0235,
+-0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_03",
+"explode": [
+0.0,
+-0.04,
+-0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_04",
+"explode": [
+0.0,
+-0.0235,
+-0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_04",
+"explode": [
+0.0,
+-0.04,
+-0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_05",
+"explode": [
+0.0,
+-0.0235,
+-0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_05",
+"explode": [
+0.0,
+-0.04,
+-0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_collector_a",
+"explode": [
+0.12,
+-0.04,
+-0.17
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_06",
+"explode": [
+0.0,
+-0.0235,
+0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_06",
+"explode": [
+0.0,
+-0.04,
+0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_07",
+"explode": [
+0.0,
+-0.0235,
+0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_07",
+"explode": [
+0.0,
+-0.04,
+0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_08",
+"explode": [
+0.0,
+-0.0235,
+0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_08",
+"explode": [
+0.0,
+-0.04,
+0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_09",
+"explode": [
+0.0,
+-0.0235,
+0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_09",
+"explode": [
+0.0,
+-0.04,
+0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_10",
+"explode": [
+0.0,
+-0.0235,
+0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_10",
+"explode": [
+0.0,
+-0.04,
+0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_collector_b",
+"explode": [
+0.12,
+-0.04,
+0.17
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "cdp_cam_cover_a",
+"explode": [
+0.0,
+0.1456,
+-0.1058
+],
+"subsystem": "covers_drives_pumps",
+"role": "housing"
+},
+{
+"name": "cdp_cam_cover_b",
+"explode": [
+0.0,
+0.1456,
+0.1058
+],
+"subsystem": "covers_drives_pumps",
+"role": "housing"
+},
+{
+"name": "cdp_gear_case_cover",
+"explode": [
+-0.15,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps",
+"role": "housing"
+},
+{
+"name": "cdp_head_idler_stub_a",
+"explode": [
+0.0,
+0.0,
+-0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_idler2_stub_a",
+"explode": [
+0.0,
+0.0,
+-0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_head_idler_stub_b",
+"explode": [
+0.0,
+0.0,
+0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_idler2_stub_b",
+"explode": [
+0.0,
+0.0,
+0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_gear_oil_pump_a",
+"explode": [
+-0.08,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_gear_oil_pump_b",
+"explode": [
+-0.08,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_gear_water_pump",
+"explode": [
+-0.08,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_water_pump_body",
+"explode": [
+-0.28,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_gear_fuel_pump_pad",
+"explode": [
+-0.08,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_gear_alternator",
+"explode": [
+-0.08,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_alternator_body",
+"explode": [
+-0.28,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_gear_hydraulic_pump",
+"explode": [
+-0.08,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_hydraulic_pump_body",
+"explode": [
+-0.28,
+0.0,
+-0.0
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_feed_a0_housing",
+"explode": [
+0.0,
+0.0,
+-0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_feed_a0_outer",
+"explode": [
+0.0,
+0.0,
+-0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_feed_a0_inner",
+"explode": [
+0.0,
+0.0,
+-0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a1_housing",
+"explode": [
+0.0,
+0.0,
+-0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a1_outer",
+"explode": [
+0.0,
+0.0,
+-0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a1_inner",
+"explode": [
+0.0,
+0.0,
+-0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a2_housing",
+"explode": [
+0.0,
+0.0,
+-0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a2_outer",
+"explode": [
+0.0,
+0.0,
+-0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a2_inner",
+"explode": [
+0.0,
+0.0,
+-0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a3_housing",
+"explode": [
+0.0,
+0.0,
+-0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a3_outer",
+"explode": [
+0.0,
+0.0,
+-0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a3_inner",
+"explode": [
+0.0,
+0.0,
+-0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a4_housing",
+"explode": [
+0.0,
+0.0,
+-0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a4_outer",
+"explode": [
+0.0,
+0.0,
+-0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a4_inner",
+"explode": [
+0.0,
+0.0,
+-0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a5_housing",
+"explode": [
+0.0,
+0.0,
+-0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a5_outer",
+"explode": [
+0.0,
+0.0,
+-0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_a5_inner",
+"explode": [
+0.0,
+0.0,
+-0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b0_housing",
+"explode": [
+0.0,
+0.0,
+0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b0_outer",
+"explode": [
+0.0,
+0.0,
+0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b0_inner",
+"explode": [
+0.0,
+0.0,
+0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b1_housing",
+"explode": [
+0.0,
+0.0,
+0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b1_outer",
+"explode": [
+0.0,
+0.0,
+0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b1_inner",
+"explode": [
+0.0,
+0.0,
+0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b2_housing",
+"explode": [
+0.0,
+0.0,
+0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b2_outer",
+"explode": [
+0.0,
+0.0,
+0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b2_inner",
+"explode": [
+0.0,
+0.0,
+0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b3_housing",
+"explode": [
+0.0,
+0.0,
+0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b3_outer",
+"explode": [
+0.0,
+0.0,
+0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b3_inner",
+"explode": [
+0.0,
+0.0,
+0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b4_housing",
+"explode": [
+0.0,
+0.0,
+0.12
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b4_outer",
+"explode": [
+0.0,
+0.0,
+0.19
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cdp_scav_b4_inner",
+"explode": [
+0.0,
+0.0,
+0.25
+],
+"subsystem": "covers_drives_pumps"
+},
+{
+"name": "cfi_basket",
+"explode": [
+0.072,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_cover",
+"explode": [
+0.18,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_hub",
+"explode": [
+0.096,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_pressure_plate",
+"explode": [
+0.156,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_diaphragm",
+"explode": [
+0.168,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_central_bolt",
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_insert",
+"explode": [
+0.012,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_driven_1",
+"explode": [
+0.024,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_drive_1",
+"explode": [
+0.036,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_driven_2",
+"explode": [
+0.048,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_drive_2",
+"explode": [
+0.06,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_driven_3",
+"explode": [
+0.084,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_drive_3",
+"explode": [
+0.108,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_driven_4",
+"explode": [
+0.12,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_drive_4",
+"explode": [
+0.132,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_driven_5",
+"explode": [
+0.144,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_damper_housing",
+"explode": [
+0.192,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_damper_lid",
+"explode": [
+0.288,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_damper_ring",
+"explode": [
+0.204,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_housing_bolt_1",
+"explode": [
+0.216,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_housing_bolt_2",
+"explode": [
+0.228,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_housing_bolt_3",
+"explode": [
+0.24,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_housing_bolt_4",
+"explode": [
+0.252,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_housing_bolt_5",
+"explode": [
+0.264,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_housing_bolt_6",
+"explode": [
+0.276,
+0.0,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_01",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_02",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_03",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_04",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_05",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_rail_a",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_06",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_07",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_08",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_09",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_10",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_rail_b",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_regulator",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_01",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_01",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_02",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_02",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_03",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_03",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_04",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_04",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_05",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_05",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_loom_a",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_06",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_06",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_07",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_07",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_08",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_08",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_09",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_09",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_plug_10",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_coil_10",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_loom_b",
+"explode": [
+0.0,
+0.1,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+}
+],
+"smooth": [
+"cdp_alternator_body",
+"cdp_feed_a0_housing",
+"cdp_hydraulic_pump_body",
+"cdp_scav_a1_housing",
+"cdp_scav_a2_housing",
+"cdp_scav_a3_housing",
+"cdp_scav_a4_housing",
+"cdp_scav_a5_housing",
+"cdp_scav_b0_housing",
+"cdp_scav_b1_housing",
+"cdp_scav_b2_housing",
+"cdp_scav_b3_housing",
+"cdp_scav_b4_housing",
+"cdp_water_pump_body",
+"ie_airbox_inlet",
+"ie_airbox_lid",
+"ie_airbox_splitter",
+"ie_airbox_tray",
+"ie_collector_a",
+"ie_collector_b",
+"ie_primary_01",
+"ie_primary_02",
+"ie_primary_03",
+"ie_primary_04",
+"ie_primary_05",
+"ie_primary_06",
+"ie_primary_07",
+"ie_primary_08",
+"ie_primary_09",
+"ie_primary_10",
+"ie_trumpet_01",
+"ie_trumpet_02",
+"ie_trumpet_03",
+"ie_trumpet_04",
+"ie_trumpet_05",
+"ie_trumpet_06",
+"ie_trumpet_07",
+"ie_trumpet_08",
+"ie_trumpet_09",
+"ie_trumpet_10"
+]
+}

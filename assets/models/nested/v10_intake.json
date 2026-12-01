@@ -1,0 +1,530 @@
+{
+"size_mb": 4.9,
+"parts": [
+{
+"name": "ie_tb_01",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_01",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_01",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_01",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_02",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_02",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_02",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_02",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_03",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_03",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_03",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_03",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_04",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_04",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_04",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_04",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_05",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_05",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_05",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_05",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tshaft_a",
+"explode": [
+0.0,
+0.0895,
+-0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_carrier_a",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_post_a1",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_post_a2",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_actuator_a",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_actrod_a",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_06",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_06",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_06",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_06",
+"explode": [
+0.0,
+0.2188,
+0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_07",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_07",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_07",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_07",
+"explode": [
+0.0,
+0.2188,
+0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_08",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_08",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_08",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_08",
+"explode": [
+0.0,
+0.2188,
+0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_09",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_09",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_09",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_09",
+"explode": [
+0.0,
+0.2188,
+0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tb_10",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tplate_10",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_runner_10",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_trumpet_10",
+"explode": [
+0.0,
+0.2188,
+0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_tshaft_b",
+"explode": [
+0.0,
+0.0895,
+0.0094
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_carrier_b",
+"explode": [
+0.0,
+0.2188,
+0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_post_b1",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_post_b2",
+"explode": [
+0.0,
+0.2188,
+-0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_actuator_b",
+"explode": [
+0.0,
+0.2188,
+0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_actrod_b",
+"explode": [
+0.0,
+0.2188,
+0.023
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_airbox_tray",
+"explode": [
+0.0,
+0.16,
+-0.0
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_airbox_lid",
+"explode": [
+0.0,
+0.42,
+-0.0
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_airbox_splitter",
+"explode": [
+0.0,
+0.3,
+-0.0
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_airbox_inlet",
+"explode": [
+-0.2,
+0.42,
+-0.0
+],
+"subsystem": "intake_exhaust"
+}
+],
+"view": [
+0.6,
+0.5,
+1.0
+],
+"smooth": [
+"ie_airbox_inlet",
+"ie_airbox_lid",
+"ie_airbox_splitter",
+"ie_airbox_tray",
+"ie_trumpet_01",
+"ie_trumpet_02",
+"ie_trumpet_03",
+"ie_trumpet_04",
+"ie_trumpet_05",
+"ie_trumpet_06",
+"ie_trumpet_07",
+"ie_trumpet_08",
+"ie_trumpet_09",
+"ie_trumpet_10"
+]
+}

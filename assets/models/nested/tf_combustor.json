@@ -1,0 +1,22 @@
+{
+"units": "mm, engine axis = GLB x",
+"parts": [
+{
+"name": "combustor_liner",
+"explode": [
+-148.0,
+0.0,
+0.0
+]
+},
+{
+"name": "combustor_case",
+"explode": [
+148.0,
+0.0,
+0.0
+],
+"role": "housing"
+}
+]
+}

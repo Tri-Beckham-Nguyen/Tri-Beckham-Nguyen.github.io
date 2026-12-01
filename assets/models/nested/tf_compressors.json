@@ -1,0 +1,37 @@
+{
+"units": "mm, engine axis = GLB x",
+"parts": [
+{
+"name": "hpc_stator",
+"explode": [
+-534.0,
+0.0,
+0.0
+]
+},
+{
+"name": "hpc_rotor",
+"explode": [
+-178.0,
+0.0,
+0.0
+]
+},
+{
+"name": "booster_stator",
+"explode": [
+178.0,
+0.0,
+0.0
+]
+},
+{
+"name": "booster_rotor",
+"explode": [
+534.0,
+0.0,
+0.0
+]
+}
+]
+}

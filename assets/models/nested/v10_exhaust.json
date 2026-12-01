@@ -1,0 +1,222 @@
+{
+"size_mb": 3.84,
+"parts": [
+{
+"name": "ie_exflange_01",
+"explode": [
+0.0,
+-0.0235,
+-0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_01",
+"explode": [
+0.0,
+-0.04,
+-0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_02",
+"explode": [
+0.0,
+-0.0235,
+-0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_02",
+"explode": [
+0.0,
+-0.04,
+-0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_03",
+"explode": [
+0.0,
+-0.0235,
+-0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_03",
+"explode": [
+0.0,
+-0.04,
+-0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_04",
+"explode": [
+0.0,
+-0.0235,
+-0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_04",
+"explode": [
+0.0,
+-0.04,
+-0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_05",
+"explode": [
+0.0,
+-0.0235,
+-0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_05",
+"explode": [
+0.0,
+-0.04,
+-0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_collector_a",
+"explode": [
+0.12,
+-0.04,
+-0.17
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_06",
+"explode": [
+0.0,
+-0.0235,
+0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_06",
+"explode": [
+0.0,
+-0.04,
+0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_07",
+"explode": [
+0.0,
+-0.0235,
+0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_07",
+"explode": [
+0.0,
+-0.04,
+0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_08",
+"explode": [
+0.0,
+-0.0235,
+0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_08",
+"explode": [
+0.0,
+-0.04,
+0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_09",
+"explode": [
+0.0,
+-0.0235,
+0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_09",
+"explode": [
+0.0,
+-0.04,
+0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_exflange_10",
+"explode": [
+0.0,
+-0.0235,
+0.0324
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_primary_10",
+"explode": [
+0.0,
+-0.04,
+0.14
+],
+"subsystem": "intake_exhaust"
+},
+{
+"name": "ie_collector_b",
+"explode": [
+0.12,
+-0.04,
+0.17
+],
+"subsystem": "intake_exhaust"
+}
+],
+"view": [
+0.6,
+0.5,
+1.0
+],
+"smooth": [
+"ie_collector_a",
+"ie_collector_b",
+"ie_primary_01",
+"ie_primary_02",
+"ie_primary_03",
+"ie_primary_04",
+"ie_primary_05",
+"ie_primary_06",
+"ie_primary_07",
+"ie_primary_08",
+"ie_primary_09",
+"ie_primary_10"
+]
+}

@@ -1,0 +1,546 @@
+{
+"size_mb": 1.01,
+"parts": [
+{
+"name": "rod_01",
+"explode": [
+0.0,
+0.024271,
+-0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_01",
+"explode": [
+-0.0,
+-0.018428,
+0.016894
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_01_1",
+"explode": [
+-0.0,
+-0.033171,
+0.030409
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_01_2",
+"explode": [
+-0.0,
+-0.033171,
+0.030409
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_01_u",
+"explode": [
+0.0,
+0.014562,
+-0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_01_l",
+"explode": [
+-0.0,
+-0.008846,
+0.008109
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_02",
+"explode": [
+0.0,
+0.024271,
+-0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_02",
+"explode": [
+-0.0,
+-0.022579,
+0.010734
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_02_1",
+"explode": [
+-0.0,
+-0.040641,
+0.01932
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_02_2",
+"explode": [
+-0.0,
+-0.040641,
+0.01932
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_02_u",
+"explode": [
+0.0,
+0.014562,
+-0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_02_l",
+"explode": [
+-0.0,
+-0.010838,
+0.005152
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_03",
+"explode": [
+0.0,
+0.024271,
+-0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_03",
+"explode": [
+-0.0,
+-0.020225,
+0.014695
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_03_1",
+"explode": [
+-0.0,
+-0.036406,
+0.02645
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_03_2",
+"explode": [
+-0.0,
+-0.036406,
+0.02645
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_03_u",
+"explode": [
+0.0,
+0.014562,
+-0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_03_l",
+"explode": [
+-0.0,
+-0.009708,
+0.007053
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_04",
+"explode": [
+0.0,
+0.024271,
+-0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_04",
+"explode": [
+-0.0,
+-0.017185,
+0.018157
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_04_1",
+"explode": [
+-0.0,
+-0.030934,
+0.032682
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_04_2",
+"explode": [
+-0.0,
+-0.030934,
+0.032682
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_04_u",
+"explode": [
+0.0,
+0.014562,
+-0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_04_l",
+"explode": [
+-0.0,
+-0.008249,
+0.008715
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_05",
+"explode": [
+0.0,
+0.024271,
+-0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_05",
+"explode": [
+-0.0,
+-0.021762,
+0.012306
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_05_1",
+"explode": [
+-0.0,
+-0.039171,
+0.022151
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_05_2",
+"explode": [
+-0.0,
+-0.039171,
+0.022151
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_05_u",
+"explode": [
+0.0,
+0.014562,
+-0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_05_l",
+"explode": [
+-0.0,
+-0.010446,
+0.005907
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_06",
+"explode": [
+0.0,
+0.024271,
+0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_06",
+"explode": [
+-0.0,
+-0.018428,
+-0.016894
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_06_1",
+"explode": [
+-0.0,
+-0.033171,
+-0.030409
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_06_2",
+"explode": [
+-0.0,
+-0.033171,
+-0.030409
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_06_u",
+"explode": [
+0.0,
+0.014562,
+0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_06_l",
+"explode": [
+-0.0,
+-0.008846,
+-0.008109
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_07",
+"explode": [
+0.0,
+0.024271,
+0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_07",
+"explode": [
+-0.0,
+-0.020225,
+-0.014695
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_07_1",
+"explode": [
+-0.0,
+-0.036406,
+-0.02645
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_07_2",
+"explode": [
+-0.0,
+-0.036406,
+-0.02645
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_07_u",
+"explode": [
+0.0,
+0.014562,
+0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_07_l",
+"explode": [
+-0.0,
+-0.009708,
+-0.007053
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_08",
+"explode": [
+0.0,
+0.024271,
+0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_08",
+"explode": [
+-0.0,
+-0.022579,
+-0.010734
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_08_1",
+"explode": [
+-0.0,
+-0.040641,
+-0.01932
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_08_2",
+"explode": [
+-0.0,
+-0.040641,
+-0.01932
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_08_u",
+"explode": [
+0.0,
+0.014562,
+0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_08_l",
+"explode": [
+-0.0,
+-0.010838,
+-0.005152
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_09",
+"explode": [
+0.0,
+0.024271,
+0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_09",
+"explode": [
+-0.0,
+-0.021762,
+-0.012306
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_09_1",
+"explode": [
+-0.0,
+-0.039171,
+-0.022151
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_09_2",
+"explode": [
+-0.0,
+-0.039171,
+-0.022151
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_09_u",
+"explode": [
+0.0,
+0.014562,
+0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_09_l",
+"explode": [
+-0.0,
+-0.010446,
+-0.005907
+],
+"subsystem": "crank_train"
+},
+{
+"name": "rod_10",
+"explode": [
+0.0,
+0.024271,
+0.017634
+],
+"subsystem": "crank_train"
+},
+{
+"name": "cap_10",
+"explode": [
+-0.0,
+-0.017185,
+-0.018157
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_10_1",
+"explode": [
+-0.0,
+-0.030934,
+-0.032682
+],
+"subsystem": "crank_train"
+},
+{
+"name": "bolt_10_2",
+"explode": [
+-0.0,
+-0.030934,
+-0.032682
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_10_u",
+"explode": [
+0.0,
+0.014562,
+0.01058
+],
+"subsystem": "crank_train"
+},
+{
+"name": "be_shell_10_l",
+"explode": [
+-0.0,
+-0.008249,
+-0.008715
+],
+"subsystem": "crank_train"
+}
+],
+"smooth": []
+}

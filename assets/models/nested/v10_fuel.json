@@ -1,0 +1,123 @@
+{
+"size_mb": 0.28,
+"parts": [
+{
+"name": "cfi_injector_01",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_02",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_03",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_04",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_05",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_rail_a",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_06",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_07",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_08",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_09",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_injector_10",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_rail_b",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+},
+{
+"name": "cfi_regulator",
+"explode": [
+0.0,
+0.06,
+0.0
+],
+"subsystem": "clutch_fuel_ignition"
+}
+],
+"smooth": []
+}

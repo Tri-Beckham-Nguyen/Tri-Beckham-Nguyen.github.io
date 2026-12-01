@@ -1,0 +1,78 @@
+{
+"size_mb": 0.87,
+"parts": [
+{
+"name": "vt_camshaft_a_in",
+"explode": [
+0.0,
+0.1,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_quill_a_in",
+"explode": [
+-0.25,
+0.1,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_camshaft_a_ex",
+"explode": [
+0.0,
+0.1,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_quill_a_ex",
+"explode": [
+-0.25,
+0.1,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_camshaft_b_in",
+"explode": [
+0.0,
+0.1,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_quill_b_in",
+"explode": [
+-0.25,
+0.1,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_camshaft_b_ex",
+"explode": [
+0.0,
+0.1,
+-0.0
+],
+"subsystem": "valve_train"
+},
+{
+"name": "vt_quill_b_ex",
+"explode": [
+-0.25,
+0.1,
+-0.0
+],
+"subsystem": "valve_train"
+}
+],
+"smooth": []
+}

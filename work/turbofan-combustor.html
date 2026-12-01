@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbofan combustor · Tri Nguyen</title>
+<meta name="description" content="Turbofan Combustor">
+<meta property="og:title" content="Turbofan combustor · Tri Nguyen"><meta property="og:description" content="Turbofan Combustor"><meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0d10'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23d9a35b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23e9e6df'/%3E%3C/svg%3E"><link rel="icon" type="image/png" sizes="48x48" href="../favicon.png">
+<meta property="og:image" content="https://tri-beckham-nguyen.github.io/assets/img/social/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Tri Nguyen: engineering portfolio"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://tri-beckham-nguyen.github.io/assets/img/social/preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=2a8705c9">
+<script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.min.js"}}</script>
+<style>.nest-tile{display:grid;place-items:center;min-height:180px;background:radial-gradient(circle at 50% 40%,#1c2230,#0b0d12)}
+.nest-tile span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}.nest-group{outline:1px solid rgba(255,255,255,.12)}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="../index.html">Tri Nguyen</a><nav aria-label="Primary"><a href="../index.html#about">About</a><a href="../index.html#work">Work</a><a href="../domains/fun-facts.html">Fun facts</a><a href="../index.html#contact">Contact</a></nav></header>
+<main id="main">
+<section class="cs-hero glb" aria-label="Interactive 3D model of the turbofan combustor"><canvas data-nest='{&quot;preset&quot;: &quot;turbofan&quot;, &quot;keep&quot;: &quot;^combustor_&quot;, &quot;module&quot;: &quot;combustor&quot;}' aria-label="Interactive 3D model of the turbofan combustor. Drag to orbit, scroll to zoom."></canvas><div class="v-tools mono"><button type="button" data-v="explode" aria-pressed="false">Exploded</button><button type="button" data-v="reset">Reset view</button></div><span class="mono hint">Drag to orbit</span><span class="mono" data-status>3D</span></section>
+<div class="wrap">
+<header class="cs-head"><a class="mono crumb" href="turbofan-modules.html">← Two-spool turbofan</a><h1>Combustor</h1><p class="lede">Annular combustor liner and case.</p><div class="cs-meta mono"><div>Revision<b>C, parked 26 Nov 2026</b></div><div>Status<b>Parked with known failures</b></div><div>State<b>Rev C</b></div></div></header>
+<section class="studies" aria-labelledby="h-studies"><h2 id="h-studies">Studies</h2><ol class="study-index"><li><a href="#study-tf-combustion">Combustion check (burner exit temperature)</a><span class="badges"><span class="mono state" data-state="finished">Finished</span><span class="mono vstate" data-val="validated-against-published-data,-with-limits">Validation: validated against published data, with limits</span></span></li></ol><article class="panel reveal study" id="study-tf-combustion" data-state="finished"><header><h3><span class="mono n">01</span> Combustion check (burner exit temperature)</h3><span class="badges"><span class="mono state">Finished</span><span class="mono vstate" data-val="validated-against-published-data,-with-limits">Validation: validated against published data, with limits</span></span></header><dl><div class="wait"><dt class="mono">Method</dt><dd>Not yet available.</dd></div><div class="wait"><dt class="mono">Inputs and sources</dt><dd>Not yet available.</dd></div><div class=""><dt class="mono">Result</dt><dd>The burner was modelled with real fuel chemistry (chemical equilibrium, with n-dodecane as a Jet A surrogate) in place of a single fuel-energy number, at the design point. At the fuel flow the cycle computed, the burner exit is about 1684 K for Jet A and 1708 K for the surrogate fuel, against the 1650 K the cycle assumed: 34 to 58 K hotter. Holding 1650 K would need 4.9 to 8.0% less fuel. The turbine verdicts do not change: HPT low-cycle fatigue already fails and gets worse, and creep life still passes its 20,000 h limit, but the margin is cut from 7.5 times to 3.1 times (Jet A estimate) or 1.8 times (surrogate fuel).</dd></div><div class=""><dt class="mono">Validation and its error</dt><dd>Validated before use: within 1% of the NASA TP-2359 equilibrium flame temperatures (24 of 24 points) and within 1.5% of the P&amp;W Energy Efficient Engine burner exit temperatures in NASA CR-159647 (5 of 5). Limits: the single-component surrogate fuel reads 15 to 20 K hot against the published engine burner (about 1 to 1.5% at equal fuel-air ratio; the Jet A estimate corrects for it); equilibrium chemistry gives a mixed-mean exit temperature, with no kinetics, pattern factor or emissions; the combustion efficiency and pressure loss are the cycle&#x27;s assumptions; the turbine effect is a hand estimate, not a rerun; neither validation is a measured exit temperature.</dd></div><div class="wait"><dt class="mono">Design consequence</dt><dd>Not yet available.</dd></div></dl><div class="figs"><figure><img src="../assets/img/turbofan/burner_exit_vs_far.png" alt="Burner exit temperature against fuel-air ratio at sea-level take-off" loading="lazy" decoding="async"><figcaption class="mono">Burner exit temperature against fuel-air ratio at sea-level take-off</figcaption></figure></div></article></section>
+</div>
+</main>
+<div class="wrap"><footer><span class="q">“Anything under 100% is 50/50.” — Either a very determined engineer or a high roller</span><span class="mono">© 2026 Tri Nguyen · No trackers</span></footer></div>
+<script type="module" src="../assets/js/site.js?v=dd96fab9"></script>
+<script type="module">import { autoMount } from "../assets/js/model-viewer.js?v=552513f2"; autoMount();</script>
+<script type="module" src="../assets/js/nested.js?v=3a427292"></script>
+</body>
+</html>

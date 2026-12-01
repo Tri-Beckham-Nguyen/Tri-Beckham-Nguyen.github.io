@@ -1,0 +1,24 @@
+{
+"size_mb": 2.0,
+"parts": [
+{
+"name": "bh_head_a",
+"explode": [
+0.0,
+0.2023,
+-0.1469
+],
+"subsystem": "block_heads"
+},
+{
+"name": "bh_head_b",
+"explode": [
+0.0,
+0.2023,
+0.1469
+],
+"subsystem": "block_heads"
+}
+],
+"smooth": []
+}
