@@ -433,3 +433,12 @@ footer .q { font: italic 300 18px var(--serif); color: var(--ink2); }
 .evidence { border-top: 1px solid var(--rule); padding: 12px 0 0; } .evidence summary { cursor: pointer; color: var(--mute); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 .evidence ul { margin: 10px 0 0; padding-left: 18px; color: var(--ink2); font-size: 14px; } .evidence li { margin: 0 0 6px; }
 .study .figs { grid-template-columns: 1fr; } .study .figs figure { max-width: 900px; }
+
+/* v25: a study opens with three plain lines (question, finding, what was done) and its figure beside them. */
+.study-lead { display: grid; gap: 24px; align-items: start; padding: 4px 0 18px; border-bottom: 1px solid var(--rule); margin-bottom: 14px; }
+.study-lead.with-fig { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.study-lead dl { margin: 0; display: grid; gap: 12px; }
+.study-lead dt { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin: 0 0 3px; }
+.study-lead dd { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink); }
+.study-lead .figs { margin: 0; grid-template-columns: 1fr; }
+@media (max-width: 900px) { .study-lead.with-fig { grid-template-columns: 1fr; } }
