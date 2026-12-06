@@ -442,3 +442,8 @@ footer .q { font: italic 300 18px var(--serif); color: var(--ink2); }
 .study-lead dd { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink); }
 .study-lead .figs { margin: 0; grid-template-columns: 1fr; }
 @media (max-width: 900px) { .study-lead.with-fig { grid-template-columns: 1fr; } }
+
+/* v26: V10 overview hero (master render) */
+.v10-hero{margin:2rem 0 1.5rem}
+.v10-hero img{display:block;width:100%;height:auto;border-radius:6px}
+.v10-hero figcaption{margin-top:.6rem}
