@@ -447,3 +447,18 @@ footer .q { font: italic 300 18px var(--serif); color: var(--ink2); }
 .v10-hero{margin:2rem 0 1.5rem}
 .v10-hero img{display:block;width:100%;height:auto;border-radius:6px}
 .v10-hero figcaption{margin-top:.6rem}
+
+/* v27 (18 Dec): a long verdict wraps instead of pushing study pages sideways on a phone; header links and the
+   evidence toggle get 24 px tap targets (WCAG 2.2 target size). */
+.badges { min-width: 0; }
+.vstate { white-space: normal; text-align: right; overflow-wrap: anywhere; }
+.study-index li > a { flex: 1 1 14em; }
+.study-index li > .badges { flex: 1 1 16em; }
+@media (max-width: 700px) {
+  .study-index li { flex-wrap: wrap; gap: 4px 16px; }
+  .study-index li > .badges, .study header .badges { justify-content: flex-start; }
+  .vstate { text-align: left; }
+}
+.top .brand, .top nav a { display: inline-block; padding: 5px 0; }
+.top { padding-top: 13px; padding-bottom: 13px; }
+.evidence summary { padding: 5px 0; }
