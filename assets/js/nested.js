@@ -1,6 +1,6 @@
 // Mounting for the nested V10 and turbofan cards (written by tools/build_nested.py). Uses the site's own viewer.
 import * as THREE from 'three';
-import { mountModel, MODELS } from './model-viewer.js?v=552513f2';
+import { mountModel, MODELS } from './model-viewer.js?v=bc7e94cf';
 const rx = (s) => new RegExp(s);
 
 // Motion: the released motion laws (nested-models/v10_motion.json, from each package's motion_form.json) drive the

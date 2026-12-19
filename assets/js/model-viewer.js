@@ -458,14 +458,14 @@ export function autoMount(root = document) {
       const status = stage.querySelector('[data-status]');
       if (!live) { if (status) status.textContent = 'Studio render'; continue; }  // poster stays
       const onProgress = (p) => { if (status) status.textContent = p < 1 ? `Loading ${Math.round(p * 100)}%` : 'Live 3D'; };
-      const fail = (err) => { if (status) status.textContent = 'Studio render'; console.error(err); };  // poster stays
+      const onLoadError = (err) => { if (status) status.textContent = 'Studio render'; console.error(err); };  // poster stays
       if (c.dataset.glb) {
         // Blender-pipeline model: assets/models/glb/<name>.glb + <name>.json (parts, housing, explode, camera).
         const name = c.dataset.glb, dir = base + 'assets/models/glb/';
         // 0.95: the assembled model is framed on its own (no longer with its exploded extents), so allow a little more room.
         const load = (manifest) => mountModel(c, Object.assign({ pbr: true, fit: true, fitMargin: 0.95, zoom: true, view: viewOf(manifest) },
           JSON.parse(c.dataset.opts || '{}'), { src: dir + name + '.glb', manifest, onProgress }))
-          .then((api) => { c.viewer = api; wireTools(stage, api); }).catch(fail);
+          .then((api) => { c.viewer = api; wireTools(stage, api); }).catch(onLoadError);
         fetch(dir + name + '.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((manifest) => {
           // Heavy models (over 4 MB) never load by themselves: the poster stays until the visitor asks.
           const mb = +manifest.size_mb || 0;
@@ -484,7 +484,7 @@ export function autoMount(root = document) {
       const man = c.dataset.manifest ? fetch(base + 'assets/models/' + c.dataset.model + '.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
                                      : Promise.resolve({});
       man.then((manifest) => mountModel(c, Object.assign({}, preset, JSON.parse(c.dataset.opts || '{}'), { src: base + preset.src, manifest, onProgress })))
-        .then((api) => { c.viewer = api; wireTools(stage, api); }).catch(fail);
+        .then((api) => { c.viewer = api; wireTools(stage, api); }).catch(onLoadError);
     }
   }, { rootMargin: '300px' });
   canvases.forEach((c) => io.observe(c));

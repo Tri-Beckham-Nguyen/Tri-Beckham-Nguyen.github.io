@@ -1,4 +1,4 @@
-/* Tri Nguyen — portfolio. Direction B "Hangar": graphite, one warm accent. */
+/* Tri Nguyen: portfolio. Direction B "Hangar": graphite, one warm accent. */
 :root {
   --bg: #0b0d10; --bg2: #111419; --ink: #e9e6df; --ink2: #bfc2c7; --mute: #8b8f96; --rule: #22262c;
   --accent: #d9a35b; --plate: #f4f3ef;
@@ -427,7 +427,7 @@ footer .q { font: italic 300 18px var(--serif); color: var(--ink2); }
 /* v24: a study states its validation in its own words beside its status; evidence and limits fold out. */
 .badges { display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
 .vstate { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); white-space: nowrap; }
-.vstate[data-val="failed"] { color: #e0705f; }
+.vstate[data-val="not-met"] { color: #e0705f; }
 .vstate[data-val="validation-open"], .vstate[data-val="verified-not-validated"] { color: #e0b06a; }
 .vstate[data-val="validated-against-published-measurement"] { color: #8fc79a; }
 .evidence { border-top: 1px solid var(--rule); padding: 12px 0 0; } .evidence summary { cursor: pointer; color: var(--mute); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
