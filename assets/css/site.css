@@ -477,3 +477,7 @@ footer .q { font: italic 300 18px var(--serif); color: var(--ink2); }
 .glance td .vstate { text-align: left; }
 .wait-note { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); text-transform: none; letter-spacing: .02em; }
 @media (max-width: 560px) { .glance td { width: 8.5em; } .glance tbody th a { font-size: 16px; } .glance .glance-finding { font-size: 14px; } }
+/* v29 (18 Dec 2026): a heading for screen readers only (domain project lists: h1 then h2, no skipped level), and the
+   follow-up tag on light figure plates at 5.3:1 (the accent alone is 2.0:1 on the plate; WCAG 1.4.3). */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.figs figure:not(.dark) .fu-tag { color: #8a5a1c; border-color: #8a5a1c; }
