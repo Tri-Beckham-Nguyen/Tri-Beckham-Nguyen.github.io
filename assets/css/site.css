@@ -11,7 +11,7 @@
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 body { background: var(--bg); color: var(--ink); font: 16px/1.62 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 ::selection { background: var(--accent); color: #111; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
@@ -462,3 +462,18 @@ footer .q { font: italic 300 18px var(--serif); color: var(--ink2); }
 .top .brand, .top nav a { display: inline-block; padding: 5px 0; }
 .top { padding-top: 13px; padding-bottom: 13px; }
 .evidence summary { padding: 5px 0; }
+/* v28 (18 Dec 2026): results at a glance (summary first), the not-yet-written note, and the scroll region focus. */
+.glance { margin: 0 0 36px; }
+.glance:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.glance table { width: 100%; border-collapse: collapse; }
+.glance caption { caption-side: top; text-align: left; padding: 0 0 10px; }
+.glance thead th { text-align: left; font-weight: 400; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); }
+.glance tbody th, .glance tbody td { text-align: left; vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
+.glance tbody th a { display: inline-block; padding: 3px 0; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; font: 400 17px/1.35 var(--serif, Fraunces, serif); }
+.glance tbody th a:hover, .glance tbody th a:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
+.glance .glance-finding { display: block; margin-top: 4px; color: var(--ink2); font-size: 15px; line-height: 1.5; max-width: 75ch; }
+.glance td { width: 13em; }
+.glance td .badges { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.glance td .vstate { text-align: left; }
+.wait-note { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); text-transform: none; letter-spacing: .02em; }
+@media (max-width: 560px) { .glance td { width: 8.5em; } .glance tbody th a { font-size: 16px; } .glance .glance-finding { font-size: 14px; } }
