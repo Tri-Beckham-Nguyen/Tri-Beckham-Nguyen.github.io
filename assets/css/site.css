@@ -484,3 +484,13 @@ footer .q { font: italic 300 18px var(--serif); color: var(--ink2); }
 
 /* v26 Dec: study figure captions carry method, mesh, allowable source and verdict, so they read as sentences (same treatment as .ana-fig). */
 .study .figs figcaption { text-transform: none; letter-spacing: 0; font-size: 12.5px; line-height: 1.55; max-width: 110ch; }
+/* a caption long enough to be read as sentences is set as sentences */
+figcaption.long { text-transform: none; letter-spacing: 0; font-size: 12.5px; line-height: 1.55; max-width: 110ch; }
+/* V10 engineering status table: status in words, never colour alone */
+.v10-status table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; min-width: 860px; }
+.v10-status th, .v10-status td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
+.v10-status tbody th[scope=row] { color: var(--ink); min-width: 15em; }
+.v10-status td { color: var(--ink2); }
+.v10-status td.st { color: var(--ink); font-weight: 600; min-width: 9em; }
+.v10-status tr.grp th { padding-top: 22px; border-bottom: 1px solid var(--ink); }
+.v10-status tr.grp a { color: var(--accent); }
