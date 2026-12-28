@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEO: engineering assistant · Tri Nguyen</title>
+<meta name="description" content="An engineering assistant that runs Siemens NX and FEA for me, built from scratch in Python. It also keeps memory across sessions, sees the screen and takes voice input.">
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets/css/hero3d.css">
+<link rel="stylesheet" href="./assets/css/project3d.css">
+
+</head>
+<body>
+<a class="skip" href="#s1">Skip to the text</a>
+<header class="top">
+  <a class="who" href="./index.html">Tri Nguyen</a>
+  <nav aria-label="Primary"><a href="./projects3d.html">Projects</a><a href="./turbofan3d.html">Turbofan</a><a href="./v10_3d.html">V10</a><a href="./about3d.html">About</a></nav>
+</header>
+<main class="pj">
+<header class="pj-head plain">
+  <div>
+    <p class="kicker">Project · 2026</p>
+    <h1 class="long">LEO: engineering assistant</h1>
+    <p class="pj-lede">An engineering assistant that runs Siemens NX and FEA for me, built from scratch in Python. It also keeps memory across sessions, sees the screen and takes voice input.</p>
+    
+  </div>
+  <figure class="hero-pic"><img src="./assets/img/leo/home_orbs.png" alt="LEO&#x27;s home screen: each orb is a set of tools" width="920" height="460"></figure>
+</header>
+<dl class="tiles"><div class="tile"><dt>NX templates</dt><dd>7</dd><p>each proven in NX</p></div><div class="tile"><dt>Private messages</dt><dd>Ollama</dd><p>a local model on the PC</p></div><div class="tile"><dt>Cloud</dt><dd>Claude</dd><p>only messages marked cloud allowed</p></div></dl>
+<section class="an" id="s1" aria-labelledby="s1-h"><div class="an-h"><b>01</b><h2 id="s1-h">How it works</h2></div><p class="an-rev">Python · Anthropic API · Ollama · customtkinter · three.js · Siemens NX Open · Gmsh · CalculiX</p><dl class="mir wide"><div><dt>Role</dt><dd>Sole developer.</dd></div><div><dt>Design work</dt><dd>Built LEO to take the repetitive work out of design. A part described in plain words becomes a filled-in NX template; all seven templates are proven in NX. A Live view replays what NX builds, meshes and solves, step by step.</dd></div><div><dt>Desktop assistant</dt><dd>It also runs as a desktop assistant. It greets me with the day&#x27;s agenda, watches for deadlines and new grades, sees the screen, takes voice input, controls the desktop after a confirmation step and remembers across sessions.</dd></div><div><dt>Two brains</dt><dd>Split the brain in two. Private messages are answered by a local Ollama model on the PC; only messages marked &quot;cloud allowed&quot; go to Claude through the Anthropic API.</dd></div><div><dt>Approval gate</dt><dd>Added a per-action approval gate: LEO shows the exact code or step before it runs. Edits to its own source are backed up and can be reverted.</dd></div><div><dt>Memory gate</dt><dd>A memory gate for heavy jobs. Each solve or test run states the memory it needs, and the gate admits it only while the machine&#x27;s commit charge plus 1.15 times that claim stays under a ceiling read from Windows at every check; otherwise the job waits, and a refused job is never reported as a result.</dd></div><div><dt>CAD on this site</dt><dd>The gearbox, quadcopter frame and FSAE corner were built by LEO&#x27;s scripted NX pipeline: NX Open code builds the parts and assemblies from a parameter file, Gmsh and CalculiX mesh and solve them, NX Motion runs the mechanisms, and a design review is written at the end. AI agents (Claude) working through the pipeline wrote and ran the NX Open code. The turbofan was the first project run through it, with me as design lead.</dd></div></dl></section>
+<section class="an" aria-labelledby="pics0-h"><div class="an-h"><b>02</b><h2 id="pics0-h" class="sm">Screens</h2></div><div class="shots"><figure class="shot mat"><a href="./assets/img/leo/live_view_fan_mesh.png"><img src="./assets/img/leo/live_view_fan_mesh.png" alt="Live view: the turbofan fan blade mesh during an FE solve" loading="lazy" width="638" height="786"></a><figcaption>Live view: the turbofan fan blade mesh during an FE solve</figcaption></figure><figure class="shot mat"><a href="./assets/img/leo/workbench_gearbox_exploded.png"><img src="./assets/img/leo/workbench_gearbox_exploded.png" alt="Workbench: the gearbox, exploded" loading="lazy" width="760" height="595"></a><figcaption>Workbench: the gearbox, exploded</figcaption></figure></div></section>
+<section class="pj-end"><h2>LEO: engineering assistant</h2><p>LEO README and FEATURES (features marked &quot;Working&quot; only).</p><p class="pj-a"><a href="./leo_cad3d.html">LEO: AI-driven CAD pipeline</a><a href="./projects3d.html">All projects</a></p></section>
+</main>
+
+</body>
+</html>

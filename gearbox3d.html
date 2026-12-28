@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-stage gearbox · Tri Nguyen</title>
+<meta name="description" content="A 9:1 two-stage spur reducer for a 5 kW motor at 1,500 rpm, at 20.80 kg.">
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets/css/hero3d.css">
+<link rel="stylesheet" href="./assets/css/project3d.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/build/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#s1">Skip to the text</a>
+<header class="top">
+  <a class="who" href="./index.html">Tri Nguyen</a>
+  <nav aria-label="Primary"><a href="./projects3d.html">Projects</a><a href="./turbofan3d.html">Turbofan</a><a href="./v10_3d.html">V10</a><a href="./about3d.html">About</a></nav>
+</header>
+<main class="pj">
+<header class="pj-head">
+  <div>
+    <p class="kicker">Project · 2026</p>
+    <h1>Two-stage gearbox</h1>
+    <p class="pj-lede">A 9:1 two-stage spur reducer for a 5 kW motor at 1,500 rpm, at 20.80 kg.</p>
+    <p class="pj-basis">A personal design study. Results are calculated, not tested.</p><p class="pj-basis">Original design. Built in Siemens NX through LEO, my CAD pipeline.</p>
+  </div>
+  <figure class="eng wide" id="fig-model" data-models='[["gearbox", "Gearbox"]]' data-az="0.75" data-el="0.38" data-fit="0.8" data-size="0.9 MB"><div class="stagebox"><picture><source media="(max-width: 899px)" srcset="./assets/img/renders/gearbox_stage_centred.webp"><img class="poster" src="./assets/img/renders/gearbox_stage.webp" width="1760" height="800" alt="The two-stage gearbox solid model: aluminium housing with both gear stages inside"></picture>
+  <div class="view"><canvas aria-label="The two-stage gearbox solid model: aluminium housing with both gear stages inside. Drag or use the arrow keys to turn it."></canvas><p class="view-msg"></p></div></div><div class="fig-ctl"></div></figure>
+</header>
+<dl class="tiles"><div class="tile"><dt>Ratio</dt><dd>9:1</dd><p>two stages</p></div><div class="tile"><dt>Input</dt><dd>5<small>kW</small></dd><p>at 1,500 rpm</p></div><div class="tile"><dt>Mass</dt><dd>20.80<small>kg</small></dd></div><div class="tile"><dt>Bearing life, L10</dt><dd>65,820<small>h</small></dd></div></dl>
+<section class="an" id="s1" aria-labelledby="s1-h"><div class="an-h"><b>01</b><h2 id="s1-h">Design</h2></div><p class="an-rev">Siemens NX · NX Open · AGMA-style hand checks · Gmsh · CalculiX</p><dl class="mir wide"><div><dt>What it is</dt><dd>An inline two-stage spur reducer (input pinion, intermediate shaft with gear and pinion, output gear) in an open-top cast-aluminium housing.</dd></div><div><dt>Method</dt><dd>Tooth bending and contact by AGMA-style hand calculation. Shafts and housing by finite elements, meshed in Gmsh and solved in CalculiX.</dd></div><div><dt>Housing</dt><dd>A 16 mm housing wall left the first mode at 288 Hz. Raising the wall to 20 mm lifted it to 355.1 Hz. Housing temperature with bearing losses: 348.6 K. Both are from a single mesh; mesh convergence is not checked.</dd></div><div><dt>Limits of the model</dt><dd>Gear teeth use a simplified trapezoidal profile for layout, mass and motion; tooth strength comes from the hand calculations.</dd></div></dl></section>
+<section class="an" aria-labelledby="pics0-h"><div class="an-h"><b>02</b><h2 id="pics0-h" class="sm">Pictures</h2></div><div class="shots"><figure class="shot mat"><a href="./assets/img/gearbox/gearbox_section.webp"><img src="./assets/img/gearbox/gearbox_section.webp" alt="Section view: the housing cut away (red caps on the cut faces), every gear whole, both stages meshing" loading="lazy" width="1600" height="1067"></a><figcaption>Section view: the housing cut away (red caps on the cut faces), every gear whole, both stages meshing</figcaption></figure><figure class="shot mat"><a href="./assets/img/gearbox/gearbox_exploded.webp"><img src="./assets/img/gearbox/gearbox_exploded.webp" alt="Exploded view: output gear, bearings and caps pulled out of the housing" loading="lazy" width="1600" height="1067"></a><figcaption>Exploded view: output gear, bearings and caps pulled out of the housing</figcaption></figure><figure class="shot mat"><a href="./assets/img/gearbox/housing_modal_mode1.png"><img src="./assets/img/gearbox/housing_modal_mode1.png" alt="Housing mode 1: 355.1 Hz" loading="lazy" width="880" height="715"></a><figcaption>Housing mode 1: 355.1 Hz</figcaption></figure><figure class="shot mat"><a href="./assets/img/gearbox/housing_thermal_T.png"><img src="./assets/img/gearbox/housing_thermal_T.png" alt="Housing temperature with bearing losses (mesh convergence not checked)" loading="lazy" width="880" height="715"></a><figcaption>Housing temperature with bearing losses (mesh convergence not checked)</figcaption></figure></div></section>
+<section class="pj-end"><h2>Two-stage gearbox</h2><p>Design review, gearbox job, 25 Nov 2026. A personal design study. Results are calculated, not tested.</p><p class="pj-a"><a href="./projects3d.html">All projects</a></p></section>
+</main>
+<script type="module" src="./assets/js/project3d.js"></script>
+</body>
+</html>

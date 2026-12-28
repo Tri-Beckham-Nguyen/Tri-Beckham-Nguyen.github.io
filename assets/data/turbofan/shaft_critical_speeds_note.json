@@ -1,0 +1,128 @@
+{
+ "title": "Shaft critical speeds and torsion: numbers in the calculation note",
+ "revision": "Rev D rotor",
+ "basis": "calculated, not tested",
+ "sources": [
+  "Released Rev D shaft run, 6 Dec 2026",
+  "A later run of the same rotor and supports that tracks more whirl branches, 18 Dec 2026",
+  "Design torque: project input, Rev D",
+  "Project parameter set, Rev D"
+ ],
+ "supports_assumed": {
+  "brg1": {
+   "bearing_MN_m": 50.0,
+   "support_MN_m": 20.0,
+   "effective_MN_m": 14.29,
+   "damper_kN_s_m": 300.0
+  },
+  "brg2": {
+   "bearing_MN_m": 100.0,
+   "support_MN_m": 50.0,
+   "effective_MN_m": 33.33,
+   "damper_kN_s_m": 200.0
+  },
+  "brg3": {
+   "bearing_MN_m": 50.0,
+   "support_MN_m": 20.0,
+   "effective_MN_m": 14.29,
+   "damper_kN_s_m": 50.0
+  },
+  "brg4": {
+   "bearing_MN_m": 100.0,
+   "support_MN_m": null,
+   "effective_MN_m": 100.0,
+   "damper_kN_s_m": 0.0
+  },
+  "brg5": {
+   "bearing_MN_m": 100.0,
+   "support_MN_m": 20.0,
+   "effective_MN_m": 16.67,
+   "damper_kN_s_m": 100.0
+  }
+ },
+ "masses_kg": {
+  "LP_rotor": 1607.5,
+  "HP_rotor": 436.2
+ },
+ "further_critical_speeds_from_the_later_run": [
+  {
+   "excitation": "1 x HP shaft speed",
+   "LP_rpm": 2595.8,
+   "HP_rpm": 10383.3,
+   "freq_Hz": 173.1,
+   "mode": "bending",
+   "position": "between idle and redline"
+  },
+  {
+   "excitation": "1 x HP shaft speed",
+   "LP_rpm": 2841.2,
+   "HP_rpm": 11364.7,
+   "freq_Hz": 189.4,
+   "mode": "rigid-body / support",
+   "position": "above redline"
+  }
+ ],
+ "element_size_change": {
+  "element_size_mm_LP_HP": [
+   [
+    40.0,
+    30.0
+   ],
+   [
+    20.0,
+    15.0
+   ]
+  ],
+  "whirl_at_design_Hz_fine": [
+   0.847,
+   4.099,
+   5.633,
+   8.635,
+   24.929,
+   25.74
+  ],
+  "whirl_at_design_Hz_coarse": [
+   0.845,
+   4.097,
+   5.635,
+   8.555,
+   24.942,
+   25.524
+  ],
+  "change_pct": [
+   0.17,
+   0.05,
+   0.04,
+   0.93,
+   0.06,
+   0.84
+  ]
+ },
+ "torsion": {
+  "design_requirement_yield_factor": 1.5,
+  "transient_factor_assumed": 1.5,
+  "HP": {
+   "torque_Nm": 64146,
+   "shear_stress_MPa": 57.9,
+   "shear_yield_MPa": 497.7,
+   "yield_factor": 8.6,
+   "twist_deg": 0.13,
+   "fe_shear_MPa": 57.9
+  },
+  "design_torque_input_Nm": {
+   "HP": 42764
+  }
+ },
+ "hand_checks": {
+  "LP_span_mode_lower_bound_Hz": 36.97,
+  "LP_model_rigid_bearings_Hz": 44.17,
+  "HP_bracket_Hz": [
+   274.5,
+   712.0
+  ],
+  "HP_model_rigid_bearings_Hz": 278.2,
+  "beam_element_tube_model_Hz": 80.36,
+  "beam_element_tube_analytic_Hz": 81.44
+ },
+ "later_run_reproduces_the_released_run_within_pct": 0.11
+}

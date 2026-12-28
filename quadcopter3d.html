@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadcopter frame · Tri Nguyen</title>
+<meta name="description" content="A 450 mm X-frame for 10-inch props and a 500 g camera payload, at 1.978 kg.">
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets/css/hero3d.css">
+<link rel="stylesheet" href="./assets/css/project3d.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/build/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#s1">Skip to the text</a>
+<header class="top">
+  <a class="who" href="./index.html">Tri Nguyen</a>
+  <nav aria-label="Primary"><a href="./projects3d.html">Projects</a><a href="./turbofan3d.html">Turbofan</a><a href="./v10_3d.html">V10</a><a href="./about3d.html">About</a></nav>
+</header>
+<main class="pj">
+<header class="pj-head">
+  <div>
+    <p class="kicker">Project · 2026</p>
+    <h1>Quadcopter frame</h1>
+    <p class="pj-lede">A 450 mm X-frame for 10-inch props and a 500 g camera payload, at 1.978 kg.</p>
+    <p class="pj-basis">A personal design study. Results are calculated, not tested.</p><p class="pj-basis">Original design. Built in Siemens NX through LEO, my CAD pipeline.</p>
+  </div>
+  <figure class="eng wide" id="fig-model" data-models='[["quadcopter", "Quadcopter"]]' data-az="0.7" data-el="0.5" data-fit="1.15" data-size="1.8 MB"><div class="stagebox"><picture><source media="(max-width: 899px)" srcset="./assets/img/renders/quadcopter_stage_centred.webp"><img class="poster" src="./assets/img/renders/quadcopter_stage.webp" width="1760" height="800" alt="The quadcopter frame solid model: carbon plates, four tube arms, motors, battery and camera pod"></picture>
+  <div class="view"><canvas aria-label="The quadcopter frame solid model: carbon plates, four tube arms, motors, battery and camera pod. Drag or use the arrow keys to turn it."></canvas><p class="view-msg"></p></div></div><div class="fig-ctl"></div></figure>
+</header>
+<dl class="tiles"><div class="tile"><dt>Wheelbase</dt><dd>450<small>mm</small></dd><p>X configuration</p></div><div class="tile"><dt>Props</dt><dd>10<small>in</small></dd><p>two-blade</p></div><div class="tile"><dt>Payload</dt><dd>500<small>g</small></dd><p>camera</p></div><div class="tile"><dt>Mass</dt><dd>1.978<small>kg</small></dd></div></dl>
+<section class="an" id="s1" aria-labelledby="s1-h"><div class="an-h"><b>01</b><h2 id="s1-h">Design</h2></div><p class="an-rev">Siemens NX · NX Open · Gmsh · CalculiX</p><dl class="mir wide"><div><dt>What it is</dt><dd>A 450 mm X-configuration frame: two 2 mm carbon plates clamping four machined aluminium arm blocks, four carbon tube arms through the blocks, aluminium motor mounts, a 4S battery on the top plate and the camera under the bottom plate.</dd></div><div><dt>Method</dt><dd>Static finite elements on the arms and on the bottom plate under the camera load, meshed in Gmsh and solved in CalculiX.</dd></div><div><dt>Result</dt><dd>Arm tip deflection 0.29 mm. From a single mesh; mesh convergence is not checked.</dd></div></dl></section>
+<section class="an" aria-labelledby="pics0-h"><div class="an-h"><b>02</b><h2 id="pics0-h" class="sm">Pictures</h2></div><div class="shots"><figure class="shot mat"><a href="./assets/img/quad/quad_exploded.webp"><img src="./assets/img/quad/quad_exploded.webp" alt="Exploded view: props, motors, mounts, arms, plates, battery and gimbal pod" loading="lazy" width="1600" height="1067"></a><figcaption>Exploded view: props, motors, mounts, arms, plates, battery and gimbal pod</figcaption></figure><figure class="shot mat"><a href="./assets/img/quad/plate_bottom_static_vm.png"><img src="./assets/img/quad/plate_bottom_static_vm.png" alt="Bottom plate von Mises under the camera load" loading="lazy" width="880" height="715"></a><figcaption>Bottom plate von Mises under the camera load</figcaption></figure><figure class="shot mat"><a href="./assets/img/quad/arm_static_vm.png"><img src="./assets/img/quad/arm_static_vm.png" alt="Arm tube von Mises (mesh convergence not checked)" loading="lazy" width="880" height="715"></a><figcaption>Arm tube von Mises (mesh convergence not checked)</figcaption></figure></div></section>
+<section class="pj-end"><h2>Quadcopter frame</h2><p>Design review, quadcopter job, 25 Nov 2026. A personal design study. Results are calculated, not tested.</p><p class="pj-a"><a href="./projects3d.html">All projects</a></p></section>
+</main>
+<script type="module" src="./assets/js/project3d.js"></script>
+</body>
+</html>

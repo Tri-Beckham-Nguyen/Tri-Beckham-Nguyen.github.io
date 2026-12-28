@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind turbine AC generator · Tri Nguyen</title>
+<meta name="description" content="A vertical-axis wind turbine with an induction AC generator, built to harvest vehicle-induced airflow beside highways.">
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets/css/hero3d.css">
+<link rel="stylesheet" href="./assets/css/project3d.css">
+
+</head>
+<body>
+<a class="skip" href="#s1">Skip to the text</a>
+<header class="top">
+  <a class="who" href="./index.html">Tri Nguyen</a>
+  <nav aria-label="Primary"><a href="./projects3d.html">Projects</a><a href="./turbofan3d.html">Turbofan</a><a href="./v10_3d.html">V10</a><a href="./about3d.html">About</a></nav>
+</header>
+<main class="pj">
+<header class="pj-head plain">
+  <div>
+    <p class="kicker">Project · 2026</p>
+    <h1 class="long">Wind turbine AC generator</h1>
+    <p class="pj-lede">A vertical-axis wind turbine with an induction AC generator, built to harvest vehicle-induced airflow beside highways.</p>
+    
+  </div>
+  <figure class="hero-pic"><img src="./assets/img/windturbine/printed_assembly.webp" alt="The printed assembly: cover, guide doors and the large bearing" width="1198" height="1180"></figure>
+</header>
+<dl class="tiles"><div class="tile"><dt>Design challenge</dt><dd>Top 6</dd><p>of 18, Purdue Engineering Design Challenge</p></div><div class="tile"><dt>Magnets</dt><dd>32</dd><p>on two rotors</p></div><div class="tile"><dt>Winding holders</dt><dd>12</dd><p>50 turns each</p></div><div class="tile"><dt>Guide doors</dt><dd>8</dd><p>the fan always turns counter-clockwise</p></div></dl>
+<section class="an" id="s1" aria-labelledby="s1-h"><div class="an-h"><b>01</b><h2 id="s1-h">Work</h2></div><p class="an-rev">CAD · 3D printing · Raspberry Pi DAQ</p><dl class="mir wide"><div><dt>Role</dt><dd>Mechanical design specialist in a four-person First-Year Engineering team.</dd></div><div><dt>Aim</dt><dd>Highway lighting and sensors often draw power over long lines. Our team set out to harvest the airflow passing vehicles create, for local roadside loads.</dd></div><div><dt>My part</dt><dd>I designed the fan, the stator and the rotors, and came up with the idea of an AC generator using electromagnetic induction. I built the three-phase AC generator and a bridge rectifier, validating the design analytically before fabrication, and ran the Raspberry Pi data logging. Tommy Phan designed the cover and wrote the report; Christopher Li and Nathan Doran did the electrical design.</dd></div><div><dt>Concept</dt><dd>A decision matrix compared roof-mounted turbines, vertical-axis turbines at the highway edge and oscillating flaps; the vertical-axis turbine won. The fan is a three-blade Savonius, chosen for its structural integrity and simple geometry.</dd></div><div><dt>Build</dt><dd>The 3D-printed cover holds eight doors that steer the wind so the fan always turns counter-clockwise, with a large printed bearing on top. The axial-flux generator has two magnet rotors (32 magnets) turning around a fixed stator of 12 winding holders, 50 turns each.</dd></div><div><dt>Next</dt><dd>A larger stator with 250 turns per coil.</dd></div></dl></section>
+<section class="an" aria-labelledby="pics0-h"><div class="an-h"><b>02</b><h2 id="pics0-h" class="sm">Photos, CAD and the logged voltage</h2></div><div class="shots"><figure class="shot dark"><a href="./assets/img/windturbine/printed_savonius_fan.webp"><img src="./assets/img/windturbine/printed_savonius_fan.webp" alt="The printed three-blade Savonius fan" loading="lazy" width="976" height="1300"></a><figcaption>The printed three-blade Savonius fan</figcaption></figure><figure class="shot mat"><a href="./assets/img/windturbine/cad_cover_doors.webp"><img src="./assets/img/windturbine/cad_cover_doors.webp" alt="CAD: cover with guide doors" loading="lazy" width="948" height="784"></a><figcaption>CAD: cover with guide doors</figcaption></figure><figure class="shot mat"><a href="./assets/img/windturbine/cad_cover_bearing.webp"><img src="./assets/img/windturbine/cad_cover_bearing.webp" alt="CAD: cover and bearing" loading="lazy" width="1243" height="1355"></a><figcaption>CAD: cover and bearing</figcaption></figure><figure class="shot mat"><a href="./assets/img/windturbine/cad_fan_stator_rotors.webp"><img src="./assets/img/windturbine/cad_fan_stator_rotors.webp" alt="CAD: fan, stator and two rotors" loading="lazy" width="1268" height="803"></a><figcaption>CAD: fan, stator and two rotors</figcaption></figure><figure class="shot dark"><a href="./assets/img/windturbine/test_stator_rotors.webp"><img src="./assets/img/windturbine/test_stator_rotors.webp" alt="Iteration 2 test: stator and rotors only" loading="lazy" width="1548" height="877"></a><figcaption>Iteration 2 test: stator and rotors only</figcaption></figure><figure class="shot mat wide"><a href="./assets/img/windturbine/generator_voltage.webp"><img src="./assets/img/windturbine/generator_voltage.webp" alt="Generator voltage from the stator coils, logged on a Raspberry Pi DAQ (iteration 2 test). Shaded: rotor spinning" loading="lazy" width="1300" height="800"></a><figcaption>Generator voltage from the stator coils, logged on a Raspberry Pi DAQ (iteration 2 test). Shaded: rotor spinning</figcaption></figure></div></section>
+<section class="pj-end"><h2>Wind turbine AC generator</h2><p>Team report &quot;Wind Turbine AC Generator&quot;, Parts 1–2 (March 2026); résumé.</p><p class="pj-a"><a href="./projects3d.html">All projects</a></p></section>
+</main>
+
+</body>
+</html>
