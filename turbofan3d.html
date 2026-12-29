@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="./assets/css/hero3d.css">
 <link rel="stylesheet" href="./assets/css/project3d.css">
 <link rel="stylesheet" href="./assets/css/scroll.css">
+<link rel="stylesheet" href="./assets/css/takeoff.css">
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/build/three.module.min.js"}}</script>
 </head>
 <body>
@@ -22,6 +23,14 @@
 <canvas aria-label="The turbofan solid model seen from the front quarter: nacelle, inlet lip, spinner and the 22 fan blades. Drag, or use the left and right arrow keys, to turn it."></canvas>
 <ol class="mch"><li data-ch="intro"><p class="kicker">Project · Rev D, 6 Dec 2026</p><h1>Two-spool turbofan</h1><p class="pj-lede">A high-bypass engine drawn as 177 components from one parameter file. The stress and vibration work is run on the drawn parts, or on analysis variants of them where a study says so.</p><p class="pj-basis">A personal design study. Results are calculated, not tested.</p><picture><source media="(min-width: 760px)" srcset="./assets/img/scenes/turbofan_first.webp"><img src="./assets/img/scenes/turbofan_whole.webp" alt="The turbofan solid model seen from the front quarter: nacelle, inlet lip, spinner and the 22 fan blades" width="1600" height="900"></picture></li><li data-ch="apart"><h2>Taken apart</h2><p>The fan and low-pressure turbine draw apart along the shaft line. The nacelle and the core cowl lift away from it. The high-pressure core, its pipes, the booster and the fan frame stay on the low-pressure shaft. The rear frame stays inside the core cowl.</p><img decoding="async" src="./assets/img/scenes/turbofan_apart.webp" alt="The engine drawn apart: the nacelle and the core cowl, with the rear frame inside it, in a row above; the spinner, fan, fan frame with the booster, core with its pipes, low-pressure turbine, nozzle and cone in line below" loading="lazy" width="1600" height="900"></li><li data-ch="cut"><h2>Cut open</h2><p>Casings, stators and cowls are cut through the shaft line. Rotors, blades and shafts are left whole.</p><img decoding="async" src="./assets/img/scenes/turbofan_cut.webp" alt="The engine with its casings cut through the shaft line, showing both shafts and every rotor whole" loading="lazy" width="1600" height="900"></li><li data-ch="work"><h2>Working</h2><p>At design speed the low-pressure shaft turns the fan and booster at 2,500 rpm, and the high-pressure shaft turns the compressor at 10,000 rpm, four turns for every one. Shown slowed; both slow down towards idle. Fuel burns in the ring between compressor and turbine, and the hot gas leaves at the back.<span class="lv"> Move the throttle from idle to take-off.</span></p><img decoding="async" src="./assets/img/scenes/turbofan_work.webp" alt="The cut engine with both shafts turned part of a revolution" loading="lazy" width="1600" height="900"></li></ol>
 <div class="mctl"></div></div></section>
+<section class="to flat off" id="takeoff" aria-labelledby="to-h"><h2 id="to-h">Take-off</h2><p class="to-l">An airliner of the Boeing 757's size.</p>
+<img decoding="async" class="to-p" src="./assets/img/scenes/takeoff.webp" alt="The airliner lifting off a runway at night, beside it the turbofan cut open with its burner alight" loading="lazy" width="1716" height="614">
+<div class="to-s"><canvas aria-hidden="true"></canvas><div class="to-a" role="img" aria-label="The airliner on its take-off run"></div><div class="to-e" role="img" aria-label="The turbofan, cut open, its shafts turning with the take-off"><button type="button" class="btn" data-engine hidden>Show the engine, cut open</button></div></div>
+<p class="to-c"><span data-how>Engine shown 400 times slower.</span> <span data-ill>The aircraft's shape, flame and glow are illustration.</span></p>
+<div class="to-b"><button type="button" class="btn" data-play>Play</button><span role="group" aria-label="Case"><button type="button" data-case="both_engines" aria-pressed="true">Both engines</button><button type="button" data-case="one_engine_stops" aria-pressed="false">One engine stops</button></span><span role="group" aria-label="View"><button type="button" data-view="side" aria-pressed="true">From the side</button><button type="button" data-view="behind" aria-pressed="false">From behind</button></span><span role="group" aria-label="Engine speed shown"><button type="button" data-pace="slow" aria-pressed="true">Engine slowed 400 times</button><button type="button" data-pace="real" aria-pressed="false">Real speed</button></span></div>
+<div class="to-g"><div><h3>Airspeed <b data-v></b><output data-now></output></h3><svg data-sv tabindex="0" role="slider" aria-label="Time from brake release" aria-valuemin="0"></svg></div><div><h3>Height <b data-h></b></h3><svg data-sh aria-hidden="true"></svg></div></div>
+<p class="fine">The engine is the drawn engine, Rev D display model, not for measurement; how its shaft speeds rise and fall is calculated for the engine's next layout. With one engine stopped, the engine shown is the one that keeps running. Yaw is not calculated.</p>
+<p class="fine">The aircraft model was first checked against Boeing's published runway lengths for the 757-200 at three weights: within 4 %. Source: Boeing D6-58327 Rev H, p. 3-11. This engine's thrust is a design target, used here as an input; the aircraft is assumed.</p></section>
 <div class="pj">
 <p class="pj-a"><a href="./turbofan_modules3d.html">Module by module</a></p>
 <dl class="tiles">
@@ -40,5 +49,6 @@
 </main>
 <script type="module" src="./assets/js/scene.js"></script>
 <script type="module" src="./assets/js/turbofan3d.js"></script>
+<script type="module" src="./assets/js/takeoff.js"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@ import { loadGLB } from './unpack.js';
 import { poser, table, takeOver, drop } from './v10model.js';
 import { finisher, warmStudio } from './finishes.js';
 import { studio, studioRoom } from './lab.js';
-import { breather, nextFrame } from './pace.js';
+import { breather, nextFrame, steady } from './pace.js';
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 export const CUT = 0xa8402b;   // every cut face, one colour
 /* finish and light shared with the live-cut view of the nine others (v10cyl.js) */
@@ -15,7 +15,7 @@ export const light = (r, scene) => { studio({ renderer: r, scene }); r.toneMappi
 export async function open(box, dock, angle, closed, cyl = 1) {
   const canvas = box.querySelector('canvas'), air = breather(); let dead = false, busy = null, raf = 0, ready = false, seen = true, now = angle, ro = null, io = null;
   const [g, T] = await Promise.all([loadGLB(new URL(cyl === 6 ? '../models/glb/v10/v10_cylinder_6.glb' : '../models/glb/v10/v10_cylinder_1.glb', import.meta.url).href), table()]); await nextFrame();
-  const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.outputColorSpace = THREE.SRGBColorSpace; takeOver(close);
+  const r = steady(new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })); r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.outputColorSpace = THREE.SRGBColorSpace; takeOver(close);
   const close1 = () => { if (dead) return; dead = true; ready = false; if (ro) ro.disconnect(); if (io) io.disconnect(); cancelAnimationFrame(raf); box.classList.remove('ready'); dock.classList.remove('live'); drop(r, canvas, busy); };
   function close() { if (dead) return; close1(); closed(); }
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(20, 1, 0.05, 20); await nextFrame(); await warmStudio(THREE, r, nextFrame, studioRoom(), 0.035).catch(() => {}); if (dead) return null;

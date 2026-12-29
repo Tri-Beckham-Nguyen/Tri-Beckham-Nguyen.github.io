@@ -9,9 +9,9 @@ addEventListener('v10-angle', (e) => { now = e.detail; label(); if (one) { if (+
 
 async function start() {
   if (busy) return; busy = true; try { for (let c; OPEN.has(c = +now.cyl);) { const m = await import('./v10one.js'); one = await m.open(box, dock, now.cycle_deg, () => { one = null; arm('-35% 0px'); }, c); if (!one) return; if (+now.cyl === c) return one.kick(now.cycle_deg); one.close(); one = null; } } finally { busy = false; }
-  const [THREE, { v10model, poser, takeOver, drop }, { finisher, warmStudio }, { studioRoom }, { breather, nextFrame }, { soft, crownMat, light, CUT }] = await Promise.all([import('three'), import('./v10model.js'), import('./finishes.js'), import('./lab.js'), import('./pace.js'), import('./v10one.js')]);
+  const [THREE, { v10model, poser, takeOver, drop }, { finisher, warmStudio }, { studioRoom }, { breather, nextFrame, steady }, { soft, crownMat, light, CUT }] = await Promise.all([import('three'), import('./v10model.js'), import('./finishes.js'), import('./lab.js'), import('./pace.js'), import('./v10one.js')]);
   const { T, scene: g, byName } = await v10model(), canvas = box.querySelector('canvas'), air = breather(); await nextFrame(); let dead = false, built = false;
-  const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, stencil: true }); r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.localClippingEnabled = true; takeOver(close);
+  const r = steady(new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, stencil: true })); r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.localClippingEnabled = true; takeOver(close);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(20, 1, 0.05, 20); r.outputColorSpace = THREE.SRGBColorSpace; await nextFrame(); await warmStudio(THREE, r, nextFrame, studioRoom(), 0.035).catch(() => {}); if (dead) return; light(r, scene); scene.add(g);
   const W = (x, y, z) => new THREE.Vector3(x, z, -y);
   const id = (c) => String(c).padStart(2, '0'), bank = (c) => (c <= 5 ? 'a' : 'b'), rods = new Map(T.rods.map((x) => [x.cyl, x]));

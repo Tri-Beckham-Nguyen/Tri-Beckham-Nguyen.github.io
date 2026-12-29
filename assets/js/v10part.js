@@ -1,6 +1,6 @@
 /* One group of the V10 display model alone, turning with the crank by the motion table (V10 part pages). The poster stays until the model is drawn;
    without WebGL2, with reduced motion or in print it stays for good. No zoom, on purpose: the group is always shown whole. */
-import { breather, ease, nextFrame, watch } from './pace.js';
+import { breather, ease, nextFrame, watch, steady } from './pace.js';
 const fig = document.getElementById('fig-v10pkg'), calm = matchMedia('(prefers-reduced-motion: reduce)'), RPM = 19250, rad = Math.PI / 180;
 /* groups with their own limits, set by the V10 lead on 28 Dec 2026: the part is always whole in the picture at every angle it can be turned to, so it is never nearer than that.
    cam drive: seen from the front (180), up to 40 degrees to either side in all; block and exhaust: all round. */
@@ -21,7 +21,7 @@ const able = () => { try { return !!document.createElement('canvas').getContext(
 async function run() {
   const [THREE, { finisher, studio, warmStudio }, { v10model, poser, takeOver }] = await Promise.all([import('three'), import('./finishes.js'), import('./v10model.js')]); const { T, scene: g, byName } = await v10model(), air = breather();
   const box = fig.querySelector('.stagebox'), cv = fig.querySelector('.view canvas'), re = new RegExp(fig.dataset.match), keep = [], scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(9, 1, 0.1, 60), fin = finisher(THREE, []);
-  let dead = false; const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }), top = Math.min(devicePixelRatio || 1, 2); r.setPixelRatio(top); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.72; takeOver(() => { dead = true; fig.classList.remove('live'); r.dispose(); });
+  let dead = false; const r = steady(new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true })), top = Math.min(devicePixelRatio || 1, 2); r.setPixelRatio(top); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.72; takeOver(() => { dead = true; fig.classList.remove('live'); r.dispose(); });
   g.updateMatrixWorld(true); for (const [n, o] of byName) { if (re.test(n)) keep.push(o); else o.removeFromParent(); } scene.add(g); if (!keep.length) throw new Error('no part matches ' + fig.dataset.match);
   for (const o of keep) { await air(); o.traverse((m) => { if (m.isMesh) { m.material = fin(m.material.name, o.userData.name); if (own && own.soft) { m.geometry.computeBoundingBox(); const bb = m.geometry.boundingBox, z = bb.getSize(new THREE.Vector3()), a = z.x <= z.y && z.x <= z.z ? 0 : z.y <= z.z ? 1 : 2, was = m.material; m.material = was.clone(); m.material.onBeforeCompile = was.onBeforeCompile; m.material.customProgramCacheKey = () => 'gear'; m.material.roughness = 0.3; repair(THREE, m.material, { c: bb.getCenter(new THREE.Vector3()), a: new THREE.Vector3().setComponent(a, 1) }); } else if (!m.material.userData.mended) { m.material.userData.mended = 1; repair(THREE, m.material); } } }); }
   const names = new Set(keep.map((o) => o.userData.name)), { pose } = poser(T, byName, (n) => names.has(n)), all = new THREE.Box3(), b = new THREE.Box3();

@@ -3,6 +3,8 @@
 export const clamp01 = (v) => Math.min(1, Math.max(0, v));
 /* moves v towards goal: settles in about 3 tau, never faster than cap a second */
 export const ease = (v, goal, dt, tau = 70, cap = Infinity) => { const d = (goal - v) * (1 - Math.exp(-dt / tau)), m = cap * dt / 1000; return v + Math.max(-m, Math.min(m, d)); };
+/* a renderer whose waiting for its programs always ends: three.js asks every material for its program until that is ready, and if the material or the whole renderer was thrown away meanwhile it throws and the promise never settles. Here a material without a program counts as done; the caller then looks whether its view was closed */
+export const steady = (r) => { r.compileAsync = (s, cam, target = null) => { const left = r.compile(s, cam, target); return new Promise((done) => { const look = () => { for (const m of [...left]) { const p = r.properties.get(m).currentProgram; if (!p || !p.program || p.isReady()) left.delete(m); } if (left.size) setTimeout(look, 10); else done(s); }; if (r.extensions.get('KHR_parallel_shader_compile') !== null) look(); else setTimeout(look, 10); }); }; return r; };
 export const nextFrame = () => new Promise((r) => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(go); setTimeout(go, 120); });
 /* let the page breathe: returns a function to await inside a long loop; it gives the page a frame once 7 ms are used */
 export const breather = (ms = 7) => { let t = performance.now(); return async () => { if (performance.now() - t < ms) return; await nextFrame(); t = performance.now(); }; };
