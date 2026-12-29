@@ -285,3 +285,5 @@ html:not(.v10-live) .v10l { display: none; }
 @media screen and (max-width: 599px) { .v10l .mctl .seg button { padding-inline: 6px; font-size: 0.76rem; } .v10l .mctl button { min-height: 36px; } }
 @media screen and (min-width: 600px) and (max-width: 899px) and (min-height: 480px) and (max-height: 840px) { html.mech-on .v10l { --mh: 54svh; } }
 @media screen and (max-width: 599px) { html.mech-on .mech:not(.story):not(.v10l) .mch li p { font-size: 0.86rem; line-height: 1.32; margin-top: 4px; } html.mech-on .mech:not(.story):not(.v10l) .mctl { gap: 6px 12px; padding-top: 4px; font-size: 0.8rem; } html.mech-on .mech:not(.story):not(.v10l) .mctl button { min-height: 36px; padding-inline: 9px; white-space: nowrap; } }
+/* the small line above a title stands over the title's own backing, which used to cut its lower half */
+@media screen and (max-width: 899px) { html.mech-on .mech:not(.story) .mch li > .kicker, html.story-on .story .mch li > .kicker { z-index: 2; box-shadow: none; } }

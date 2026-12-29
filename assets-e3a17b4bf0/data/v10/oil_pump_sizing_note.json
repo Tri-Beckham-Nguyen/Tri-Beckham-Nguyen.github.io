@@ -2,39 +2,12 @@
  "title": "V10 oil pump sizing: numbers in the calculation note",
  "date": "27 Nov 2026",
  "basis": "Two hand sizing calculations at 19,250 rpm. Most inputs are assumed or estimated. No pressure circuit is drawn. Not compared with a test.",
- "demand_estimate_l_min_low_nominal_high": {
-  "Piston jets": [
-   28.5,
-   34.2,
-   45.9
-  ],
-  "Big ends": [
-   28.0,
-   35.0,
-   42.0
-  ],
-  "Main bearings": [
-   2.5,
-   3.0,
-   6.2
-  ],
-  "Valve train": [
-   13.5,
-   16.9,
-   20.2
-  ],
-  "Gears and others": [
-   2.0,
-   2.0,
-   4.0
-  ],
-  "Sum": [
-   74.5,
-   91.1,
-   118.3
-  ]
- },
- "demand_basis": "Estimate: Honda's published chart of oil flow by consumer (Honda's engine structural design paper), read by eye, scaled from eight cylinders to ten; the nominal and high piston jet flows come from an earlier estimate that aimed at a 260 °C piston crown.",
+ "demand_l_min_at_19250_rpm_and_900_kPa_low_nominal_high": [
+  87,
+  98.5,
+  108
+ ],
+ "demand_basis": "Hand calculation on a proposed circuit; several links are not drawn yet.",
  "feed_pump": {
   "rotor_diameter_mm": 48,
   "rotors": "2 x 10.5 mm",

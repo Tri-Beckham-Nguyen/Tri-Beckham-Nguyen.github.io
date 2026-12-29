@@ -332,6 +332,6 @@ figure[id], section[id] { scroll-margin-top: 70px; }   /* a jump must not hide t
 /* a table of values opened on a phone moves sideways in its own box, never the page */
 @media screen and (max-width: 760px) { .fb table { display: block; max-width: 100%; overflow-x: auto; } }
 .legend.under, .stamp.under { position: static; width: auto; max-width: none; margin: 8px 0 0; padding: 0; background: none; } .legend.under { max-width: 300px; }
-@media (max-width: 760px) { :has(+ .legend.under) > .zoom { top: 4px; right: 4px; } }
+@media (max-width: 999px) { :has(+ .legend.under) > .zoom { top: 4px; right: 4px; } }
 /* a long row of joined buttons goes to a second line on a phone instead of widening the page */
 @media screen and (max-width: 760px) { .pj .seg { flex-wrap: wrap; max-width: 100%; } }

@@ -8,7 +8,7 @@ import { breather } from './pace.js';
 import { THREE, NS, calm, dot, frame, guard, h, line, nf, reader, s, sectionCaps, colourBar, seen, seg, studio, ticks, viewer, whenWanted } from './lab.js';
 import { loadGLB } from './unpack.js';
 // the colour bar and the caption lie on the view where there is room, and under it on a phone
-export const beside = (box, ...parts) => { const thin = matchMedia('(max-width: 760px)'), put = () => { if (thin.matches) box.after(...parts); else box.append(...parts); for (const p of parts) p.classList.toggle('under', thin.matches); }; put(); thin.addEventListener('change', put); };
+export const beside = (box, ...parts) => { const thin = matchMedia('(max-width: 999px)'), put = () => { if (thin.matches) box.after(...parts); else box.append(...parts); for (const p of parts) p.classList.toggle('under', thin.matches); }; put(); thin.addEventListener('change', put); };
 
 const DATA = new URL('../data/turbofan/', import.meta.url);
 const GLB = new URL('../models/glb/turbofan/', import.meta.url);
