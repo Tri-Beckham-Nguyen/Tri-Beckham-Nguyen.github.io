@@ -10,28 +10,31 @@
 <link rel="stylesheet" href="./assets/css/project3d.css">
 <link rel="stylesheet" href="./assets/css/volt.css">
 <link rel="stylesheet" href="./assets/css/volt_schematic.css">
+<link rel="stylesheet" href="./assets/css/volt_story.css">
 </head>
 <body>
 <a class="skip" href="#examples">Skip to the examples</a>
 <header class="top"><a class="who" href="./index.html">Tri Nguyen</a><nav aria-label="Primary"><a href="./projects3d.html">Projects</a><a href="./about3d.html">About</a><a href="./about3d.html#contact">Contact</a></nav></header>
 <main>
-<section class="vs" id="story" aria-label="From a typed request to a recording">
-  <div class="vpin">
-    <div class="vstage">
-      <figure class="vopen"></figure>
-      <p class="vreq"></p>
-      <div class="vpics"></div>
-      <div class="vrun"></div>
-    </div>
-    <ol class="vsteps">
-      <li class="vh"><h1><img src="./assets/img/volt/volt_logo_red.png" width="1200" height="278" alt="VOLT"></h1>
+<section class="st" id="how" aria-label="How VOLT works">
+  <div class="st-pin">
+    <div class="vh"><h1><img src="./assets/img/volt/volt_logo_red.png" width="1200" height="278" alt="VOLT"></h1>
         <p class="vfull">Verified Orchestration of LLM-driven simulation Testbeds</p>
         <p class="pj-lede">Ask for a power electronics system in plain words. An AI agent designs it, and VOLT builds the Typhoon HIL model and its control panel.</p>
-        <p class="pj-basis">Simulated in Typhoon HIL's Virtual HIL. Not run on hardware. Software in development: an engineer still has to check every model.</p></li>
-      <li><h2>Ask</h2><p>A request can be one line, in everyday words. This one does not even name the machine it needs.</p></li>
-      <li><h2>Build</h2><p>An AI agent picks the circuit and sizes it. VOLT turns the design into a Typhoon HIL model, with a SCADA panel to control it from.</p></li>
-      <li><h2>Run</h2><p>The model runs in Virtual HIL, the simulator without its hardware, and is recorded. Here the supply dips, and the restorer adds the voltage the load is missing.</p></li>
+        <p class="pj-basis">Software in development: an engineer still has to check every model.</p>
+        <a class="st-skip" href="#examples">Skip to examples</a></div>
+    <div class="st-stage"><figure class="st-open"></figure></div>
+    <div class="st-over"><h2>How VOLT works</h2></div>
+    <ol class="st-steps">
+      <li><h3>You ask in plain words.</h3><p>It can be a full specification or one sentence.</p><figure><img src="./assets/img/volt/how_1.webp" alt="The request, typed in: The voltage in my factory dips whenever something big starts. Build me something that fixes it" width="936" height="436" loading="lazy" decoding="async"></figure></li>
+      <li><h3>It reads the request.</h3><p>An AI model works out which system you mean and writes a design: which parts, which numbers, and what it had to assume.</p><figure><img src="./assets/img/volt/how_2.webp" alt="The words that matter are marked, and the parts of the design are listed: grid, series injection, DVR inverter, DVR control and load" width="1070" height="1335" loading="lazy" decoding="async"></figure></li>
+      <li><h3>Every number is checked.</h3><p>Ordinary code, not the AI, makes sure each number you gave has a place in the design and its unit makes sense. If something could mean two different circuits, VOLT asks.</p><figure><img src="./assets/img/volt/how_3.webp" alt="Five numbers of another request in their places, each with its unit" width="1066" height="1095" loading="lazy" decoding="async"></figure></li>
+      <li><h3>It looks for a template.</h3><p>If one of its known circuits fits, VOLT sets it to your numbers. If none fits, it tries to put the circuit together from Typhoon's own parts library.</p><figure><img src="./assets/img/volt/how_4.webp" alt="Illustration: one of several circuit outlines stays; below, single parts are joined into a circuit" width="920" height="681" loading="lazy" decoding="async"></figure></li>
+      <li><h3>It builds and runs the model.</h3><p>Typhoon HIL compiles it, and a short simulation is measured against what you asked for.</p><figure><img src="./assets/img/volt/how_5.webp" alt="Schematic of the voltage dip fixer" width="1066" height="1129" loading="lazy" decoding="async"></figure></li>
+      <li><h3>It tells you what you got.</h3><p>What was built, what was assumed, and anything it could not build. Then you can change it: "make the DC link 800 V".</p><figure><img src="./assets/img/volt/how_6.webp" alt="The recorded grid and load voltages in one plot, the result, and the next request: make the DC link 800 V" width="1066" height="1219" loading="lazy" decoding="async"></figure></li>
     </ol>
+    <p class="st-line">Simulated in Typhoon HIL's Virtual HIL. Not run on hardware.</p>
+    <nav class="st-rail" aria-label="Steps"><i></i><ol><li><button type="button" aria-label="Step 1: You ask in plain words."><b>1</b></button></li><li><button type="button" aria-label="Step 2: It reads the request."><b>2</b></button></li><li><button type="button" aria-label="Step 3: Every number is checked."><b>3</b></button></li><li><button type="button" aria-label="Step 4: It looks for a template."><b>4</b></button></li><li><button type="button" aria-label="Step 5: It builds and runs the model."><b>5</b></button></li><li><button type="button" aria-label="Step 6: It tells you what you got."><b>6</b></button></li></ol></nav>
   </div>
 </section>
 <div class="pj">
@@ -43,7 +46,7 @@
 <section class="pj-end"><h2>VOLT</h2><p class="pj-a"><a href="./projects3d.html">All projects</a></p></section>
 </div>
 </main>
-<script type="module" src="./assets/js/volt.js"></script>
+<script type="module" src="./assets/js/volt_story.js"></script>
 <script type="module" src="./assets/js/volt_gallery.js"></script>
 </body>
 </html>

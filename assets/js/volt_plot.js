@@ -5,11 +5,11 @@ const nice = (span) => { const p = 10 ** Math.floor(Math.log10(span)), m = span 
 const num = (v, d) => (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }).replace('-', '−');
 const shown = (q, all) => { const m = Math.max(...all.filter((x) => x.unit === q.unit).map((x) => Math.max(...x.y.map(Math.abs)))); return q.unit === 'W' && m >= 10000 ? { unit: 'kW', k: 1e-3 } : { unit: q.unit, k: 1 }; };
 /* What a screen can show of a recording: in every pixel column its first, lowest, highest and last sample, so short peaks stay; points on a flat run are left out. */
-const trace = (t, y, X, Y) => { const P = [], put = (k) => { const x = +X(t[k]).toFixed(1), v = +Y(y[k]).toFixed(1), n = P.length; if (n > 1 && P[n - 1][1] === v && P[n - 2][1] === v) P[n - 1] = [x, v]; else P.push([x, v]); };
+export const trace = (t, y, X, Y) => { const P = [], put = (k) => { const x = +X(t[k]).toFixed(1), v = +Y(y[k]).toFixed(1), n = P.length; if (n > 1 && P[n - 1][1] === v && P[n - 2][1] === v) P[n - 1] = [x, v]; else P.push([x, v]); };
   for (let k = 0; k < t.length;) { const c = Math.floor(X(t[k])); let e = k, lo = k, hi = k; while (e < t.length && Math.floor(X(t[e])) === c) { if (y[e] < y[lo]) lo = e; if (y[e] > y[hi]) hi = e; e++; } for (const i of [...new Set([k, lo, hi, e - 1])].sort((a, b) => a - b)) put(i); k = e; }
   return P; };
 /* the trace up to x: drawn that far, never clipped (a clipped trace held the page for 0.13 s when it was first drawn) */
-const upTo = (P, x) => { let d = 'M' + P[0].join(' '); for (let i = 1; i < P.length; i++) { const [a, b] = P[i - 1], [c, e] = P[i]; if (c > x) { if (x > a) d += 'L' + x.toFixed(1) + ' ' + (b + (e - b) * (x - a) / (c - a)).toFixed(1); break; } d += 'L' + c + ' ' + e; } return d; };
+export const upTo = (P, x) => { let d = 'M' + P[0].join(' '); for (let i = 1; i < P.length; i++) { const [a, b] = P[i - 1], [c, e] = P[i]; if (c > x) { if (x > a) d += 'L' + x.toFixed(1) + ' ' + (b + (e - b) * (x - a) / (c - a)).toFixed(1); break; } d += 'L' + c + ' ' + e; } return d; };
 /* grow: 0 to 1, how much of the recording is drawn. Returns { el, grow(x), at(u) } */
 export function stack(data, { table = true, rowH = 92 } = {}) {
   const t = data.t, t0 = t[0], t1 = t[t.length - 1], rows = data.series.map((q) => { const o = shown(q, data.series); return { label: q.label, unit: o.unit, bit: q.unit === '0/1', y: o.k === 1 ? q.y : q.y.map((v) => v * o.k) }; });

@@ -36,8 +36,8 @@ html:not(.vjs) .vpin { display: flex; flex-direction: column; } html:not(.vjs) .
 .vjs .vpics figure, .vjs .vrun, .vjs .vopen, .vjs .vreq { will-change: opacity, transform; }
 .vw .full { display: none; }
 /* the schematic across the full width; its frame keeps its height while the data come */
-.vg-sch { min-height: calc(min(72vh, 660px) + 80px); } .vg-sch .vq-stage { aspect-ratio: auto; height: min(72vh, 660px); } .vg-two > .vg-r > .vg-k:first-child { margin-top: 0; }
-@media (max-width: 619px) { .vg-sch { min-height: 500px; } .vg-sch .vq-stage { height: 380px; } }
+.vg-sch { min-height: calc(min(72vh, 660px) + 126px); } .vg-sch .vq-stage { aspect-ratio: auto; height: min(72vh, 660px); } .vg-two > .vg-r > .vg-k:first-child { margin-top: 0; }
+@media (max-width: 619px) { .vg-sch { min-height: 544px; } .vg-sch .vq-stage { height: 380px; } }
 /* the six steps */
 .vhw { list-style: none; margin: 22px 0 0; padding: 0; } .vhw li { padding: 0 0 20px; } .vhw button { display: flex; align-items: center; gap: 12px; padding: 0; background: none; border: 0; color: #fff; font: inherit; font-weight: 650; text-align: left; } .vhw b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid var(--rule); border-radius: 50%; background: var(--ground, #0b0d10); font-size: 0.95rem; } .vhw p { margin: 8px 0 0 46px; max-width: 62ch; color: var(--ink-2); }
 @media screen { .vhw.js button { cursor: pointer; color: var(--ink-2); min-height: 44px; } .vhw.js button:hover, .vhw.js .on button { color: #fff; } .vhw.js button:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; } .vhw.js .on b { background: var(--volt); border-color: var(--volt); color: #fff; } .vhw.js .past b { border-color: var(--volt); } }
