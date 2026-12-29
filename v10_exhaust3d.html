@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-v10model="off">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,12 +8,13 @@
 <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/big-shoulders-display-latin.woff2" crossorigin>
 <link rel="stylesheet" href="./assets/css/hero3d.css">
 <link rel="stylesheet" href="./assets/css/project3d.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/build/three.module.min.js"}}</script>
 </head>
 <body>
 <a class="skip" href="#s1">Skip to the text</a>
 <header class="top">
   <a class="who" href="./index.html">Tri Nguyen</a>
-  <nav aria-label="Primary"><a href="./projects3d.html">Projects</a><a href="./turbofan3d.html">Turbofan</a><a href="./v10_3d.html" aria-current="page">V10</a><a href="./about3d.html">About</a></nav>
+  <nav aria-label="Primary"><a href="./projects3d.html">Projects</a><a href="./about3d.html">About</a><a href="./about3d.html#contact">Contact</a></nav>
 </header>
 <main class="pj">
 <header class="pj-head">
@@ -21,14 +22,15 @@
     <p class="kicker"><a href="./v10_3d.html">V10 engine</a> · Intake and exhaust</p>
     <h1>Exhaust</h1>
     <p class="pj-lede">Exhaust flanges, primaries, collectors and the heat shields around the collectors.</p>
-    <p class="pj-basis">A personal design study. Results are calculated, not tested. The picture is of the draft display model.</p>
+    <p class="pj-basis">A personal design study. Results are calculated, not tested. Draft display model.</p>
   </div>
-  <figure class="eng wide" id="fig-v10pkg" data-match="^intake_exhaust/ie_(exflange|primary|collector|heat_shield)"><div class="stagebox"><picture><source media="(max-width: 899px)" srcset="./assets/img/v10/pkg/exhaust_stage_centred.webp"><img class="poster" src="./assets/img/v10/pkg/exhaust_stage.webp" width="1760" height="800" alt="The exhaust of the V10, shown alone in the display model"></picture><div class="view"><p class="stamp">Picture of the draft display model · 24 of 706 parts shown</p></div></div><div class="fig-ctl"></div></figure>
+  <figure class="eng wide" id="fig-v10pkg" data-match="^intake_exhaust/ie_(exflange|primary|collector|heat_shield)"><div class="stagebox"><picture><source media="(max-width: 619px)" srcset="./assets/img/v10/pkg/exhaust_live_phone.webp"><source media="(max-width: 899px)" srcset="./assets/img/v10/pkg/exhaust_live_mid.webp"><img class="poster" src="./assets/img/v10/pkg/exhaust_live_wide.webp" width="1760" height="800" alt="The exhaust of the V10, shown alone in the display model"></picture><div class="view"><canvas aria-label="The exhaust of the V10, shown alone in the display model. Drag or use the arrow keys to turn it."></canvas><p class="stamp">Draft display model, 28 December 2026. Not for measurement · 24 parts shown</p></div></div><div class="fig-ctl"></div></figure>
 </header>
-<p class="an-rev" style="margin-top:28px">The model is a draft display model, put together on 27 Dec 2026 from the current package builds. The study below was run on an earlier revision, and says which.</p><p class="an-rev">Drawn as an outline only: the two heat shields. The collectors are drawn as plain cones.</p>
+<p class="an-rev" style="margin-top:28px">The model is a draft display model, put together on 28 Dec 2026 from the current package builds. The study below was run on an earlier revision, and says which.</p><p class="an-rev">Drawn as an outline only: the two heat shields. The collectors are drawn as plain cones.</p>
 <section class="an" id="s1" aria-labelledby="s1-h"><div class="an-h"><b>01</b><h2 id="s1-h" class="sm">Exhaust primary packaging: what lengths the port positions allow</h2></div><dl class="mir wide"><div><dt>Method</dt><dd>Exact centrelines (straights plus constant-radius bends, length = lines + R x angle) from the provisional exhaust port faces; two of the layouts studied: (A) compact ribbon built by construction (front cylinders in the lower and inner lanes, no later pipe crossing an earlier one, merge behind the engine); (B) equal length with a rearward collector. Clearance from centreline samples every 3 mm; lengths confirmed in the CAD model from each pipe's volume. Study of the exhaust as drawn in the 5 Dec and 19 Dec 2026 revisions. The port and flange positions are provisional.</dd></div><div><dt>Inputs and sources</dt><dd>Port faces provisional; bore pitch 103, bank angle 72 (engine layout); wall 0.7 mm Inconel 625, taken from Honda's published paper on another engine; pipe bore 44 mm (estimate); bend radius of one pipe diameter and engine outline (assumed).</dd></div><div><dt>Result</dt><dd>Layout A was drawn. Pipe lengths, cylinders 1 to 5 and the same on the other bank: 758, 616, 594, 446 and 307 mm from flange to collector (451 mm between longest and shortest). Smallest gaps, cold, as drawn, sampled every 3 mm: 4.5 mm between pipes, 1.86 mm between pipes at the merge, and 5.3 mm to an assumed engine outline. Half-width 307 mm. Layout B needs at least about 930 mm on every cylinder.</dd></div></dl></section>
-<section class="an" id="parts" aria-labelledby="parts-h"><div class="an-h"><b>02</b><h2 id="parts-h" class="sm">Parts</h2></div><p class="an-rev">Picture of the draft display model: 24 of 706 parts.</p><div class="fb"><table><caption>Parts of this package in the display model, by the build's own part names</caption><thead><tr><th class="l">Part</th><th>Count</th><th class="l">Material class</th></tr></thead><tbody><tr><th scope="row" class="l">exhaust flange</th><td>10</td><td class="l">nickel alloy</td></tr><tr><th scope="row" class="l">primary</th><td>10</td><td class="l">nickel alloy</td></tr><tr><th scope="row" class="l">collector</th><td>2</td><td class="l">nickel alloy</td></tr><tr><th scope="row" class="l">heat shield</th><td>2</td><td class="l">nickel alloy</td></tr></tbody></table></div></section>
-<section class="pj-end"><h2>Exhaust</h2><p>A personal design study. Results are calculated, not tested.</p><p class="pj-a"><a href="./v10_intake3d.html">Previous: Intake</a><a href="./v10_oil3d.html">Next: Oil system</a><a href="./v10_3d.html#packages">All packages</a></p></section>
+<section class="an" id="parts" aria-labelledby="parts-h"><div class="an-h"><b>02</b><h2 id="parts-h" class="sm">Parts</h2></div><p class="an-rev">Draft display model: 24 parts.</p><div class="fb"><table><caption>Parts of this package in the display model, by the build's own part names</caption><thead><tr><th class="l">Part</th><th>Count</th><th class="l">Material class</th></tr></thead><tbody><tr><th scope="row" class="l">exhaust flange</th><td>10</td><td class="l">nickel alloy</td></tr><tr><th scope="row" class="l">primary</th><td>10</td><td class="l">nickel alloy</td></tr><tr><th scope="row" class="l">collector</th><td>2</td><td class="l">nickel alloy</td></tr><tr><th scope="row" class="l">heat shield</th><td>2</td><td class="l">nickel alloy</td></tr></tbody></table></div></section>
+<section class="pj-end"><h2>Exhaust</h2><p class="pj-a"><a href="./v10_intake3d.html">Previous: Intake</a><a href="./v10_oil3d.html">Next: Oil system</a><a href="./v10_3d.html#packages">All packages</a></p></section>
 </main>
+<script type="module" src="./assets/js/v10part.js"></script>
 </body>
 </html>

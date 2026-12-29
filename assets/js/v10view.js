@@ -75,8 +75,17 @@ guard('fig-v10', async (fig) => {
   const go = async () => {
     const rec = await fetch(new URL('v10_current_build_DRAFT.json', BASE)).then((r) => r.json());
     const wideMQ = matchMedia('(min-width: 900px)'), SHIFT = 0.36, inHero = () => wideMQ.matches && !docked && !!fig.closest('.pj-head');
-    const v = viewer(box, { az: 2.2, el: 0.3, stencil: true, shift: () => (inHero() ? SHIFT : 0) }); studio(v); v.renderer.localClippingEnabled = true;
-    const g = await new Promise((ok, bad) => new GLTFLoader().load(new URL('v10_current_build_DRAFT.glb', BASE).href, ok, undefined, bad));
+    // the caption and the view buttons lie over the foot of the stage: the picture is drawn above that band
+    const LIFT = () => { const hh = box.clientHeight || 1, st = box.querySelector('.stamp'); if (!st || getComputedStyle(st).position !== 'absolute') return 0; return Math.min(0.16, (hh - st.offsetTop) / hh / 2); };
+    const v = viewer(box, { az: 2.2, el: 0.3, stencil: true, shift: () => (inHero() ? SHIFT : 0), lift: () => LIFT() }); studio(v); v.renderer.localClippingEnabled = true;
+    // the file is fetched with its progress on screen, then parsed; the three times are kept for checking
+    const T = { start: performance.now() }, note = h('p', { class: 'stamp load' }, 'Loading the model'); box.append(note);
+    const res = await fetch(new URL('v10_current_build_DRAFT.glb', BASE)), total = +res.headers.get('content-length') || 0, rd = res.body && res.body.getReader ? res.body.getReader() : null;
+    let buf;
+    if (rd) { const chunks = []; let got = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length; note.textContent = total ? `Loading the model, ${Math.round(100 * got / total)} %` : `Loading the model, ${(got / 1048576).toFixed(1)} MB`; }
+      const all8 = new Uint8Array(got); let at = 0; for (const c of chunks) { all8.set(c, at); at += c.length; } buf = all8.buffer; } else buf = await res.arrayBuffer();
+    T.fetched = performance.now(); note.textContent = 'Preparing the model'; await new Promise((ok) => setTimeout(ok, 30));   // let the line draw before the parse holds the page
+    const g = await new GLTFLoader().parseAsync(buf, new URL('.', new URL('v10_current_build_DRAFT.glb', BASE)).href); T.parsed = performance.now();
     const mats = new Map(), parts = [];
     g.scene.traverse((o) => {
       if (o.userData && o.userData.name && o.userData.name.includes('/')) parts.push(o);
@@ -117,25 +126,29 @@ guard('fig-v10', async (fig) => {
       return { groups: G.length, count: pairs.length, pairs }; };
 
     const corners = [...groups.values()].flatMap((gr) => gr.pts.map((q) => ({ at: pnt(q), by: dir([gr.by.x, gr.by.y, gr.by.z]).multiplyScalar(0.001) })));
-    const cloud = corners.map(() => new THREE.Vector3()), frame = (k, frac = 0.8, keep = null) => { corners.forEach((q, i) => cloud[i].copy(q.at).addScaledVector(q.by, k)); v.fitPoints(keep ? cloud.filter((q) => keep.distanceToPoint(q) > -0.02) : cloud, frac * (inHero() ? 0.74 : 1)); };
-    let t = 0, target = 0;
+    const cloud = corners.map(() => new THREE.Vector3()), frame = (k, frac = 0.8, keep = null) => { corners.forEach((q, i) => cloud[i].copy(q.at).addScaledVector(q.by, k)); v.fitPoints(keep ? cloud.filter((q) => keep.distanceToPoint(q) > -0.02) : cloud, frac * (inHero() ? 0.74 : 1) * (1 - 2 * LIFT())); };
+    let t = 0, target = 0, lastLift = 0;
     const apart = (k) => { for (const m of moves) { m.o.position.copy(m.mp).addScaledVector(m.by, k); m.o.quaternion.copy(m.mq); } };
     v.onframe = () => { if (t === target) return false; t = calm ? target : t + Math.sign(target - t) * Math.min(Math.abs(target - t), 0.03); const e = t * t * (3 - 2 * t); apart(e);
       frame(e); return t !== target; };
     const VIEW = { all: [2.2, 0.3], cut: [1.25, 0.5], across: [0.5, 0.12], apart: [2.35, 0.26] };
     let mode = 'all', repose = null;
+    const airbox = parts.filter((o) => /\/ie_airbox_/.test(o.userData.name)), NOTE = () => (mode === 'across' && airbox.length ? ' · airbox not drawn in this view' : '');
+    const fracFor = (m) => (cuts[m] ? (m === 'cut' && inHero() ? 0.72 : 0.86) : 0.8);   // in the hero the lengthwise section is drawn smaller, clear of the heading text
     const set = (m) => { const cut = cuts[m]; mode = m; if (repose) repose();
       if (cut) { t = target = 0; } apart(t * t * (3 - 2 * t)); g.scene.updateMatrixWorld(true);
       if (cut && !capsFor[m]) capsFor[m] = sectionCaps(v, [...mats.values()], cut, 3);
       for (const k in capsFor) capsFor[k].show(k === m);
       for (const x of mats.values()) { x.mat.clippingPlanes = cut ? [cut] : []; x.mat.needsUpdate = true; }
+      for (const o of airbox) o.visible = m !== 'across';   // across the crank the hollow airbox shows only its dark inside wall: it is left out there, and the caption says so
+      if (!repose) stamp.textContent = STAMP0 + NOTE();
       [v.az, v.el] = VIEW[m]; v.az0 = v.az; v.el0 = v.el; target = m === 'apart' ? 1 : 0;
-      if (t === target) frame(t, cut ? 0.86 : 0.8, cut); v.invalidate(); };
+      if (t === target) frame(t, fracFor(m), cut); v.invalidate(); };
     const show = seg(ctl, 'Show', [['all', 'Whole engine'], ['cut', 'Section along bank A'], ['across', 'Section across the crank'], ['apart', 'Drawn apart']], set);
     frame(0);
-    const stamp = h('p', { class: 'stamp' }, 'Current design build, 27 Dec 2026 · display mesh, not for measurement · ' + rec.parts + ' parts'); box.append(stamp);
+    const STAMP0 = 'Draft display model, 27 Dec 2026 · display mesh, not for measurement · ' + rec.parts + ' parts', stamp = h('p', { class: 'stamp' }, STAMP0); note.remove(); box.append(stamp); v.resize();
     // motion: needs the parts to sit directly in the engine frame (package nodes untouched), and every named node present
-    refit = () => { frame(t * t * (3 - 2 * t), cuts[mode] ? 0.86 : 0.8, cuts[mode] || null); v.invalidate(); };
+    refit = () => { frame(t * t * (3 - 2 * t), fracFor(mode), cuts[mode] || null); v.invalidate(); };
     onDock = () => { if (mode === 'all' || mode === 'apart') { const b = show.querySelectorAll('button')[1]; if (b) b.click(); } };   // beside the chart the engine is shown in section
     if (docked) onDock();
     let motion = null;
@@ -146,7 +159,7 @@ guard('fig-v10', async (fig) => {
         // The crank gear is held, so motion is shown only in the two sections, where the front gear train is out of sight.
         const BASE_STAMP = stamp.textContent; let lastA = mo.rest;
         repose = () => { const live = mode === 'cut' || mode === 'across'; mo.pose(live ? lastA : mo.rest);
-          stamp.textContent = live ? `${BASE_STAMP} · crank angle ${lastA}° · crank, rods and pistons in motion; valve gear and drives not yet animated · calculated, not tested` : BASE_STAMP; };
+          stamp.textContent = live ? `${BASE_STAMP} · crank angle ${lastA}° · crank, rods and pistons in motion; valve gear and drives not yet animated · calculated, not tested${NOTE()}` : BASE_STAMP; const L = LIFT(); if (Math.abs(L - lastLift) > 0.004) { lastLift = L; v.resize(); if (refit) refit(); } };
         onAngle = (d) => { lastA = d.cycle_deg;
           if (d.user && (mode === 'all' || mode === 'apart')) { const b = show.querySelectorAll('button')[1]; if (b) return b.click(); }
           repose(); if (t === target) apart(t * t * (3 - 2 * t)); v.invalidate(); };
@@ -154,9 +167,9 @@ guard('fig-v10', async (fig) => {
       } else console.warn('V10 motion: nodes missing from the model', mo.missing);
     }
     // the still stays up until the live model is compiled and has been drawn twice; then the two cross-fade
-    const shown = () => { v.invalidate(); requestAnimationFrame(() => requestAnimationFrame(() => { if (msg) msg.remove(); box.classList.add('ready'); loaded = true; (docked ? dock : fig).classList.add('live'); })); };
+    const shown = () => { T.ready = performance.now(); v.invalidate(); requestAnimationFrame(() => requestAnimationFrame(() => { if (msg) msg.remove(); box.classList.add('ready'); loaded = true; (docked ? dock : fig).classList.add('live'); })); };
     await (v.renderer.compileAsync ? v.renderer.compileAsync(v.scene, v.camera) : Promise.resolve()).then(shown, shown);
-    window.__v10 = { v, rec, set, overlaps, motion, mode: () => mode, parts: parts.length, mats: [...mats.keys()], groups: [...groups.values()].map((gr) => gr.label), info: () => v.renderer.info.render,
+    window.__v10 = { timing: () => ({ fetch_s: +((T.fetched - T.start) / 1000).toFixed(2), parse_s: +((T.parsed - T.fetched) / 1000).toFixed(2), to_ready_s: +((T.ready - T.start) / 1000).toFixed(2) }), v, rec, set, overlaps, motion, mode: () => mode, parts: parts.length, mats: [...mats.keys()], groups: [...groups.values()].map((gr) => gr.label), info: () => v.renderer.info.render,
       still: (w = 1600, hh = 900, shifted = false) => v.still(w, hh, () => frame(0), shifted ? SHIFT : 0) };
   };
   if (matchMedia('(min-width: 720px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) await go();   // phones and reduced motion keep the still until asked
@@ -174,7 +187,7 @@ guard('fig-crank', async (fig) => {
   const N = 720, at = (arr, a) => { a = ((a % N) + N) % N; const i = Math.floor(a), u = a - i; return u < 1e-9 ? arr[i] : arr[i] * (1 - u) + arr[(i + 1) % N] * u; };
   const STROKES = ['Power', 'Exhaust', 'Intake', 'Compression'];
   const liftMax = Math.ceil(Math.max(d.valve_peaks.inlet.lift_mm, d.valve_peaks.exhaust.lift_mm) / 2) * 2, stroke = d.crank.stroke_mm, pMax = Math.ceil(stroke / 10) * 10;
-  let cyl = '1', ang = 0, marks = [], playing = false, last = 0, speed = 1, acc = 0;
+  let cyl = '1', ang = 236, marks = [], playing = false, last = 0, speed = 1, acc = 0;
   const under = document.querySelector('#v10-dock .dock-ctl') || ctl;
   const series = () => { const ph = d.phasing, f0 = ph.firing_tdc_cycle_deg_by_cylinder[cyl], vp = ph.valve_phase_cycle_deg_by_cylinder[cyl];
     return { piston: (a) => at(d.piston_mm, a - f0), inlet: (a) => at(d.inlet_lift_mm, a - vp.inlet), exhaust: (a) => at(d.exhaust_lift_mm, a - vp.exhaust), f0 }; };
@@ -193,14 +206,16 @@ guard('fig-crank', async (fig) => {
       marks.push({ f, hair, dots });
       const pick = (ev) => { const r = f.svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * f.W; set(Math.round((x - f.m.l) / (f.W - f.m.l - f.m.r) * 720), true); };
       host.onpointerdown = (ev) => { stop(); host.setPointerCapture(ev.pointerId); pick(ev); }; host.onpointermove = (ev) => { if (ev.buttons || ev.pointerType === 'mouse') { if (playing) return; pick(ev); } };
+      host.tabIndex = 0; host.setAttribute('role', 'group'); host.setAttribute('aria-label', 'Chart. Left and right arrow keys turn the crank one degree, with Shift ten.');
+      host.onkeydown = (ev) => { const k = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (!k) return; ev.preventDefault(); stop(); set((ang + k * (ev.shiftKey ? 10 : 1) + N) % N, true); };
     }
     set(ang);
   };
   const set = (a, user = false) => { ang = Math.max(0, Math.min(N - 1, a)); const S = series();
     for (const { f, hair, dots } of marks) { const x = f.X(ang); hair.setAttribute('x1', x); hair.setAttribute('x2', x); for (const [key, c] of dots) { c.setAttribute('cx', x); c.setAttribute('cy', f.Y(S[key](ang))); } }
     range.value = ang; const k = Math.floor((((ang - S.f0) % N) + N) % N / 180);
-    out.replaceChildren(h('b', {}, `${ang}°`), ` · ${nf(ang * d.ms_per_deg, 3)} ms · cylinder ${cyl}, ${STROKES[k].toLowerCase()} stroke · lift set by the cam: inlet ${nf(S.inlet(ang), 2)} mm · exhaust ${nf(S.exhaust(ang), 2)} mm · piston ${nf(S.piston(ang), 2)} mm below top centre`);
-    window.dispatchEvent(new CustomEvent('v10-angle', { detail: { cycle_deg: ang, user } })); };
+    out.replaceChildren(h('b', {}, `${ang}°`), ` · ${nf(ang * d.ms_per_deg, 3)} ms at ${nf(d.rpm, 1)} rpm, the structural design speed · cylinder ${cyl}, ${STROKES[k].toLowerCase()} stroke · lift set by the cam: inlet ${nf(S.inlet(ang), 2)} mm · exhaust ${nf(S.exhaust(ang), 2)} mm · piston ${nf(S.piston(ang), 2)} mm below top centre`);
+    window.dispatchEvent(new CustomEvent('v10-angle', { detail: { cycle_deg: ang, cyl, user } })); };
   seg(ctl, 'Cylinder', Object.keys(d.phasing.firing_tdc_cycle_deg_by_cylinder).sort((a, b) => a - b).map((k) => [k, k]), (k) => { cyl = k; draw(); });
   const range = h('input', { type: 'range', min: 0, max: N - 1, step: 1, value: 0, 'aria-label': 'Crank angle in degrees' });
   const play = h('button', { type: 'button', class: 'btn' }, 'Play');

@@ -4,8 +4,9 @@
    computed one (charts snap to computed points; the 3D probe interpolates finite element nodal values inside an element,
    as any post-processor does); revision, mesh level, exaggeration and "not validated" stay on screen with the field.
    If anything goes wrong in a figure, its static table stays and the drawn part is hidden. */
-import { THREE, NS, calm, dot, frame, guard, h, line, nf, reader, s, sectionCaps, seen, seg, studio, ticks, viewer, whenWanted } from './lab.js';
-import { GLTFLoader } from '../vendor/three/examples/jsm/loaders/GLTFLoader.js';
+import { breather } from './pace.js';
+import { THREE, NS, calm, dot, frame, guard, h, line, nf, reader, s, sectionCaps, colourBar, seen, seg, studio, ticks, viewer, whenWanted } from './lab.js';
+import { loadGLB } from './unpack.js';
 
 const DATA = new URL('../data/turbofan/', import.meta.url);
 const GLB = new URL('../models/glb/turbofan/', import.meta.url);
@@ -38,7 +39,7 @@ guard('fig-campbell', async (fig) => {
   for (const n of c.engine_orders) {            // engine order n: n times shaft speed, by definition
     const xe = Math.min(top, yr[1] * 60 / n), ye = n * xe / 60;
     line(f, [[0, 0], [xe, ye]], 0, 'thin');
-    f.svg.append(s('text', { class: 'lab', x: f.X(xe) - (xe < top ? -9 : 30), y: f.Y(ye) + (xe < top ? 16 : -1), 'text-anchor': xe < top ? 'start' : 'end' }, n + 'E'));
+    f.svg.append(s('text', { class: 'lab', 'data-slot': 0, x: f.X(xe) - (xe < top ? -9 : 30), y: f.Y(ye) + (xe < top ? 16 : -1), 'text-anchor': xe < top ? 'start' : 'end' }, n + 'E'));
   }
   const ends = [];
   c.southwell_fit.forEach((m, i) => {           // the fit of record between the four computed speeds
@@ -46,12 +47,12 @@ guard('fig-campbell', async (fig) => {
     line(f, pts, 1); ends.push([i, f.Y(pts.at(-1)[1])]);
   });
   ends.sort((a, b) => a[1] - b[1]); for (let k = 1; k < ends.length; k++) if (ends[k][1] - ends[k - 1][1] < 13) ends[k][1] = ends[k - 1][1] + 13;
-  for (const [i, y] of ends) f.svg.append(s('text', { class: 'lab', x: f.W - f.m.r + 8, y: y + 4 }, 'mode ' + (i + 1)));
+  for (const [i, y] of ends) f.svg.append(s('text', { class: 'lab', 'data-slot': 1, x: f.W - f.m.r + 8, y: y + 4 }, 'mode ' + (i + 1)));
   const stops = [];
   keys.forEach((k) => c.freq_Hz[k].forEach((v, i) => { dot(f, [sp[k], v], 1, 3.5);
-    stops.push({ x: sp[k], y: v, head: `Mode ${i + 1} at ${k === '0' ? 'rest' : names[k] + ' speed, ' + nf(sp[k]) + ' rpm'}`, marks: [[sp[k], v]], rows: [{ slot: 1, text: nf(v, 1) + ' Hz', sub: 'computed' }, { text: c.mode_labels_0rpm[i] }] }); }));
-  for (const x of c.crossings.filter((q) => q.N1_rpm <= top)) { f.svg.append(s('circle', { class: 'ring', cx: f.X(x.N1_rpm), cy: f.Y(x.freq_Hz), r: 4.5 }));
-    stops.push({ x: x.N1_rpm, y: x.freq_Hz, head: `Mode ${x.mode} meets engine order ${x.EO}`, marks: [[x.N1_rpm, x.freq_Hz]], rows: [{ text: `${nf(x.N1_rpm)} rpm · ${nf(x.freq_Hz, 1)} Hz`, sub: 'from the fit of record' }] }); }
+    stops.push({ x: sp[k], y: v, head: `Mode ${i + 1} at ${k === '0' ? 'rest' : names[k] + ' speed, ' + nf(sp[k]) + ' rpm'}`, marks: [[sp[k], v]], rows: [{ slot: 1, text: nf(v, 2) + ' Hz', sub: 'computed' }, { text: c.mode_labels_0rpm[i] }] }); }));
+  for (const x of c.crossings.filter((q) => q.N1_rpm <= top)) { f.svg.append(s('circle', { class: 'ring', 'data-slot': '0 1', cx: f.X(x.N1_rpm), cy: f.Y(x.freq_Hz), r: 4.5 }));
+    stops.push({ on: [0, 1], x: x.N1_rpm, y: x.freq_Hz, head: `Mode ${x.mode} meets engine order ${x.EO}`, marks: [[x.N1_rpm, x.freq_Hz]], rows: [{ text: `${nf(x.N1_rpm)} rpm · ${nf(x.freq_Hz, 2)} Hz`, sub: 'from the fit of record' }] }); }
   reader(f, stops, true);
 });
 
@@ -61,7 +62,7 @@ const DIV = ['#1f4fbf', '#6f9be6', '#c8ccd2', '#f0a26b', '#d6402a'].map(hex);   
 const SEQ = ['#33415a', '#2f63b3', '#58a6f5', '#dcefff'].map(hex);                // one hue: magnitude
 const ramp = (stops, t, out, o) => { t = Math.max(0, Math.min(1, t)) * (stops.length - 1); const i = Math.min(stops.length - 2, Math.floor(t)), u = t - i; for (let k = 0; k < 3; k++) out[o + k] = stops[i][k] + (stops[i + 1][k] - stops[i][k]) * u; };
 const css = (stops, t) => { const o = [0, 0, 0]; ramp(stops, t, o, 0); return `rgb(${o.map((v) => Math.round(v * 255)).join(',')})`; };
-const gradient = (stops, a, b) => 'linear-gradient(90deg,' + Array.from({ length: 13 }, (_, i) => css(stops, a + (b - a) * i / 12)).join(',') + ')';
+const gradient = (stops, a, b) => colourBar(Array.from({ length: 13 }, (_, i) => css(stops, a + (b - a) * i / 12)));
 
 const fieldMaterial = () => new THREE.ShaderMaterial({ side: THREE.DoubleSide,
   vertexShader: `attribute vec3 acol; varying vec3 vC; varying vec3 vN;
@@ -74,7 +75,7 @@ const fieldMaterial = () => new THREE.ShaderMaterial({ side: THREE.DoubleSide,
   fragmentShader: `varying vec3 vC; varying vec3 vN; void main() { float k = 0.76 + 0.24 * abs(normalize(vN).z); gl_FragColor = vec4(vC * k, 1.0); }` });
 
 function loadMesh(file) {
-  return new Promise((ok, bad) => new GLTFLoader().load(new URL(file, GLB).href, (g) => {
+  return new Promise((ok, bad) => loadGLB(new URL(file, GLB).href).then((g) => {
     let mesh = null; g.scene.updateMatrixWorld(true); g.scene.traverse((o) => { if (o.isMesh && !mesh) mesh = o; });
     if (!mesh) return bad(new Error('no mesh in ' + file));
     const src = mesh.geometry, pos = src.attributes.position, n = pos.count, out = new Float32Array(n * 3), v = new THREE.Vector3();
@@ -83,17 +84,19 @@ function loadMesh(file) {
     geo.setAttribute('acol', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
     geo.computeVertexNormals(); geo.computeBoundingSphere();
     ok({ geo, attr: (name) => src.attributes[name.toLowerCase()], n });
-  }, undefined, bad));
+  }).catch(bad));
 }
 
 /* One sector is repeated about x. Its two cut faces meet their neighbours, so the surface normals there are averaged
    with the neighbour's: otherwise each joint shows as a line of light. Returns how many vertices were joined. */
-function weldCyclic(geo, N) {
+async function weldCyclic(geo, N) {   // in short pieces, so the page keeps scrolling
+  const air = breather();
   const p = geo.attributes.position.array, n = geo.attributes.normal.array, cnt = p.length / 3, th = 2 * Math.PI / N, c = Math.cos(th), s = Math.sin(th), cell = 2e-4, map = new Map();
   const K = (a, b, d) => a + ',' + b + ',' + d, R = (x) => Math.round(x / cell);
-  for (let i = 0; i < cnt; i++) { const k = K(R(p[3 * i]), R(p[3 * i + 1]), R(p[3 * i + 2])); let a = map.get(k); if (!a) map.set(k, a = []); a.push(i); }
+  for (let i = 0; i < cnt; i++) { if (i % 200 === 0) await air(); const k = K(R(p[3 * i]), R(p[3 * i + 1]), R(p[3 * i + 2])); let a = map.get(k); if (!a) map.set(k, a = []); a.push(i); }
   let joined = 0;
   for (let i = 0; i < cnt; i++) {
+    if (i % 100 === 0) await air();
     const x = p[3 * i], y = p[3 * i + 1] * c - p[3 * i + 2] * s, z = p[3 * i + 1] * s + p[3 * i + 2] * c, cx = R(x), cy = R(y), cz = R(z); let j = -1, best = 3.6e-9;
     for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let d = -1; d <= 1; d++) for (const q of map.get(K(cx + a, cy + b, cz + d)) || []) { const e = (p[3 * q] - x) ** 2 + (p[3 * q + 1] - y) ** 2 + (p[3 * q + 2] - z) ** 2; if (e < best) { best = e; j = q; } }
     if (j < 0 || j === i) continue;
@@ -106,7 +109,7 @@ function weldCyclic(geo, N) {
 /* ---------- 03 fan disc stress field ---------- */
 guard('fig-disc', async (fig) => {
   const rec = await getJ('fan_disc_field.json'), box = fig.querySelector('.view');
-  const size = { 'H10.5': '1.4 MB', H7: '3.7 MB' };
+  const size = { 'H10.5': '0.9 MB', H7: '1.8 MB' };
   whenWanted(box, 'mesh level H10.5, ' + size['H10.5'], async () => {
     const v = viewer(box, { az: 0.62, el: 0.3 }), N = rec.loads.slots, mat = fieldMaterial(), cache = {};
     const state = { level: 'H10.5', q: 'hoop', live: false }, Q = { hoop: ['_HOOP_MPA', 'Hoop stress', 'hoop_range_surface_MPa'], vm: ['_VM_MPA', 'Von Mises stress', 'vm_range_surface_MPa'] }, low = { hoop: 'hoop stress', vm: 'von Mises stress' };
@@ -129,7 +132,7 @@ guard('fig-disc', async (fig) => {
       v.invalidate();
     };
     const use = async (level) => {
-      if (!cache[level]) { cache[level] = await loadMesh(`fan_disc_field_${level}.glb`); cache[level].joined = weldCyclic(cache[level].geo, N); }
+      if (!cache[level]) { const L = await loadMesh(`fan_disc_field_${level}.glb`); L.joined = await weldCyclic(L.geo, N); cache[level] = L; }
       if (inst) v.scene.remove(inst);
       inst = new THREE.InstancedMesh(cache[level].geo, mat, N); rot.forEach((m, k) => inst.setMatrixAt(k, m)); inst.instanceMatrix.needsUpdate = true; inst.computeBoundingSphere();
       v.scene.add(inst); if (!v.fitted) { v.fit(inst.boundingSphere, 0.74); v.fitted = true; }
@@ -161,14 +164,13 @@ guard('fig-disc', async (fig) => {
 /* ---------- 05 fan blade mode shapes ---------- */
 guard('fig-modes', async (fig) => {
   const rec = await getJ('fan_blade_modes.json'), box = fig.querySelector('.view');
-  whenWanted(box, 'the blade and eight mode shapes, 2.3 MB', async () => {
+  whenWanted(box, 'the blade and eight mode shapes, 1.8 MB', async () => {
     const L = await loadMesh('fan_blade_modes.glb'), v = viewer(box, { up: 'z', az: -0.95, el: 0.12 });
     const base = L.geo.attributes.position.array.slice(), pos = L.geo.attributes.position, col = L.geo.attributes.acol, amp = 0.05 * rec.radial_span_m;
     const ghostGeo = new THREE.BufferGeometry(); ghostGeo.setIndex(L.geo.index); ghostGeo.setAttribute('position', new THREE.BufferAttribute(base, 3));
-    v.scene.add(new THREE.Mesh(ghostGeo, new THREE.MeshBasicMaterial({ color: 0x7d8792, transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide })));
-    studio(v); L.geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(L.n * 3), 3));
-    v.scene.add(new THREE.Mesh(L.geo, new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.3, roughness: 0.42, envMapIntensity: 1.25, side: THREE.DoubleSide })));
-    ghostGeo.computeBoundingSphere(); v.fit(ghostGeo.boundingSphere, 1.0); v.scene.add(new THREE.HemisphereLight(0xffffff, 0x8a93a0, 1.6));
+    const ghost = new THREE.Mesh(ghostGeo, new THREE.MeshBasicMaterial({ color: 0x2c333c, depthWrite: false, side: THREE.DoubleSide })); ghost.renderOrder = -1; v.scene.add(ghost);   // drawn first, behind: it never tints the result's colours
+    v.scene.add(new THREE.Mesh(L.geo, fieldMaterial()));   // the legend's own colours
+    ghostGeo.computeBoundingSphere(); v.fit(ghostGeo.boundingSphere, 1.0);
     const state = { mode: 1, speed: '0', phase: Math.PI / 2, play: !calm }; let shape = null, t0 = performance.now(), visible = true;
     const legend = h('div', { class: 'legend' }), stamp = h('div', { class: 'stamp' }), out = fig.querySelector('.fig-s');
     legend.append(h('p', {}, 'Relative displacement'), Object.assign(h('div', { class: 'bar' }), { style: 'background:' + gradient(SEQ, 0, 1) }), (() => { const t = h('div', { class: 'tk' }); t.append(h('span', {}, '0'), h('span', {}, '1 (largest)')); return t; })());
@@ -181,10 +183,10 @@ guard('fig-modes', async (fig) => {
     const pick = () => {
       const m = rec.modes.find((x) => x.mode === state.mode && x.speed === state.speed); shape = L.attr(m.attribute);
       for (let i = 0; i < L.n; i++) ramp(SEQ, Math.hypot(shape.getX(i), shape.getY(i), shape.getZ(i)), col.array, 3 * i);
-      col.needsUpdate = true; { const lin = L.geo.attributes.color; for (let i = 0; i < col.array.length; i++) lin.array[i] = Math.pow(col.array[i], 2.2); lin.needsUpdate = true; }   // the lit material takes linear colour
+      col.needsUpdate = true;
       nPlus = extreme(1); nMinus = extreme(-1);
-      out.textContent = `Mode ${m.mode}: ${nf(m.freq_Hz, 1)} Hz ${state.speed === '0' ? 'at rest' : 'at redline'}. ${m.label_0rpm.replace(/^./, (c) => c.toUpperCase())} (label from the shape at rest).`;
-      stamp.replaceChildren(h('b', {}, rec.revision), ` · finite element result, linear, dovetail flanks fixed · ${nf(rec.mesh.nodes)} nodes · exaggerated: the largest displacement is drawn as 5 % of the blade span (${nf(amp * 1000, 0)} mm); a mode shape has no physical amplitude · motion slowed to one cycle in 2.4 s`);
+      out.textContent = `Mode ${m.mode}: ${nf(m.freq_Hz, 2)} Hz ${state.speed === '0' ? 'at rest' : 'at redline'}. ${m.label_0rpm.replace(/^./, (c) => c.toUpperCase())} (label from the shape at rest).`;
+      stamp.replaceChildren(h('b', {}, rec.revision), ` · finite element result, linear, dovetail flanks fixed · shape mesh, ${nf(rec.mesh.nodes)} nodes · exaggerated: the largest displacement is drawn as 5 % of the blade span (${nf(amp * 1000, 0)} mm); a mode shape has no physical amplitude · motion slowed to one cycle in 2.4 s`);
       pose(); v.invalidate();
     };
     v.onframe = () => { if (!(state.play && visible)) return false; state.phase = Math.PI / 2 + (performance.now() - t0) / 2400 * 2 * Math.PI; pose(); return true; };
@@ -211,7 +213,7 @@ guard('fig-engine', async (fig) => {
   const test = document.createElement('canvas'); if (!(test.getContext('webgl2') || test.getContext('webgl'))) return;
   const go = () => new Promise((ok, bad) => {
     const wideMQ = matchMedia('(min-width: 900px)'), SHIFT = 0.36; const v = viewer(box, { az: 0.72, el: 0.2, stencil: true, shift: () => (wideMQ.matches ? SHIFT : 0) }); studio(v); v.renderer.localClippingEnabled = true;
-    new GLTFLoader().load(new URL('../models/glb/turbofan_revD_display_fine.glb', import.meta.url).href, (g) => {
+    loadGLB(new URL('../models/glb/turbofan_revD_display_fine.glb', import.meta.url).href).then((g) => {
       const units = new Map(), cut = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0), shells = [];
       g.scene.traverse((o) => { if (!o.isMesh) return; const u = (o.name || '').replace(/_\d+$/, ''), src = (o.material && o.material.name) || '';
         const fin = PART_FINISH[u] || (FINISH.find(([re]) => re.test(src)) || [0, 0x8f949a, 0.45]).slice(1);
@@ -233,9 +235,9 @@ guard('fig-engine', async (fig) => {
       // the still stays up until the live model is compiled and drawn; then the two cross-fade
       const shown = () => { v.invalidate(); requestAnimationFrame(() => requestAnimationFrame(() => { box.classList.add('ready'); fig.classList.add('live'); })); window.__engine = { v, parts: units.size, set, still: (w = 1600, hh = 900, shifted = true) => v.still(w, hh, () => frame(all), shifted ? SHIFT : 0) }; ok(); };
       (v.renderer.compileAsync ? v.renderer.compileAsync(v.scene, v.camera) : Promise.resolve()).then(shown, shown);
-    }, undefined, bad);
+    }).catch(bad);
   }).catch((e) => { console.error(e); fig.classList.remove('live'); });
   if (matchMedia('(min-width: 720px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) go();   // phones and reduced motion keep the still until asked
-  else { const b = h('button', { type: 'button', class: 'btn' }, 'Turn the model (15 MB)'); b.addEventListener('click', () => { b.remove(); go(); }); ctl.append(b); }
+  else { const b = h('button', { type: 'button', class: 'btn' }, 'Turn the model (3 MB)'); b.addEventListener('click', () => { b.remove(); go(); }); ctl.append(b); }
 });
 export { FINISH, PART_FINISH, SEQ, ramp, gradient, fieldMaterial, loadMesh, getJ };

@@ -21,7 +21,19 @@ function guard(id, fn) {
   if (!fig) return;
   const fb = fig.querySelector('details.fb');
   if (fb) fb.open = false;
-  Promise.resolve().then(() => fn(fig)).catch((err) => { console.error(id, err); fig.classList.add('broken'); if (fb) fb.open = true; });
+  Promise.resolve().then(() => fn(fig)).then(() => legendKeys(fig)).catch((err) => { console.error(id, err); fig.classList.add('broken'); if (fb) fb.open = true; });
+}
+
+/* Legend entries are buttons: each one shows or hides its series. The last one shown stays on. The table is not touched. */
+const hidden = (host) => new Set(((host.closest('.fig') || {}).dataset?.off || '').split(' ').filter(Boolean));
+function legendKeys(fig) {
+  const keys = [...fig.querySelectorAll('.keys span[data-slot]')];
+  if (!fig.querySelector('.plot svg') || new Set(keys.map((k) => k.dataset.slot)).size < 2) return;
+  for (const k of keys) {
+    const b = h('button', { type: 'button', 'data-slot': k.dataset.slot, 'aria-pressed': 'true', title: 'Show or hide this series' }); b.append(...k.childNodes); k.replaceWith(b);
+    b.addEventListener('click', () => { const off = hidden(fig), n = b.dataset.slot; if (off.has(n)) off.delete(n); else if (off.size < keys.length - 1) off.add(n);
+      fig.dataset.off = [...off].join(' '); fig.querySelectorAll('.keys button').forEach((x) => x.setAttribute('aria-pressed', String(!off.has(x.dataset.slot)))); fig.dispatchEvent(new Event('series')); });
+  }
 }
 
 /* ---------- small chart layer ---------- */
@@ -54,25 +66,31 @@ function reader(f, stops, twoD = false) {
   f.svg.append(hair, rings);
   const tip = h('div', { class: 'tip', role: 'status' }); f.host.append(tip);
   let cur = -1;
+  // a stop is left out while every series it belongs to is hidden (st.on: it needs all of these); its rows and rings follow the same rule
+  const on = (n, off) => n == null || !off.has(String(n));
+  const live = (st, off) => { const own = st.rows.filter((r) => r.slot != null); return st.on ? st.on.every((n) => on(n, off)) : !own.length || own.some((r) => on(r.slot, off)); };
   const show = (i) => {
-    cur = i; const st = stops[i], px = f.X(st.x);
+    const off = hidden(f.host); if (!stops[i] || !live(stops[i], off)) return hide();
+    cur = i; const st = stops[i], px = f.X(st.x), own = st.rows.filter((r) => r.slot != null);
     hair.setAttribute('x1', px); hair.setAttribute('x2', px); hair.style.visibility = 'visible';
-    rings.replaceChildren(...(st.marks || []).map((q) => s('circle', { class: 'hot', cx: f.X(q[0]), cy: f.Y(q[1]), r: 7, style: 'visibility:visible' })));
-    tip.replaceChildren(h('b', {}, st.head), ...st.rows.map((r) => { const e = h('span', r.slot != null ? { 'data-slot': r.slot } : {}); if (r.slot != null) e.append(h('i')); e.append(r.text); if (r.sub) e.append(h('em', {}, ' ' + r.sub)); return e; }));
+    rings.replaceChildren(...(st.marks || []).filter((_, k) => on(own[k] && own[k].slot, off)).map((q) => s('circle', { class: 'hot', cx: f.X(q[0]), cy: f.Y(q[1]), r: 7, style: 'visibility:visible' })));
+    tip.replaceChildren(h('b', {}, st.head), ...st.rows.filter((r) => on(r.slot, off)).map((r) => { const e = h('span', r.slot != null ? { 'data-slot': r.slot } : {}); if (r.slot != null) e.append(h('i')); e.append(r.text); if (r.sub) e.append(h('em', {}, ' ' + r.sub)); return e; }));
     const fr = px / f.W; tip.style.visibility = 'visible';
     tip.style.left = fr < 0.55 ? `calc(${(fr * 100).toFixed(1)}% + 14px)` : 'auto'; tip.style.right = fr < 0.55 ? 'auto' : `calc(${((1 - fr) * 100).toFixed(1)}% + 14px)`;
   };
   const hide = () => { cur = -1; hair.style.visibility = 'hidden'; rings.replaceChildren(); tip.style.visibility = 'hidden'; };
   const near = (ev) => {
     const r = f.svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * f.W, y = (ev.clientY - r.top) / r.height * f.H;
-    let b = 0, bd = Infinity;
-    stops.forEach((st, i) => { const dx = f.X(st.x) - x, dy = twoD ? f.Y(st.y) - y : 0, d = dx * dx + dy * dy; if (d < bd) { bd = d; b = i; } });
+    let b = -1, bd = Infinity; const off = hidden(f.host);
+    stops.forEach((st, i) => { if (!live(st, off)) return; const dx = f.X(st.x) - x, dy = twoD ? f.Y(st.y) - y : 0, d = dx * dx + dy * dy; if (d < bd) { bd = d; b = i; } });
     show(b);
   };
   f.host.addEventListener('pointermove', near); f.host.addEventListener('pointerdown', near); f.host.addEventListener('pointerleave', hide);
-  f.host.tabIndex = 0;
+  f.host.tabIndex = 0; f.host.setAttribute('role', 'group'); f.host.setAttribute('aria-label', 'Chart. Left and right arrow keys read the points.');
+  const fig = f.host.closest('.fig'); if (fig) fig.addEventListener('series', () => { if (cur >= 0) show(cur); });
   f.host.addEventListener('keydown', (ev) => {
-    if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); show(Math.max(0, Math.min(stops.length - 1, cur < 0 ? 0 : cur + (ev.key === 'ArrowRight' ? 1 : -1)))); }
+    const off = hidden(f.host), step = { ArrowRight: 1, ArrowLeft: -1, Home: 1, End: -1 }[ev.key];
+    if (step) { ev.preventDefault(); let i = ev.key === 'Home' || (cur < 0 && step > 0) ? 0 : ev.key === 'End' || cur < 0 ? stops.length - 1 : cur + step; while (stops[i] && !live(stops[i], off)) i += step; if (stops[i]) show(i); }
     else if (ev.key === 'Escape') hide();
   });
   f.host.addEventListener('blur', hide);
@@ -86,17 +104,20 @@ function seg(parent, label, opts, onpick) {
 
 
 /* The hero's studio: plain light panels baked to an environment map, so metal has something to reflect. */
-function studio(v) {
-  const r = v.renderer, sc = new THREE.Scene();
-  r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.12;
+function studioRoom() {
+  const sc = new THREE.Scene();
   sc.add(new THREE.Mesh(new THREE.BoxGeometry(60, 60, 60), new THREE.MeshBasicMaterial({ color: 0x0a0c10, side: THREE.BackSide })));
   const panel = (w, hh, x, y, z, k, tint) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, hh), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k).multiply(new THREE.Color(tint)), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); sc.add(m); };
-  panel(26, 9, 0, 20, 6, 7.0, 0xfff6ea); panel(12, 18, 22, 5, 12, 3.2, 0xffffff); panel(8, 20, -24, 4, -10, 4.2, 0xbcd6ff); panel(20, 6, 4, 6, -24, 2.6, 0xd6e4ff); panel(30, 4, 0, -18, 8, 0.45, 0xffffff);
-  const pm = new THREE.PMREMGenerator(r); v.scene.environment = pm.fromScene(sc, 0.035).texture; pm.dispose();
+  panel(26, 9, 0, 20, 6, 7.0, 0xfff6ea); panel(12, 18, 22, 5, 12, 3.2, 0xffffff); panel(8, 20, -24, 4, -10, 4.2, 0xbcd6ff); panel(20, 6, 4, 6, -24, 2.6, 0xd6e4ff); panel(30, 4, 0, -18, 8, 0.45, 0xffffff); return sc;
+}
+function studio(v) {
+  const r = v.renderer; r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.12;
+  if (r.madeLight) { v.scene.environment = r.madeLight; r.madeLight = null; } else { const pm = new THREE.PMREMGenerator(r); v.scene.environment = pm.fromScene(studioRoom(), 0.035).texture; pm.dispose(); }   // made ahead by warmStudio (finishes.js) where a view asks for it
   const key = new THREE.DirectionalLight(0xfff1de, 0.9); key.position.set(4, 7, 6); const rim = new THREE.DirectionalLight(0x9cc0ff, 1.5); rim.position.set(-5, 4, -7); v.scene.add(key, rim);
 }
 
-function viewer(box, { up = 'y', az = 0.7, el = 0.25, stencil = false, shift = null } = {}) {
+function viewer(box, { up = 'y', az = 0.7, el = 0.25, stencil = false, shift = null, lift = null } = {}) {
+  // lift: a function giving how far the picture sits above centre, in frame heights (room for a caption and buttons below)
   // shift: a function giving how far the picture sits to the right of centre, in frame heights (room for a title on the left)
   const canvas = box.querySelector('canvas');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, stencil });
@@ -104,13 +125,15 @@ function viewer(box, { up = 'y', az = 0.7, el = 0.25, stencil = false, shift = n
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1.6, 0.01, 60);
   if (up === 'z') camera.up.set(0, 0, 1);
   const v = { az, el, d: 3, d0: 3, t: new THREE.Vector3(), az0: az, el0: el, onframe: null, dragging: false };
-  let queued = false;
+  let queued = false; box.release = async () => { place(); await renderer.compileAsync(scene, camera).catch(() => {}); hold = false; v.invalidate(); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); };
   const place = () => { const c = Math.cos(v.el), a = v.d * c * Math.cos(v.az), b = v.d * c * Math.sin(v.az), u = v.d * Math.sin(v.el);
     if (up === 'z') camera.position.set(v.t.x + a, v.t.y + b, v.t.z + u); else camera.position.set(v.t.x + a, v.t.y + u, v.t.z + b); camera.lookAt(v.t); };
-  const draw = () => { queued = false; const again = v.onframe && v.onframe(); place(); renderer.render(scene, camera); if (again) v.invalidate(); };
+  let hold = box.dataset.hold === '1';   // held until its programs are made in the background: see whenWanted
+  const draw = () => { queued = false; if (hold) return; const again = v.onframe && v.onframe(); place(); renderer.render(scene, camera); if (again) v.invalidate(); };
   v.invalidate = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
-  const offset = (w, hh, k) => { if (k) camera.setViewOffset(w, hh, -k * hh, 0, w, hh); else camera.clearViewOffset(); };
-  const size = () => { const w = box.clientWidth, hh = box.clientHeight; if (!w || !hh) return; renderer.setSize(w, hh, false); camera.aspect = w / hh; offset(w, hh, shift ? shift() : 0); camera.updateProjectionMatrix(); v.invalidate(); };
+  const offset = (w, hh, k, up = 0) => { if (k || up) camera.setViewOffset(w, hh, -k * hh, up * hh, w, hh); else camera.clearViewOffset(); };
+  const size = () => { const w = box.clientWidth, hh = box.clientHeight; if (!w || !hh) return; renderer.setSize(w, hh, false); camera.aspect = w / hh; offset(w, hh, shift ? shift() : 0, lift ? lift() : 0); camera.updateProjectionMatrix(); v.invalidate(); };
+  v.resize = size;
   new ResizeObserver(size).observe(box); size();
   v.fit = (sphere, k = 1.08) => { v.t.copy(sphere.center); const half = THREE.MathUtils.degToRad(camera.fov / 2), fh = Math.atan(Math.tan(half) * Math.min(1, camera.aspect)); v.d0 = v.d = sphere.radius / Math.sin(fh) * k; v.invalidate(); };
   // set the distance so that a cloud of points fills the given share of the frame from the present direction of view
@@ -137,11 +160,14 @@ function viewer(box, { up = 'y', az = 0.7, el = 0.25, stencil = false, shift = n
   return v;
 }
 
+/* a legend's colour bar as a small picture, for style="background:...": as a CSS gradient of many stops it held the page for 0.3 s the first time it was drawn */
+function colourBar(colours) { const c = document.createElement('canvas'); c.width = 256; c.height = 1; const x = c.getContext('2d', { willReadFrequently: true }), g = x.createLinearGradient(0, 0, 256, 0); colours.forEach((k, i) => g.addColorStop(i / (colours.length - 1), k)); x.fillStyle = g; x.fillRect(0, 0, 256, 1); return `url(${c.toDataURL()}) 0 0 / 100% 100%`; }
+
 /* Start a 3D view when it nears the screen on a wide display; on a small one, on request (the files are megabytes). */
 function whenWanted(box, text, start) {
   const msg = box.querySelector('.view-msg');
   const test = document.createElement('canvas'); if (!(test.getContext('webgl2') || test.getContext('webgl'))) { msg.textContent = 'This browser cannot draw 3D here. The values are in the table below.'; return; }
-  const go = () => { msg.textContent = 'Loading ' + text; start().then(() => box.classList.add('ready')).catch((e) => { console.error(e); msg.textContent = 'The 3D view could not be loaded. The values are in the table below.'; }); };
+  const go = () => { msg.textContent = 'Loading ' + text; box.dataset.hold = '1'; start().then(() => box.release && box.release()).then(() => box.classList.add('ready')).catch((e) => { console.error(e); msg.textContent = 'The 3D view could not be loaded. The values are in the table below.'; }); };
   if (matchMedia('(min-width: 720px)').matches) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '400px' }); io.observe(box); }
   else { msg.replaceChildren('This figure is a 3D view. ', h('br')); const b = h('button', { type: 'button', class: 'btn' }, 'Load it (' + text + ')'); b.addEventListener('click', go); msg.append(b); }
 }
@@ -168,4 +194,4 @@ function sectionCaps(v, groups, plane, size) {
 }
 
 
-export { THREE, NS, calm, dot, frame, guard, h, line, nf, reader, s, sectionCaps, seen, seg, studio, ticks, viewer, whenWanted };
+export { THREE, NS, calm, dot, frame, guard, h, line, nf, reader, s, sectionCaps, colourBar, seen, seg, studio, studioRoom, ticks, viewer, whenWanted };

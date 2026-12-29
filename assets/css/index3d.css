@@ -5,8 +5,8 @@
 
 /* the two engines */
 .feats { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); margin-top: 34px; }
-@media (min-width: 900px) { .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.feat { position: relative; display: flex; flex-direction: column; background: radial-gradient(120% 90% at 50% 30%, #171c23 0%, #0d1014 72%); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; transition: border-color 0.2s ease; }
+@media (min-width: 900px) { .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .feat.row { grid-column: 1 / -1; flex-direction: row; align-items: center; } .feat.row .pic { flex: 0 0 50%; } .feat.row .tx { padding: 22px 32px; } }
+.feat { position: relative; display: flex; flex-direction: column; background: #12161c; border: 1px solid var(--rule); overflow: hidden; transition: border-color 0.2s ease; }
 .feat:hover, .feat:focus-within { border-color: #55606d; }
 .feat .pic { display: block; aspect-ratio: 16 / 9; }
 .feat .pic img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform 0.5s ease; }
@@ -36,15 +36,15 @@
   .card.w6:not(.text) { flex-direction: row; } .card.w6 .pic { flex: 0 0 34%; aspect-ratio: 3 / 2; } .card.w6 .tx { justify-content: center; padding: 20px 26px; } .card.w6 .tx p { max-width: 70ch; } .card.w6 .tags { margin-top: 4px !important; }
   .card.w3 .pic { aspect-ratio: 2 / 1; } }
 @media (min-width: 620px) and (max-width: 999px) { .card.o2:not(.text) { flex-direction: row; } .card.o2 .pic { flex: 0 0 46%; } .card.o2 .tx { justify-content: center; } .card.o2 .tags { margin-top: 4px !important; } }
-.card { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; transition: border-color 0.2s ease, transform 0.2s ease; }
+.card { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--rule); overflow: hidden; transition: border-color 0.2s ease, transform 0.2s ease; }
 .card.link:hover, .card.link:focus-within { border-color: #55606d; transform: translateY(-2px); }
 .card .pic { aspect-ratio: 3 / 2; overflow: hidden; background: #0b0d10; }
 .card .pic img { width: 100%; height: 100%; display: block; object-fit: cover; }
-.card .pic.mat { padding: 14px; background: radial-gradient(120% 90% at 50% 35%, #1b2129 0%, #0d1014 75%); }   /* a picture with its own light ground, inset on a dark mat */
+.card .pic.mat { padding: 14px; background: #12161c; }   /* a picture with its own light ground, inset on a dark mat */
 .card .pic.mat { display: grid; place-items: center; }
 .card .pic.mat img { width: auto; height: auto; max-width: 100%; max-height: 100%; border: 1px solid #3a434f; border-radius: 3px; }
 .card .pic.plate { background: #fff; }                      /* a CAD render on its own white ground, shown whole */
-.card .pic.cut, .card .pic.dark { background: radial-gradient(120% 90% at 50% 35%, #1b2129 0%, #0d1014 75%); }   /* a render with no ground of its own */
+.card .pic.cut, .card .pic.dark { background: #12161c; }   /* a render with no ground of its own */
 .card .pic.plate img, .card .pic.dark img, .card .pic.cut img { object-fit: contain; }
 .card .pic.cut img { transform: scale(1.1); }
 .card .tx { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }

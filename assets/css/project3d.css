@@ -44,9 +44,9 @@ h2, h3, dl, dd, figure, table { margin: 0; }
 .fig-s { font-size: 0.85rem; color: var(--ink-2); margin-top: 2px; }
 .fig-ctl { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 12px; font-size: 0.88rem; }
 .fig-ctl > span { color: var(--mute); }
-.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; } .seg button:first-child { border-radius: 5px 0 0 5px; } .seg button:last-child { border-radius: 0 5px 5px 0; }   /* no rounded clip and no one-sided border: each costs a 40 to 60 ms stall the first time it is drawn */
 .seg button, .btn { font: inherit; color: var(--ink); background: transparent; border: 0; padding: 6px 13px; min-height: 36px; cursor: pointer; font-variant-numeric: tabular-nums; }
-.seg button + button { border-left: 1px solid var(--rule); }
+.seg button + button { position: relative; margin-left: 1px; } .seg button + button::before { content: ''; position: absolute; left: -1px; top: 0; bottom: 0; width: 1px; background: var(--rule); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--ground); font-weight: 650; }
 .btn { border: 1px solid var(--rule); border-radius: 6px; }
 .btn:hover, .seg button:hover:not([aria-pressed="true"]) { background: #1a1f26; }
@@ -56,11 +56,24 @@ h2, h3, dl, dd, figure, table { margin: 0; }
 .keys { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 0.86rem; color: var(--ink); }
 .keys i { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--c); vertical-align: middle; margin-right: 7px; }
 .keys i.dash { border-top-style: dashed; }
+/* legend entries that switch their series on and off (lab.js) */
+.keys button { font: inherit; color: inherit; text-align: left; background: none; border: 1px solid var(--grid); border-radius: 5px; padding: 5px 11px; min-height: 34px; cursor: pointer; }
+.keys button:hover { border-color: var(--axis); }
+.keys button:focus-visible, .plot:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.keys button[aria-pressed="false"] { color: var(--ink-2); text-decoration: line-through; }
+.keys button[aria-pressed="false"] i { opacity: 0.3; }
+.keys:has(button) { gap: 8px; }
+@media screen {
+  .fig[data-off~="0"] .plot [data-slot~="0"] { display: none; }
+  .fig[data-off~="1"] .plot [data-slot~="1"] { display: none; }
+  .fig[data-off~="2"] .plot [data-slot~="2"] { display: none; }
+  .fig[data-off~="3"] .plot [data-slot~="3"] { display: none; }
+}
 [data-slot="0"] { --c: var(--s0); } [data-slot="1"] { --c: var(--s1); } [data-slot="2"] { --c: var(--s2); } [data-slot="3"] { --c: var(--s3); }
 
 /* plots: drawn by turbofan3d.js into .plot; the table in .fb is the fallback and stays as the table view */
 .plot { position: relative; margin-top: 10px; display: none; }
-.js-figs .plot { display: block; }
+.js-figs .plot { display: block; touch-action: pan-y; }
 .plot svg { display: block; width: 100%; height: auto; overflow: visible; }
 .plot text { font: 12.5px "Source Sans 3", system-ui, sans-serif; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
 .plot .pt { fill: var(--ink); font-weight: 600; }
@@ -92,7 +105,7 @@ h2, h3, dl, dd, figure, table { margin: 0; }
 .fb thead th { color: var(--ink-2); font-weight: 600; }
 
 /* 3D result views */
-.view { position: relative; margin-top: 12px; aspect-ratio: 16 / 10; background: radial-gradient(120% 90% at 50% 40%, #171c23 0%, #0b0d10 72%); border-radius: 4px; overflow: hidden; display: none; }
+.view { position: relative; margin-top: 12px; aspect-ratio: 16 / 10; background: #10141a; overflow: hidden; display: none; }   /* flat: see .dock-stage */
 .js-figs .view { display: block; }
 .view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity 0.6s ease; }
 .view.ready canvas { opacity: 1; }
@@ -106,7 +119,7 @@ h2, h3, dl, dd, figure, table { margin: 0; }
 .stamp b { color: var(--ink); font-weight: 650; }
 .legend { position: absolute; right: 12px; top: 12px; width: 210px; padding: 8px 10px 6px; background: rgba(5, 7, 10, 0.78); border-radius: 6px; font-size: 0.78rem; color: var(--ink); pointer-events: none; font-variant-numeric: tabular-nums; }
 .legend p { color: #fff; font-weight: 650; margin-bottom: 5px; }
-.legend .bar { height: 10px; border-radius: 2px; }
+.legend .bar { height: 10px; }
 .legend .tk { display: flex; justify-content: space-between; margin-top: 3px; color: var(--ink-2); }
 .zoom { position: absolute; right: 12px; top: 86px; display: flex; gap: 6px; }
 .zoom .btn { background: rgba(5, 7, 10, 0.7); min-width: 36px; padding: 4px 8px; }
@@ -125,14 +138,14 @@ h2, h3, dl, dd, figure, table { margin: 0; }
   details.fb::details-content { content-visibility: visible; display: block; }
   .fig, .tiles, tr { break-inside: avoid; }
   .pj { padding-top: 0; }
-  .plot, .view, .fig-ctl, .toc { display: none !important; }
+  .plot, .keys, .view, .fig-ctl, .toc { display: none !important; }
   .fig { background: #fff; border-color: #999; }
   .fig-t, .tile dd, .legend p { color: #000; }
   details.fb > summary { display: none; }
 }
 
 .plots2 { display: grid; gap: 8px 20px; grid-template-columns: minmax(0, 1fr); }
-#fig-airspring .plots2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+#fig-airspring .plots2, #fig-rodsec .plots2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
 
 .broken .plot, .broken .view, .broken .fig-ctl, .broken .keys { display: none !important; }
 .fig-ctl input[type="range"] { accent-color: var(--s1); width: 130px; }
@@ -204,8 +217,8 @@ h2, h3, dl, dd, figure, table { margin: 0; }
 @media (min-width: 900px) { .mir.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 44px; } }
 .mir.wide dd { max-width: 60ch; }
 .shots { display: grid; gap: 18px; margin-top: 24px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 760px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.shot { margin: 0; background: #fff; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+@media (min-width: 900px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.shot { margin: 0; background: #fff; border: 1px solid var(--rule); overflow: hidden; }
 .shot.dark { background: #0b0d10; }
 .shot img { display: block; width: 100%; height: auto; }
 .shot figcaption { background: var(--panel); color: var(--ink-2); font-size: 0.86rem; padding: 9px 12px; border-top: 1px solid var(--rule); }
@@ -214,18 +227,19 @@ h2, h3, dl, dd, figure, table { margin: 0; }
 /* pictures on the page's own dark ground: a dark render fills its box; a white sheet, plot or screen is matted */
 .shot { background: #0b0d10; }
 .shot.mat { padding: 14px 14px 0; }
-.shot.mat img { border-radius: 3px; background: #fff; }
+.shot.mat img { background: #fff; }
 .shot.mat figcaption { margin: 14px -14px 0; }
 .shot a { display: block; }
 .shot a:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
 .shot figcaption a { display: inline; color: var(--link); }
 .shot .cr { display: block; margin-top: 4px; font-size: 0.78rem; color: var(--mute); }
-@media (min-width: 760px) { .shot.wide { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .shot.wide { grid-column: 1 / -1; } }
 .an-h h2.sm { font-size: clamp(1.5rem, 3vw, 2.2rem); }
 /* project pages without a model: the title beside one picture */
 .pj-head.plain { align-items: center; }
 @media (min-width: 900px) { .pj-head.plain { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 44px; } }
-.hero-pic { margin: 0; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: #0b0d10; }
+.hero-pic { margin: 0; border: 1px solid var(--rule); overflow: hidden; background: #0b0d10; }
+.hero-pic figcaption { padding: 8px 14px; font-size: 13px; color: #c3cad3; }
 .hero-pic img { display: block; width: 100%; max-height: 62vh; object-fit: contain; }
 @media print { .shot, .hero-pic { background: none; border-color: #999; break-inside: avoid; } .shot figcaption { background: none; color: #000; } }
 /* About page */
@@ -235,7 +249,7 @@ h2, h3, dl, dd, figure, table { margin: 0; }
 .mir.wide dd a { color: var(--link); }
 .mir.wide dd b { font-weight: 650; }
 .facts { display: grid; gap: 10px; margin-top: 18px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 760px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+@media (min-width: 900px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
 .fact { border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); }
 .fact summary { cursor: pointer; padding: 12px 14px; color: var(--ink); font-weight: 600; }
 .fact summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
@@ -247,7 +261,7 @@ h2, h3, dl, dd, figure, table { margin: 0; }
 .cyc { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); align-items: start; margin-top: 18px; }
 .dock { display: none; }
 .js-figs .dock { display: block; position: sticky; top: 0; z-index: 5; margin: 0; padding: 8px 0; background: #0b0d10; }
-.dock-stage { position: relative; height: 36vh; min-height: 210px; background: radial-gradient(120% 90% at 50% 40%, #171c23 0%, #0b0d10 72%); border-radius: 4px; overflow: hidden; }
+.dock-stage { position: relative; height: 36vh; min-height: 210px; background: #10141a; overflow: hidden; }   /* flat on purpose: an elliptical gradient with a rounded clip held the page for 0.3 s the first time it was drawn */
 .dock-stage .poster { width: 100%; height: 100%; object-fit: contain; display: block; }
 .dock .fig-ctl { margin-top: 10px; }
 .dock .fig-note { margin-top: 8px; }
@@ -297,3 +311,15 @@ details.ev summary, .fig details > summary { min-height: 24px; padding: 3px 0; }
 .mir dd a { color: var(--link); }
 @media print { .note-p { break-inside: avoid; } .eq { border-left-color: #999; } .note-p .tab-x td, .note-p .tab-x th, .note-p .num { white-space: normal; } }   /* on paper nothing scrolls, so a wide table wraps instead of running off the sheet */
 .note-p .tab-x + .tab-x { margin-top: 20px; }
+/* a result on the part: its stills stand in until the live view runs, and in print */
+.stills { display: grid; gap: 14px; margin-top: 10px; } .stills figure { margin: 0; } .stills img { display: block; width: 100%; height: auto; border-radius: 4px; } .stills figcaption { font-size: 0.86rem; color: var(--ink-2); margin-top: 6px; }
+@media (min-width: 720px) { .stills { grid-template-columns: 1fr 1fr; } }
+@media screen { .fig.live3d .stills { display: none; } .fig:not(.live3d) .stills ~ .view { aspect-ratio: auto; min-height: 90px; } .fig:not(.live3d) .stills ~ .view canvas { height: 90px; } }
+@media print { .stills figcaption { color: #333; } }
+.fig-ctl [hidden] { display: none !important; }
+
+figure[id], section[id] { scroll-margin-top: 70px; }   /* a jump must not hide the heading under the bar */
+.eng .v10a { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-2); font-size: 0.92rem; } .eng .v10a input { accent-color: var(--ink); }
+.eng.live .view canvas { opacity: 1; }
+/* the gears of the cam drive use the whole height: label and controls stand under the title */
+@media (min-width: 900px) { .pj-head .eng.wide.gears .fig-ctl { right: auto; left: clamp(18px, 2.6vw, 36px); } .pj-head #fig-v10pkg.gears .stamp { right: auto; left: clamp(10px, 2vw, 28px); text-align: left; max-width: 40%; } }

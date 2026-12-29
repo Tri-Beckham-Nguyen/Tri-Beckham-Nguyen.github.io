@@ -2,7 +2,7 @@
    rest of the engine as a faint outline. The module lists come from the page (written from the model's own part
    names), so the view shows nothing the model does not hold. */
 import { THREE, dot, frame, guard, h, line, nf, reader, s, seg, studio, ticks, viewer } from './lab.js';
-import { GLTFLoader } from '../vendor/three/examples/jsm/loaders/GLTFLoader.js';
+import { loadGLB } from './unpack.js';
 import { FINISH, PART_FINISH, getJ } from './turbofan3d.js';
 
 const MODS = JSON.parse(document.getElementById('mods').textContent);   // [key, label, [part names]]
@@ -13,7 +13,7 @@ guard('fig-mods', async (fig) => {
   const go = () => new Promise((ok, bad) => {
     const wideMQ = matchMedia('(min-width: 900px)'), SHIFT = 0.36;
     const v = viewer(box, { az: 0.72, el: 0.2, stencil: true, shift: () => (wideMQ.matches ? SHIFT : 0) }); studio(v);
-    new GLTFLoader().load(new URL('../models/glb/turbofan_revD_display_fine.glb', import.meta.url).href, (g) => {
+    loadGLB(new URL('../models/glb/turbofan_revD_display_fine.glb', import.meta.url).href).then((g) => {
       const units = new Map();
       const faint = new THREE.MeshBasicMaterial({ color: 0x9aa7b6, transparent: true, opacity: 0.018, depthWrite: false, side: THREE.DoubleSide,
         stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc });   // the outline is never drawn over the picked module
@@ -39,10 +39,10 @@ guard('fig-mods', async (fig) => {
         fig.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }); });
       const shown = () => { v.invalidate(); requestAnimationFrame(() => requestAnimationFrame(() => { box.classList.add('ready'); fig.classList.add('live'); })); window.__mods = { v, units: units.size, set, boxOf }; ok(); };
       (v.renderer.compileAsync ? v.renderer.compileAsync(v.scene, v.camera) : Promise.resolve()).then(shown, shown);
-    }, undefined, bad);
+    }).catch(bad);
   }).catch((e) => { console.error(e); fig.classList.remove('live'); });
   if (matchMedia('(min-width: 720px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) go();   // phones and reduced motion keep the still until asked
-  else { const b = h('button', { type: 'button', class: 'btn' }, 'Turn the model (15 MB)'); b.addEventListener('click', () => { b.remove(); go(); }); ctl.append(b); }
+  else { const b = h('button', { type: 'button', class: 'btn' }, 'Turn the model (3 MB)'); b.addEventListener('click', () => { b.remove(); go(); }); ctl.append(b); }
 });
 
 /* ---------- coupled rotor: the damped critical speeds, as points on the 1x line of the shaft that excites each ---------- */
