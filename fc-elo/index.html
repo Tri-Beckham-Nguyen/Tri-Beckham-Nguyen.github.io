@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>FC Online pro Elo</title>
+<link rel="icon" href="data:,">
+<style>
+/* host styles the page relied on: reset, theme values, page frame */
+:root { color-scheme: light dark; --cds-border: rgba(0, 0, 0, 0.08); --cds-chart-axis: rgb(194, 194, 194); --cds-chart-grid: hsl(0 0% 4.31373% / 0.1); --cds-chart-muted: rgb(194, 194, 194); --cds-chart-reference: rgb(135, 135, 135); --cds-dur-slow: .45s; --cds-font-size-body: .875rem; --cds-font-size-caption: .75rem; --cds-font-size-heading: .9375rem; --cds-font-size-title: 1.375rem; --cds-font-weight-medium: 500; --cds-gap-lg: 1.75rem; --cds-gap-md: 1rem; --cds-gap-sm: .75rem; --cds-gap-xs: .5rem; --cds-pad-lg: 1rem; --cds-pad-md: .75rem; --cds-pad-sm: .5rem; --cds-pad-xs: .375rem; --cds-pad-xl: 1.5rem; --cds-radius: .5rem; --cds-shadow-popover: 0 8px 24px #0000001f, 0 2px 6px #00000014; --cds-surface-popover: rgb(255, 255, 255); --cds-text-secondary: rgba(0, 0, 0, 0.6); --color-bad: rgb(164, 37, 40); --color-bg: rgb(249, 249, 249); --color-border-line: rgba(0, 0, 0, 0.08); --color-fg: rgba(0, 0, 0, 0.9); --color-fg-muted: rgba(0, 0, 0, 0.6); --color-ok: rgb(0, 108, 16); --color-panel: rgb(255, 255, 255); --font-anthropic-sans: "Anthropic Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --font-anthropic-serif: "Anthropic Serif", ui-serif, Georgia, "Times New Roman", serif; --cds-chart-categorical-1: rgb(37, 125, 224); --cds-chart-categorical-2: rgb(244, 114, 48); --cds-chart-categorical-3: rgb(0, 184, 148); --cds-chart-categorical-4: rgb(242, 166, 0); --cds-chart-categorical-5: rgb(238, 127, 172); --cds-chart-categorical-6: rgb(0, 138, 23); --cds-chart-categorical-7: rgb(106, 76, 226); --cds-chart-categorical-8: rgb(236, 70, 71); }
+@media (prefers-color-scheme: dark) { :root { --cds-border: rgba(255, 255, 255, 0.04); --cds-chart-axis: rgb(56, 56, 56); --cds-chart-grid: hsl(0 0% 100% / 0.1); --cds-chart-muted: rgb(94, 94, 94); --cds-chart-reference: rgb(149, 149, 149); --cds-shadow-popover: 0 8px 24px #00000052, 0 2px 6px #0003; --cds-surface-popover: rgb(48, 48, 48); --cds-text-secondary: rgba(255, 255, 255, 0.57); --color-bad: rgb(244, 144, 144); --color-bg: rgb(11, 11, 11); --color-border-line: rgba(255, 255, 255, 0.04); --color-fg: rgba(255, 255, 255, 0.93); --color-fg-muted: rgba(255, 255, 255, 0.57); --color-ok: rgb(83, 197, 86); --color-panel: rgb(31, 31, 31); --cds-chart-categorical-1: rgb(51, 140, 237); --cds-chart-categorical-2: rgb(231, 102, 36); --cds-chart-categorical-3: rgb(0, 168, 136); --cds-chart-categorical-4: rgb(210, 142, 5); --cds-chart-categorical-5: rgb(226, 77, 139); --cds-chart-categorical-6: rgb(10, 172, 35); --cds-chart-categorical-7: rgb(152, 135, 239); --cds-chart-categorical-8: rgb(235, 98, 99); } }
+@layer base {
+*, ::before, ::after, ::backdrop { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; tab-size: 4; line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+b, strong { font-weight: bolder; }
+small { font-size: 80%; }
+table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
+summary { display: list-item; }
+ol, ul, menu { list-style: none; }
+img, svg { vertical-align: middle; display: block; }
+img { max-width: 100%; height: auto; }
+button, input, select { font: inherit; letter-spacing: inherit; color: inherit; opacity: 1; background-color: transparent; border-radius: 0; }
+::placeholder { opacity: 1; color: color-mix(in oklab, currentcolor 50%, transparent); }
+button, input:where([type=button], [type=reset], [type=submit]) { appearance: button; }
+[hidden]:where(:not([hidden=until-found])) { display: none !important; }
+}
+body { background: var(--color-bg); color: var(--color-fg); -webkit-font-smoothing: antialiased; }
+#dash-root { color: var(--color-fg); font-size: 14px; line-height: 1.45; padding: clamp(var(--cds-pad-md), 4%, var(--cds-pad-xl)); }
+:where(#dash-root a[href]:not([role])) { text-underline-offset: .15em; text-decoration: underline; }
+.dash-select { appearance: none; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%23808080' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6L8 10L12 6'/%3E%3C/svg%3E") no-repeat right .5em center; max-width: 100%; color: var(--color-fg); font: inherit; text-overflow: ellipsis; padding: .35em 2em .35em .75em; }
+.dash-skeleton { -webkit-text-fill-color: transparent !important; }
+.dash-skeleton, .dash-skeleton::before { background-image: linear-gradient(color-mix(in srgb, currentColor 13%, transparent) 0 0) !important; }
+.dash-skeleton > * { visibility: hidden !important; }
+.dash-skeleton:empty::before { content: ""; width: 3ch; display: inline-block; }
+</style>
+<script src="dash-shim.js?v=efb537b77c"></script>
+</head>
+<body>
+<div id="dash-root">
+<style>
+  .lx { display: flex; flex-direction: column; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); }
+  .lx-head { display: flex; flex-direction: column; gap: var(--cds-gap-xs); }
+  .lx-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .lx-how summary { cursor: pointer; width: fit-content; padding: 6px 0; font-size: var(--cds-font-size-caption); text-decoration: underline; }
+  .lx-method { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; max-width: 75ch; }
+  .lx-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cds-gap-md); align-items: start; }
+  .lx-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+  .lx-card h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+  .lx-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+  .lx-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
+  .lx-controls input, .lx-controls select { font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); }
+  .lx-controls input { flex: 1 1 10rem; min-width: 0; }
+  .lx-tablebox { max-height: 520px; overflow: auto; border-top: 1px solid var(--color-border-line); }
+  .lx-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .lx-table th { position: sticky; top: 0; background: var(--color-panel); text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .lx-table th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .lx-table td { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .lx-table .num { text-align: right; }
+  .lx-table th.num { text-align: right; }
+  .lx-prime td { vertical-align: top; }
+  .lx-prime ul { margin: 0; padding-left: 1.1rem; }
+  .lx-prime li { margin: 0 0 .15rem; font-size: var(--cds-font-size-caption); }
+  .lx-prime .lx-vs { display: block; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .lx-prime td.lx-why { white-space: normal; min-width: 24rem; width: 100%; }
+  .lx-prime td.lx-why li { overflow-wrap: anywhere; }
+  .lx-cbtn { margin-top: .3rem; font: inherit; font-size: var(--cds-font-size-caption); font-weight: 500; color: var(--color-fg); background: none; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: .1rem .5rem; cursor: pointer; text-align: left; white-space: normal; }
+  .lx-cbtn[aria-expanded="true"] { background: var(--color-panel); }
+  .lx-prime tr.lx-crow > td { white-space: normal; padding: .4rem .75rem .9rem; }
+  .lx-career { columns: 3 18rem; column-gap: 1.5rem; font-size: var(--cds-font-size-caption); }
+  .lx-career .lx-csec { break-inside: avoid; margin-bottom: .5rem; }
+  .lx-career h4 { margin: 0 0 .15rem; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: 500; text-transform: uppercase; letter-spacing: .03em; }
+  .lx-career p { margin: 0 0 .2rem; overflow-wrap: anywhere; }
+  .lx-career a { color: var(--color-fg-muted); }
+  .lx-up { color: var(--color-ok); }
+  .lx-down { color: var(--color-bad); }
+  /* fits the board to the page: text wraps, and below 1000 px each moment is a stacked card */
+  .lx-prime th { white-space: normal; vertical-align: bottom; }
+  .lx-prime th button { text-align: inherit; }
+  .lx-prime td { white-space: normal; min-width: 5rem; }
+  .lx-prime td:first-child { min-width: 0; }
+  .lx-prime td:nth-child(2) { min-width: 9rem; }
+  .lx-prime td.lx-why { min-width: 0; }
+  .lx-cbtn { text-align: left; overflow-wrap: anywhere; }
+  @media (max-width: 1000px) {
+    .lx-prime, .lx-prime tbody { display: block; }
+    .lx-prime thead tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .9rem; padding: .5rem 0; border-bottom: 1px solid var(--color-border-line); }
+    .lx-prime thead tr::before { content: "Sort by"; color: var(--color-fg-muted); }
+    .lx-prime th { position: static; padding: 0; border: 0; }
+    .lx-prime th:not(:has(button)) { display: none; }
+    .lx-prime th button { padding: .3rem 0; text-decoration: underline; text-underline-offset: .15em; }
+    .lx-prime th[aria-sort=ascending] button, .lx-prime th[aria-sort=descending] button { color: var(--color-fg); font-weight: 600; }
+    .lx-prime tbody tr:not(.lx-crow) { display: grid; grid-template-columns: 1.6rem repeat(4, minmax(0, 1fr)); gap: .5rem .4rem; padding: .7rem 0; }
+    .lx-prime tbody tr:not(.lx-crow):has(+ .lx-crow[hidden]), .lx-prime tbody tr:last-child { border-bottom: 1px solid var(--color-border-line); }
+    .lx-prime td, .lx-prime td:nth-child(2), .lx-prime td.lx-why { min-width: 0; padding: 0; border: 0; text-align: left; }
+    .lx-prime td.num:first-child { grid-area: 1 / 1; }
+    .lx-prime td:nth-child(2) { grid-area: 1 / 2 / auto / span 2; }
+    .lx-prime td:nth-child(4) { grid-area: 1 / 4; }
+    .lx-prime td:nth-child(8) { grid-area: 1 / 5; }
+    .lx-prime td:nth-child(3), .lx-prime td:nth-child(5), .lx-prime td:nth-child(6), .lx-prime td:nth-child(7) { grid-row: 2; }
+    .lx-prime td:nth-child(3) { grid-column: 2; } .lx-prime td:nth-child(5) { grid-column: 3; } .lx-prime td:nth-child(6) { grid-column: 4; } .lx-prime td:nth-child(7) { grid-column: 5; }
+    .lx-prime td:nth-child(n+3):nth-child(-n+8)::before { display: block; color: var(--color-fg-muted); }
+    .lx-prime td:nth-child(3)::before { content: "League"; }
+    .lx-prime td:nth-child(4)::before { content: "Score"; }
+    .lx-prime td:nth-child(5)::before { content: "Gap (world)"; }
+    .lx-prime td:nth-child(6)::before { content: "Gap (league)"; }
+    .lx-prime td:nth-child(7)::before { content: "Form"; }
+    .lx-prime td:nth-child(8)::before { content: "Rank"; }
+    .lx-prime td .lx-vs { overflow-wrap: anywhere; }
+    .lx-prime td.lx-why { grid-area: 3 / 1 / auto / -1; }
+    .lx-prime tr.lx-crow, .lx-prime tr.lx-crow > td { display: block; padding: 0; }
+    .lx-prime tr.lx-crow { padding: 0 0 .9rem; border-bottom: 1px solid var(--color-border-line); }
+    .lx-prime .lx-career { columns: 18rem; }
+  }
+</style>
+
+<div class="lx">
+  <header class="lx-head" id="top">
+    <p class="lx-note"><a href="../index.html">Back to portfolio</a></p>
+    <h1 class="lx-title">FC Online pro Elo</h1>
+    <p class="lx-method">My rating system for professional FC Online players. It ranks 101 career peaks from 67 players in four leagues, by dominance, form and trophies.</p>
+    <details class="lx-how"><summary>How the ratings work</summary>
+    <p class="lx-method">Ratings are shown on a chess-like scale: about 2840 for the best player today, 2800+ for the truly elite (19 players ever got there), 2700+ for the world's top 25 or so, 2600+ for good established pros, and around 2470 for newcomers and fringe players. A gap of 400 shown points means 10:1 odds and 200 means about 3:1 at every level (the fit checks out on 2025–26 games: when the ratings give the favourite 64%, 74% or 83%, they win 64%, 71% or 79% of the time). The engine works on its own internal scale. The dashboard first maps it linearly (2067 + 0.29 × internal), then bends that line: gaps above about 2600 shrink to 0.65× and gaps below stretch to 1.5×, and finally moves everything down 50 (added with the November 2026 engine update, whose faster updates spread ratings wider; the shift keeps about 25 players above 2700 without touching any gap). Fitted on every game and tested separately on 2024 and on 2025–26 games, the bent scale predicts better than the straight one on both (favourites among the top players had been winning less often than their gaps said); it also puts about 20 players above 2700 instead of 10, much as in chess. The numbers below are internal unless marked shown. A player's starting rating depends on when they debuted: 2000 (shown 2642) for a debut when FO4 began (July 2018 in our data), falling in a straight line to 1500 (shown 2470) for a debut today, because the later a player arrives the more established the field they join (debut = their first rated game, or their first researched title if earlier). Games are replayed in date order from news, broadcast graphics, official result posts and fifa.gg. Expectations use 800 internal points for 10:1 odds; K is 70, ×1.25 for international games, and higher for little-known players: each player's factor is 1 + 2 × e^(−games/20) and both players in a game use the average of their two factors, so a debut game moves about twice as fast, the extra fades over their first 40 or so games, and every game stays zero-sum; scaled by the goal margin (2 goals ×1.5, 3 ×1.75, 4 ×1.875, 5 ×2). A shootout win counts as a full win; the shootout loser drops half of what the winner gains. Showmatches and all-star games count at half weight. A second or third straight win over the same opponent within 30 days earns a little extra when the run was unlikely judged by the ratings before it began. Winning a tournament adds +40 (national) or +100 (international) to everyone on the winning side (shown about +8 / +19 near the top, more lower down), and half of that to the runners-up, from a reviewed list of finals. Stages and clutch wins do not add rating, and a title is not scaled up for an unlikely path: tested on every game, those made the ratings predict worse. Players whose only games are at the SEA Games start 300 lower (shown about 130). Decay runs all the time, not only after a break, and is what holds inflation back: every rating drifts toward 1500 (shown 2470), and the more a player plays the slower they fade. Form is a performance rating over a player's last 10 games, weighted toward the newest (each older game counts 0.835× the one after it, so the newest 3 games carry half the weight: 19.7%, 16.5%, 13.8%, down to 3.9% for the 10th game back; shown once they have 5 games), built only from who they played and the score: each game counts as the opponent's rating before the game plus 444 × ln(1 + goal margin), so a 1-goal win is +308, 2 goals +488, 3 goals +616 and 4 or more +715 (a loss the same amount below, a draw exactly the opponent's rating, a shootout ±116). Those values are fitted from how goal margins relate to rating gaps in every game since 2019. A clutch win (the deciding game of a series, or a win while facing elimination) counts twice in the average. The player's own Elo and titles play no part, so a low-rated player on a hot run can show a high form. Form is the form term of the Prime board. These settings were chosen by how well the ratings predict every game in the data (checked separately on 2025–26 games). The November 2026 update was kept because it predicts better on every check: log loss on 2025–26 games 0.656 → 0.649, and on the first 16 series of the 2026 solo national qualifier, rated from data before it began, 0.624 → 0.608. Coverage is heaviest for 2024–2026.</p>
+    </details>
+  </header>
+
+  <div class="lx-grid lx-view-prime">
+    <section class="lx-card" id="prime">
+      <h2>Prime board: the greatest moments in FC Online</h2>
+      <p class="lx-note">The greatest moments of each player, compared across eras. Half of each moment is the player's standing in their own era and half is their absolute rating level, so a player in a stronger field is not marked down for having rivals. Each month of each player is scored on three things. <b>Dominance</b>: how far above the five best other players they were that month (three best in their league), in standard deviations of the field, counted less when the field was small, and scaled by their results against the world top 10 and their league's top 5 over the previous 6 months compared with what the ratings expected, so a rating lead the results against the nearest rivals don't back up is not dominance. It is then averaged half and half with their rating that month, measured against all moments of all eras. <b>Form</b>: their best 10-game form that month: the performance rating over their last 10 games (newest weighted most), from the ratings of the opponents they faced and the goal margins (a clutch win counts twice), half compared with the field of that month and half as the raw value against all eras. <b>Trophies</b>: titles and finals in the 12 months up to the moment (international title 3, domestic title 1, finals half), on a compressed scale so one haul can't swamp the rest. All three are standardised; the score is 60% the strongest, 25% the middle and 15% the weakest, so a reign, a hot run or a trophy haul can each carry a moment. On top, <b>international pedigree</b> always counts: their performance rating in international games over the previous 24 months (pulled toward average for few games; none means average) plus international titles and finals in that time. Only moments when the player was in the <b>world top 10</b> count, with 15+ career games and 6+ games in the form window. A player appears up to three times, at least 12 months apart.</p>
+      <div class="lx-controls">
+        <input id="lx-psearch" type="search" placeholder="Search player" aria-label="Search player">
+        <select id="lx-pleague" aria-label="League" data-source="prime"></select>
+        <select id="lx-pone" aria-label="Versions per player">
+          <option value="all">All versions</option><option value="best">Best version per player</option>
+        </select>
+      </div>
+      <div class="lx-tablebox" style="max-height: none;">
+        <table class="lx-table lx-prime" id="prime-table" data-source="prime" data-row-key="player,month">
+          <thead><tr>
+            <th scope="col" class="num">#</th>
+            <th scope="col" data-field="version">Moment</th>
+            <th scope="col" data-field="league">League</th>
+            <th scope="col" class="num" data-field="score"><button type="button" data-psort="score">Prime score</button></th>
+            <th scope="col" class="num" data-field="gap_intl"><button type="button" data-psort="gap_intl">Gap (world)</button></th>
+            <th scope="col" class="num" data-field="gap_dom"><button type="button" data-psort="gap_dom">Gap (league)</button></th>
+            <th scope="col" class="num" data-field="form5"><button type="button" data-psort="form5">Form</button></th>
+            <th scope="col" class="num" data-field="rank_then">World rank · Elo then</th>
+            <th scope="col" data-field="reasons">Why they belong here</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.querySelector('.lx');
+  const $ = (s) => root.querySelector(s);
+  const enc = (v) => encodeURIComponent(String(v));
+  const monthYear = (m) => new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(m + '-01T00:00:00Z'));
+  // ---------- Prime board ----------
+  const pbody = $('#prime-table tbody'), psearch = $('#lx-psearch'), pleague = $('#lx-pleague'), pone = $('#lx-pone');
+  let pquery = '', pSortKey = 'score', pSortDir = -1;
+  psearch.addEventListener('input', () => { pquery = psearch.value.trim().toLowerCase(); drawPrime(); });
+  pleague.addEventListener('change', () => dash.setParams({ pleague: pleague.value }));
+  pone.addEventListener('change', () => dash.setParams({ pone: pone.value }));
+  root.querySelectorAll('th button[data-psort]').forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.psort;
+    if (pSortKey === k) pSortDir = -pSortDir; else { pSortKey = k; pSortDir = -1; }
+    drawPrime();
+  }));
+  const fmtGap = (g, vs, lead) => {
+    if (g === null || g === undefined) return ['–', ''];
+    return g >= 0 ? [`+${Math.round(g)}`, `over ${vs}`] : [`−${Math.abs(Math.round(g))}`, `behind ${vs}`];
+  };
+  // career profile (researched, sourced) shown under a Prime row
+  function careerTitle(c) {
+    return 'Career' + (c.real_name ? ` · ${c.real_name}` : '') + (c.status ? ` · ${c.status}` : '');
+  }
+  function careerBlock(c, month) {
+    const d = document.createElement('div'); d.className = 'lx-career';
+    const sec = (title, text, fill) => {
+      if (!text) return;
+      const box = document.createElement('div'); box.className = 'lx-csec';
+      const h = document.createElement('h4'); h.textContent = title; box.append(h);
+      if (fill) fill(box);
+      else String(text).split('\n').filter(Boolean).forEach((line) => { const p = document.createElement('p'); p.textContent = line; box.append(p); });
+      d.append(box);
+    };
+    // the researched context for this moment (same month, else the closest one listed)
+    const ms = String(c.moments || '').split('\n').filter(Boolean).map((x) => { const i = x.indexOf('|'); return [x.slice(0, i), x.slice(i + 1)]; });
+    if (ms.length) {
+      const key = (m) => Number(m.slice(0, 4)) * 12 + Number(m.slice(5, 7));
+      const best = ms.slice().sort((a, b) => Math.abs(key(a[0]) - key(month)) - Math.abs(key(b[0]) - key(month)))[0];
+      if (Math.abs(key(best[0]) - key(month)) <= 3) sec('At this moment', best[1]);
+    }
+    sec('Profile', c.summary);
+    sec('After this', c.career_after);
+    sec('Titles and placings', c.titles);
+    sec('Teams', c.teams);
+    const srcs = String(c.sources || '').split('\n').filter((x) => /^https?:\/\//.test(x));
+    if (srcs.length) sec('Sources', 'x', (box) => {
+      const p = document.createElement('p');
+      srcs.forEach((u, i) => {
+        let host = u; try { host = new URL(u).hostname.replace(/^www\./, ''); } catch (e) { /* keep url */ }
+        const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = host; a.title = decodeURI(u);
+        if (i) p.append(' · ');
+        p.append(a);
+      });
+      box.append(p);
+    });
+    return d;
+  }
+  const openCareers = new Set();
+
+  function drawPrime() {
+    const params = dash.params();
+    const PR = dash.data('prime');
+    if (PR.status !== 'ok') { pbody.replaceChildren(); return; }
+    const leagues = Array.from(new Set(PR.data.map((r) => r.league).filter(Boolean))).sort();
+    pleague.replaceChildren(new Option('All leagues', 'all'), ...leagues.map((l) => new Option(l, l)));
+    pleague.value = leagues.includes(params.pleague) ? params.pleague : 'all';
+    pone.value = params.pone === 'best' ? 'best' : 'all';
+    let rows = PR.data.filter((r) => pleague.value === 'all' || r.league === pleague.value);
+    if (pone.value === 'best') {
+      const seen = new Set();
+      rows = rows.slice().sort((a, b) => b.score - a.score).filter((r) => (seen.has(r.player) ? false : (seen.add(r.player), true)));
+    }
+    rows = rows.slice().sort((a, b) => ((a[pSortKey] ?? -1e9) - (b[pSortKey] ?? -1e9)) * pSortDir);
+    const rankOf = new Map(rows.map((r, i) => [r.player + '|' + r.month, i + 1]));
+    const CR = dash.data('careers');
+    const careerOf = new Map(CR.status === 'ok' ? CR.data.map((c) => [c.player, c]) : []);
+    root.querySelectorAll('#prime-table th[data-field]').forEach((th) => {
+      th.setAttribute('aria-sort', th.dataset.field === pSortKey ? (pSortDir > 0 ? 'ascending' : 'descending') : 'none');
+    });
+    pbody.replaceChildren(...rows.filter((r) => !pquery || r.player.toLowerCase().includes(pquery)).map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = enc(r.player) + ',' + enc(r.month);
+      const td = (txt, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; if (txt !== undefined) c.textContent = txt; return c; };
+      const v = td(); const b = document.createElement('b'); b.textContent = r.player; v.append(b);
+      const sm = document.createElement('span'); sm.className = 'lx-vs';
+      sm.textContent = monthYear(r.month) + (r.country ? ' · ' + r.country : ''); v.append(sm);
+      const gapCell = (g, vs) => {
+        const [main, sub] = fmtGap(g, vs);
+        const c = td(undefined, 'num ' + (g > 0 ? 'lx-up' : g < 0 ? 'lx-down' : ''));
+        c.append(document.createTextNode(main));
+        if (sub) { const s2 = document.createElement('span'); s2.className = 'lx-vs'; s2.textContent = sub; c.append(s2); }
+        return c;
+      };
+      const wr = td(r.rank_then ? `#${r.rank_then} of ${r.pool_then}` : '–', 'num');
+      { const s3 = document.createElement('span'); s3.className = 'lx-vs'; s3.textContent = `Elo ${r.elo}`; wr.append(s3); }
+      const sc = td(Number(r.score).toFixed(2), 'num');
+      { const s4 = document.createElement('span'); s4.className = 'lx-vs'; s4.textContent = `carried by ${r.carried_by}`; sc.append(s4); }
+      const f5 = r.form5 != null ? r.form5 : null;
+      const fm = td(f5 != null ? String(f5) : '–', 'num ' + (f5 != null && f5 >= r.elo + 200 ? 'lx-up' : ''));
+      fm.title = 'Best 10-game form that month: performance rating over their last 10 games (newest weighted most), from their opponents\' ratings and the goal margins (clutch wins count twice)';
+      { const s5 = document.createElement('span'); s5.className = 'lx-vs'; s5.textContent = f5 != null ? `${f5 - r.elo >= 0 ? '+' : '−'}${Math.abs(f5 - r.elo)} vs Elo` : ''; fm.append(s5); }
+      const why = td(undefined, 'lx-why'); const ul = document.createElement('ul');
+      String(r.reasons || '').split('\n').filter(Boolean).forEach((x) => { const li = document.createElement('li'); li.textContent = x; ul.append(li); });
+      why.append(ul);
+      tr.append(td(String(rankOf.get(r.player + '|' + r.month)), 'num'), v, td(r.league || '–'), sc,
+        gapCell(r.gap_intl, r.gap_intl_vs), gapCell(r.gap_dom, r.gap_dom_vs && (r.league + ' ' + r.gap_dom_vs)), fm, wr, why);
+      const cp = careerOf.get(r.player);
+      if (!cp) return [tr];
+      // the career profile opens in its own full-width row under the moment, in columns
+      const rk = r.player + '|' + r.month;
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'lx-cbtn';
+      const crow = document.createElement('tr'); crow.className = 'lx-crow';
+      const ctd = document.createElement('td'); ctd.colSpan = 9; crow.append(ctd);
+      const setOpen = (open) => {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = (open ? '▾ ' : '▸ ') + careerTitle(cp);
+        crow.hidden = !open;
+        if (open && !ctd.firstChild) ctd.append(careerBlock(cp, r.month));
+      };
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = !openCareers.has(rk);
+        if (open) openCareers.add(rk); else openCareers.delete(rk);
+        setOpen(open);
+      });
+      setOpen(openCareers.has(rk));
+      why.append(btn);
+      return [tr, crow];
+    }).flat());
+  }
+
+  dash.onData(drawPrime);
+})();
+</script>
+</div>
+</body>
+</html>
