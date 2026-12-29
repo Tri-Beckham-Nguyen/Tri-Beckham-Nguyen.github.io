@@ -1,14 +1,14 @@
 /* One open cylinder beside the cycle charts. The charts send the crank angle and the cylinder ('v10-angle'); this view sets the parts to it.
    Motion: the motion table of the display model, which holds the cycle record's piston and valve values for each cylinder.
-   Cylinder 1, shown first, has its own cut bodies and file (v10one.js); this part draws the nine others, cut live.
+   Cylinders 1, shown first, and 6 have their own cut bodies and files (v10one.js); this part draws the eight others, cut live.
    Block, head and bedplate are cut on the plane through the bore, the crank just past the rod, the camshafts just past the nearer valves. */
 const dock = document.getElementById('v10-dock'), box = dock && dock.querySelector('.dock-stage'), calm = matchMedia('(prefers-reduced-motion: reduce)');
 let now = { cycle_deg: 0, cyl: '1' }, view = null;
-let one = null, busy = false; const others = dock && dock.querySelector('.fig-note span'), label = () => { if (others) others.hidden = +now.cyl === 1; };
-addEventListener('v10-angle', (e) => { now = e.detail; label(); if (one) { if (+now.cyl === 1) one.kick(now.cycle_deg); else { one.close(); one = null; go(); } } else if (view) { if (+now.cyl === 1) { view.close(); go(); } else view.kick(); } });
+const OPEN = new Set([1, 6]); let one = null, busy = false; const others = dock && dock.querySelector('.fig-note span'), label = () => { if (others) others.hidden = OPEN.has(+now.cyl); };
+addEventListener('v10-angle', (e) => { now = e.detail; label(); if (one) { if (+now.cyl === one.cyl) one.kick(now.cycle_deg); else { one.close(); one = null; go(); } } else if (view) { if (OPEN.has(+now.cyl)) { view.close(); go(); } else view.kick(); } });
 
 async function start() {
-  if (busy) return; busy = true; try { if (+now.cyl === 1) { const m = await import('./v10one.js'); one = await m.open(box, dock, now.cycle_deg, () => { one = null; arm('-35% 0px'); }); if (one) { if (+now.cyl === 1) return one.kick(now.cycle_deg); one.close(); one = null; } else return; } } finally { busy = false; }
+  if (busy) return; busy = true; try { for (let c; OPEN.has(c = +now.cyl);) { const m = await import('./v10one.js'); one = await m.open(box, dock, now.cycle_deg, () => { one = null; arm('-35% 0px'); }, c); if (!one) return; if (+now.cyl === c) return one.kick(now.cycle_deg); one.close(); one = null; } } finally { busy = false; }
   const [THREE, { v10model, poser, takeOver, drop }, { finisher, warmStudio }, { studioRoom }, { breather, nextFrame }, { soft, crownMat, light, CUT }] = await Promise.all([import('three'), import('./v10model.js'), import('./finishes.js'), import('./lab.js'), import('./pace.js'), import('./v10one.js')]);
   const { T, scene: g, byName } = await v10model(), canvas = box.querySelector('canvas'), air = breather(); await nextFrame(); let dead = false, built = false;
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, stencil: true }); r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.localClippingEnabled = true; takeOver(close);
@@ -72,6 +72,7 @@ async function start() {
   built = true; await nextFrame(); if (dead) return; pick(+now.cyl, false); size();
   { const dot = new THREE.Mesh(new THREE.PlaneGeometry(1e-4, 1e-4)), one = new THREE.Scene(), all = [], first = new Map(); scene.traverse((o) => { if (o.isMesh && !first.has(o.material)) first.set(o.material, o); }); dot.frustumCulled = false; one.add(dot); for (const planes of [[], [cut.crank], [cut.cam, cut.camBack], [cut.x, cut.back, cut.side]]) { await nextFrame(); if (dead) return; dot.material = new THREE.MeshBasicMaterial({ clippingPlanes: planes, colorWrite: false, depthWrite: false }); for (const [m, o] of first) { if ((m.clippingPlanes || []).length !== planes.length) continue; await air(); if (dead) return; r.render(one, cam); const kids = o.children; o.children = []; all.push(r.compileAsync(o, cam, scene)); o.children = kids; } } await Promise.all(all); if (dead) return;
     const shown = []; scene.traverse((o) => { if (o.isMesh && o.visible) shown.push(o); }); for (const o of shown) o.visible = false; for (let i = 0; i < shown.length; i += 10) { for (const o of shown.slice(i, i + 10)) o.visible = true; draw(); await nextFrame(); if (dead) { return; } } }
+  if (OPEN.has(+now.cyl)) { close(true); return start(); }   // picked while this view was loading
   ready = true; draw(); view = { kick, close: () => close(true) }; box.classList.add('ready'); dock.classList.add('live');
   /* for checks: how far a part has been moved, against the record's own numbers */
   window.__cyl = { info, get cyl() { return cyl; }, look(a, e) { az = a; el = e; draw(); }, set(c, a) { now = { cycle_deg: a, cyl: String(c) }; if (c !== cyl) pick(c, false); draw(); }, moved(n) { const m = sli.find((x) => x.o.userData.name.endsWith(n)); return m.o.position.clone().sub(m.p).dot(m.d) + m.z; },

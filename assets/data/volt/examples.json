@@ -16,7 +16,8 @@
    "small": "12_sag_panel_small.webp",
    "w": 2006,
    "h": 1435
-  }
+  },
+  "levels": "12_sag_levels.json"
  },
  {
   "id": "10_solar",
@@ -35,7 +36,8 @@
    "small": "10_solar_panel_small.webp",
    "w": 2006,
    "h": 1869
-  }
+  },
+  "levels": "10_solar_levels.json"
  },
  {
   "id": "15_pump",
@@ -54,7 +56,8 @@
    "small": "15_pump_panel_small.webp",
    "w": 1738,
    "h": 1435
-  }
+  },
+  "levels": "15_pump_levels.json"
  },
  {
   "id": "16_generator",
@@ -73,7 +76,8 @@
    "small": "16_generator_panel_small.webp",
    "w": 1738,
    "h": 1115
-  }
+  },
+  "levels": "16_generator_levels.json"
  },
  {
   "id": "17_battery",
@@ -92,7 +96,8 @@
    "small": "17_battery_panel_small.webp",
    "w": 2006,
    "h": 1115
-  }
+  },
+  "levels": "17_battery_levels.json"
  },
  {
   "id": "01_foc_pmsm_se01",
@@ -111,7 +116,8 @@
    "small": "01_foc_pmsm_se01_panel_small.webp",
    "w": 2006,
    "h": 1435
-  }
+  },
+  "levels": "01_foc_pmsm_se01_levels.json"
  },
  {
   "id": "08_distance_relay_se02",
@@ -130,7 +136,8 @@
    "small": "08_distance_relay_se02_panel_small.webp",
    "w": 2006,
    "h": 1115
-  }
+  },
+  "levels": "08_distance_relay_se02_levels.json"
  },
  {
   "id": "09_dvr_se01",
@@ -149,7 +156,8 @@
    "small": "09_dvr_se01_panel_small.webp",
    "w": 2006,
    "h": 1435
-  }
+  },
+  "levels": "09_dvr_se01_levels.json"
  },
  {
   "id": "03_microgrid_wsb_se02",
@@ -163,7 +171,8 @@
    "small": "03_microgrid_wsb_se02_panel_small.webp",
    "w": 2006,
    "h": 1869
-  }
+  },
+  "levels": "03_microgrid_wsb_se02_levels.json"
  },
  {
   "id": "06_ev_ac_charger_se02",
@@ -182,7 +191,8 @@
    "small": "06_ev_ac_charger_se02_panel_small.webp",
    "w": 1738,
    "h": 1435
-  }
+  },
+  "levels": "06_ev_ac_charger_se02_levels.json"
  },
  {
   "id": "05_active_power_filter_se01",
@@ -201,6 +211,7 @@
    "small": "05_active_power_filter_se01_panel_small.webp",
    "w": 2006,
    "h": 1115
-  }
+  },
+  "levels": "05_active_power_filter_se01_levels.json"
  }
 ]

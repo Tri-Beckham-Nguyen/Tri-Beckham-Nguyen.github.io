@@ -7,7 +7,7 @@ import { nextFrame } from './pace.js';
 let got = null, open = null;
 /* one live V10 view at a time: opening a view closes the one before it and frees its graphics memory */
 export function takeOver(close) { const was = open; open = close; if (was && was !== close) was(); }
-export function drop(r, canvas) { r.setAnimationLoop(null); r.dispose(); r.forceContextLoss(); const c = canvas.cloneNode(false); c.setAttribute('aria-hidden', 'true'); c.removeAttribute('tabindex'); canvas.replaceWith(c); }
+export function drop(r, canvas, busy) { r.setAnimationLoop(null); const end = () => { r.dispose(); r.forceContextLoss(); }; if (busy) busy.then(end, end); else end(); const c = canvas.cloneNode(false); c.setAttribute('aria-hidden', 'true'); c.removeAttribute('tabindex'); canvas.replaceWith(c); }
 export const table = () => fetch(new URL('../data/v10/motion_table_draft.json', import.meta.url)).then((r) => { if (!r.ok) throw new Error('motion table ' + r.status); return r.json(); });
 export async function v10model() {
   got = got || Promise.all([loadGLB(new URL('../models/glb/v10/v10_display_draft.glb', import.meta.url).href), table()]).catch((e) => { got = null; throw e; });
