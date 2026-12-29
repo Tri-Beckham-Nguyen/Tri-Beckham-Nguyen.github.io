@@ -2,13 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(()=>{const own=u=>String(u).startsWith(location.origin+'/')&&/\/assets[^/]*\//.test(u),f=window.fetch.bind(window);let on=0;
+window.fetch=async(a,o)=>{const u=a&&a.url||new URL(a,location.href).href,m=o&&o.method||a&&a.method||'GET';if(!own(u)||m!=='GET')return f(a,o);try{const r=await f(a,o);if(r.ok)return r}catch(e){if(e&&e.name==='AbortError')throw e}return f(u,{cache:'reload',signal:o&&o.signal})};
+const code=async()=>{if(on++)return false;try{const k='again '+location.pathname;if(+sessionStorage.getItem(k)>Date.now()-6e4)return false;sessionStorage.setItem(k,Date.now())}catch(e){return false}
+const L=new Set([...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href).concat(performance.getEntriesByType('resource').map(e=>e.name)).filter(u=>own(u)&&/\.(js|css)$/.test(u)));
+if(!await f(location.href,{cache:'reload'}).then(r=>r.ok,()=>false))return false;await Promise.all([...L].map(u=>f(u,{cache:'reload'}).catch(()=>0)));location.reload();return true};window.__again=code;
+addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t.dataset.again&&own(t.currentSrc||t.src)){t.dataset.again=1;f(t.currentSrc||t.src,{cache:'reload'}).then(r=>{if(r.ok)t.src=t.src}).catch(()=>0)}}else if(n==='SCRIPT'||n==='LINK'&&t.rel==='stylesheet'||/does not provide an export|dynamically imported module|Importing a module/.test(e.message||''))code()},true)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3D-printed robotic arm · Tri Nguyen</title>
 <meta name="description" content="A multi-DOF 3D-printed arm with inverse-kinematics control written in Python. A personal project, in progress.">
-<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/big-shoulders-display-latin.woff2" crossorigin>
-<link rel="stylesheet" href="./assets/css/hero3d.css">
-<link rel="stylesheet" href="./assets/css/project3d.css">
-<link rel="stylesheet" href="./assets/css/scroll.css">
+<link rel="preload" as="font" type="font/woff2" href="./assets-184a136718/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets-184a136718/css/hero3d.css">
+<link rel="stylesheet" href="./assets-184a136718/css/project3d.css">
+<link rel="stylesheet" href="./assets-184a136718/css/scroll.css">
 
 </head>
 <body>
@@ -19,7 +25,7 @@
 </header>
 <main>
 <section class="mech story" aria-label="3D-printed robotic arm: the story"><div class="mstage">
-<ol class="mch"><li data-ch="intro"><p class="kicker">Project · 2026</p><h1><span style="white-space:nowrap">3D-printed</span> robotic arm</h1><p class="pj-lede">A multi-DOF 3D-printed arm with inverse-kinematics control written in Python. A personal project, in progress.</p><img src="./assets/img/arm/arm_gripper_top.webp" alt="Top view of the arm: the two-finger gripper, and the Raspberry Pi with its servo board and battery pack on the printed tray" width="1448" height="1086"></li><li data-ch="c1"><h2>Gripper</h2><p>Hobby servos drive the joints and a two-finger gripper. The links are 3D-printed.</p><img decoding="async" src="./assets/img/arm/arm_gripper_close.webp" alt="The printed arm and its two-finger gripper, from above" loading="lazy" width="760" height="760"></li><li data-ch="c2"><h2>Electronics</h2><p>A Raspberry Pi with a servo board and a battery pack, on the printed tray beside the base.</p><img decoding="async" src="./assets/img/arm/arm_electronics_close.webp" alt="The Raspberry Pi and servo board on the printed tray" loading="lazy" width="678" height="690"></li></ol></div></section>
+<ol class="mch"><li data-ch="intro"><p class="kicker">Project · 2026</p><h1><span style="white-space:nowrap">3D-printed</span> robotic arm</h1><p class="pj-lede">A multi-DOF 3D-printed arm with inverse-kinematics control written in Python. A personal project, in progress.</p><img src="./assets-184a136718/img/arm/arm_gripper_top.webp" alt="Top view of the arm: the two-finger gripper, and the Raspberry Pi with its servo board and battery pack on the printed tray" width="1448" height="1086"></li><li data-ch="c1"><h2>Gripper</h2><p>Hobby servos drive the joints and a two-finger gripper. The links are 3D-printed.</p><img decoding="async" src="./assets-184a136718/img/arm/arm_gripper_close.webp" alt="The printed arm and its two-finger gripper, from above" loading="lazy" width="760" height="760"></li><li data-ch="c2"><h2>Electronics</h2><p>A Raspberry Pi with a servo board and a battery pack, on the printed tray beside the base.</p><img decoding="async" src="./assets-184a136718/img/arm/arm_electronics_close.webp" alt="The Raspberry Pi and servo board on the printed tray" loading="lazy" width="678" height="690"></li></ol></div></section>
 <div class="pj">
 
 <section class="an" id="s1" aria-labelledby="s1-h"><div class="an-h"><b>01</b><h2 id="s1-h">Work</h2></div><p class="an-rev">3D printing, Raspberry Pi, Python</p><dl class="mir wide"><div><dt>What it is</dt><dd>A multi-DOF robotic arm I am designing and fabricating, with inverse-kinematics control written in Python. It is a personal project and still in progress.</dd></div><div><dt>Build</dt><dd>The links, the round base and the electronics tray are 3D-printed. Hobby servos drive the joints and a two-finger gripper, and a Raspberry Pi with a servo board and a battery pack sits on the printed tray beside the base.</dd></div></dl></section>
@@ -27,6 +33,6 @@
 <section class="pj-end"><h2>3D-printed robotic arm</h2><p>My photos of the arm (November 2026) and my résumé.</p><p class="pj-a"><a href="./projects3d.html">All projects</a></p></section>
 </div>
 </main>
-<script type="module" src="./assets/js/story.js"></script>
+<script type="module" src="./assets-184a136718/js/story.js"></script>
 </body>
 </html>

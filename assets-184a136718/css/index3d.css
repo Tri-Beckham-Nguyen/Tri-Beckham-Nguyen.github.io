@@ -1,0 +1,75 @@
+/* Projects index in the dark face (preview, 27 Dec 2026). Loaded after hero3d.css and project3d.css. */
+.ix-head h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(3rem, 9vw, 6.4rem); line-height: 0.9; margin: 10px 0 0; }
+.ix ul { list-style: none; margin: 0; padding: 0; }
+.ix h2, .ix h3, .ix p { margin: 0; }
+
+/* the two engines */
+.feats { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); margin-top: 34px; }
+@media (min-width: 900px) { .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .feat.row { grid-column: 1 / -1; flex-direction: row; align-items: center; } .feat.row .pic { flex: 0 0 50%; } .feat.row .tx { padding: 22px 32px; } }
+.feat { position: relative; display: flex; flex-direction: column; background: #12161c; border: 1px solid var(--rule); overflow: hidden; transition: border-color 0.2s ease; }
+.feat:hover, .feat:focus-within { border-color: #55606d; }
+.feat .pic { display: block; aspect-ratio: 16 / 9; }
+.feat .pic img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform 0.5s ease; }
+.feat:hover .pic img { transform: scale(1.03); }
+.feat .tx { padding: 4px 22px 22px; }
+.feat h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 0.95; }
+.feat h3 a { color: #fff; text-decoration: none; }
+.feat h3 a::after { content: ""; position: absolute; inset: 0; }   /* the whole card is the link */
+.feat .tx > p { margin-top: 10px; color: var(--ink); max-width: 52ch; }
+.feat dl { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 30px; margin: 18px 0 0; }
+.feat dl div { display: flex; flex-direction: column-reverse; }
+.feat dt { font-size: 0.76rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--mute); margin-top: 3px; }
+.feat dd { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 2.5vw, 2.1rem); line-height: 1; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.feat .tx > p.basis { margin-top: 16px; font-size: 0.86rem; color: var(--ink-2); }
+
+/* section links */
+.ix-toc { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 44px; padding: 14px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 0.95rem; }
+.ix-toc a { color: var(--ink-2); text-decoration: none; }
+.ix-toc a:hover { color: #fff; text-decoration: underline; }
+
+/* chapters */
+.chap { margin-top: 64px; scroll-margin-top: 96px; }
+.chap > header h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 0.95; margin-top: 6px; }
+.cards { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); margin-top: 22px !important; }
+@media (min-width: 620px) and (max-width: 999px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .card.o2 { grid-column: span 2; } }
+@media (min-width: 1000px) { .cards { grid-template-columns: repeat(6, minmax(0, 1fr)); } .card { grid-column: span 2; } .card.w3 { grid-column: span 3; } .card.w6 { grid-column: span 6; }
+  .card.w6:not(.text) { flex-direction: row; } .card.w6 .pic { flex: 0 0 34%; aspect-ratio: 3 / 2; } .card.w6 .tx { justify-content: center; padding: 20px 26px; } .card.w6 .tx p { max-width: 70ch; } .card.w6 .tags { margin-top: 4px !important; }
+  .card.w3 .pic { aspect-ratio: 2 / 1; } }
+@media (min-width: 620px) and (max-width: 999px) { .card.o2:not(.text) { flex-direction: row; } .card.o2 .pic { flex: 0 0 46%; } .card.o2 .tx { justify-content: center; } .card.o2 .tags { margin-top: 4px !important; } }
+.card { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--rule); overflow: hidden; transition: border-color 0.2s ease, transform 0.2s ease; }
+.card.link:hover, .card.link:focus-within { border-color: #55606d; transform: translateY(-2px); }
+.card .pic { aspect-ratio: 3 / 2; overflow: hidden; background: #0b0d10; }
+.card .pic img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.card .pic.mat { padding: 14px; background: #12161c; }   /* a picture with its own light ground, inset on a dark mat */
+.card .pic.mat { display: grid; place-items: center; }
+.card .pic.mat img { width: auto; height: auto; max-width: 100%; max-height: 100%; border: 1px solid #3a434f; border-radius: 3px; }
+.card .pic.plate { background: #fff; }                      /* a CAD render on its own white ground, shown whole */
+.card .pic.cut, .card .pic.dark { background: #12161c; }   /* a render with no ground of its own */
+.card .pic.plate img, .card .pic.dark img, .card .pic.cut img { object-fit: contain; }
+.card .pic.cut img { transform: scale(1.1); }
+.card .tx { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card h3 { font-size: 1.08rem; font-weight: 650; line-height: 1.25; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: #fff; }
+.card h3 a { color: #fff; text-decoration: none; }
+.card h3 a::after { content: ""; position: absolute; inset: 0; }
+.card.link:hover h3 a { text-decoration: underline; text-underline-offset: 3px; }
+.card .yr { font-size: 0.8rem; font-weight: 400; color: var(--mute); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.card p { font-size: 0.93rem; color: var(--ink-2); line-height: 1.45; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto !important; padding-top: 4px !important; }
+.tags li { font-size: 0.78rem; padding: 2px 8px; border: 1px solid var(--rule); border-radius: 3px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.grp { margin-top: 34px; }
+.grp-h { font-size: 0.86rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); font-weight: 600; }
+.grp-n { font-size: 0.9rem; color: var(--ink-2); margin-top: 2px !important; }
+.grp .cards { margin-top: 14px !important; }
+/* entries with no picture: a quieter row */
+.cards.rows .card { background: none; border-width: 1px 0 0; border-radius: 0; }
+.cards.rows .card .tx { padding: 14px 0 6px; }
+
+@media (prefers-reduced-motion: reduce) { .feat, .feat .pic img, .card { transition: none; } .feat:hover .pic img, .card.link:hover { transform: none; } }
+@media print {
+  .feat, .card { background: none; border-color: #999; break-inside: avoid; }
+  .feat h3 a, .feat dd, .card h3, .card h3 a { color: #000; }
+  .ix-toc { display: none; }
+}
+
+/* paper: links print dark, the skip link is not printed */
+@media print { .skip { display: none !important; } a { color: #111 !important; background: none !important; } }

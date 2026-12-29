@@ -2,12 +2,18 @@
 <html lang="en" data-v10model="off">
 <head>
 <meta charset="utf-8">
+<script>(()=>{const own=u=>String(u).startsWith(location.origin+'/')&&/\/assets[^/]*\//.test(u),f=window.fetch.bind(window);let on=0;
+window.fetch=async(a,o)=>{const u=a&&a.url||new URL(a,location.href).href,m=o&&o.method||a&&a.method||'GET';if(!own(u)||m!=='GET')return f(a,o);try{const r=await f(a,o);if(r.ok)return r}catch(e){if(e&&e.name==='AbortError')throw e}return f(u,{cache:'reload',signal:o&&o.signal})};
+const code=async()=>{if(on++)return false;try{const k='again '+location.pathname;if(+sessionStorage.getItem(k)>Date.now()-6e4)return false;sessionStorage.setItem(k,Date.now())}catch(e){return false}
+const L=new Set([...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href).concat(performance.getEntriesByType('resource').map(e=>e.name)).filter(u=>own(u)&&/\.(js|css)$/.test(u)));
+if(!await f(location.href,{cache:'reload'}).then(r=>r.ok,()=>false))return false;await Promise.all([...L].map(u=>f(u,{cache:'reload'}).catch(()=>0)));location.reload();return true};window.__again=code;
+addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t.dataset.again&&own(t.currentSrc||t.src)){t.dataset.again=1;f(t.currentSrc||t.src,{cache:'reload'}).then(r=>{if(r.ok)t.src=t.src}).catch(()=>0)}}else if(n==='SCRIPT'||n==='LINK'&&t.rel==='stylesheet'||/does not provide an export|dynamically imported module|Importing a module/.test(e.message||''))code()},true)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clutch and damper ring · V10 engine · Tri Nguyen</title>
 <meta name="description" content="Multi-plate carbon clutch and the damper ring at the crank tail.">
-<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/big-shoulders-display-latin.woff2" crossorigin>
-<link rel="stylesheet" href="./assets/css/hero3d.css">
-<link rel="stylesheet" href="./assets/css/project3d.css">
+<link rel="preload" as="font" type="font/woff2" href="./assets-184a136718/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets-184a136718/css/hero3d.css">
+<link rel="stylesheet" href="./assets-184a136718/css/project3d.css">
 </head>
 <body>
 <a class="skip" href="#s1">Skip to the text</a>
@@ -23,7 +29,7 @@
     <p class="pj-lede">Multi-plate carbon clutch and the damper ring at the crank tail.</p>
     <p class="pj-basis">A personal design study. Results are calculated, not tested. The picture is of the draft display model.</p>
   </div>
-  <figure class="eng wide" id="fig-v10pkg" data-match="^clutch_fuel_ignition/cfi_(basket|central_bolt|cover|damper|diaphragm|drive|driven|housing_bolt|hub|insert|pressure_plate)"><div class="stagebox"><picture><source media="(max-width: 899px)" srcset="./assets/img/v10/pkg/clutch_stage_centred.webp"><img class="poster" src="./assets/img/v10/pkg/clutch_stage.webp" width="1760" height="800" alt="The clutch and damper ring of the V10, shown alone in the display model"></picture><div class="view"><p class="stamp">Picture of the draft display model · 25 parts shown</p></div></div><div class="fig-ctl"></div></figure>
+  <figure class="eng wide" id="fig-v10pkg" data-match="^clutch_fuel_ignition/cfi_(basket|central_bolt|cover|damper|diaphragm|drive|driven|housing_bolt|hub|insert|pressure_plate)"><div class="stagebox"><picture><source media="(max-width: 899px)" srcset="./assets-184a136718/img/v10/pkg/clutch_stage_centred.webp"><img class="poster" src="./assets-184a136718/img/v10/pkg/clutch_stage.webp" width="1760" height="800" alt="The clutch and damper ring of the V10, shown alone in the display model"></picture><div class="view"><p class="stamp">Picture of the draft display model · 25 parts shown</p></div></div><div class="fig-ctl"></div></figure>
 </header>
 <p class="an-rev" style="margin-top:28px">The model is a draft display model, put together on 27 Dec 2026 from the current package builds. The studies below were run on earlier revisions; each says which.</p><p class="an-rev">Drawn as an outline only: the diaphragm spring, drawn as a flat ring. The damper lid and bolts are simplified.</p>
 <section class="an" id="s1" aria-labelledby="s1-h"><div class="an-h"><b>01</b><h2 id="s1-h" class="sm">Clutch plate pack and inertia</h2></div><dl class="mir wide"><div><dt>Method</dt><dd>Clamp load from friction and mean radius (uniform wear) for an assumed torque need, at an assumed friction of 0.23 (plates at 150 °C). Plate count set by a face pressure inferred from a maker's published Formula 1 clutch data (SACHS). Inertia from the NX model. On the 5 Dec 2026 revision.</dd></div><div><dt>Result</dt><dd><p>80 mm plates, 10 friction surfaces, clamp load needed 7,206 N, peak face pressure 2.93 MPa. The spring is not designed. As drawn 1.44 kg with the damper ring; rigid inertia 1.570e-3 kg m2 without it. Titanium basket on a steel spline insert in the crank tail.</p><p>Hand calculation, not validated.</p></dd></div></dl></section><section class="an" id="s2" aria-labelledby="s2-h"><div class="an-h"><b>02</b><h2 id="s2-h" class="sm">Viscous torsional damper ring on the crank tail</h2></div><dl class="mir wide"><div><dt>Result</dt><dd><p>Steel ring 0.693e-3 kg m2 (0.686 to 0.700 with tolerances), in a housing bolted to the clutch basket. Filled with a 1,000,000 cSt silicone fluid, chosen because a thinner fluid loses too much damping when sheared.</p></dd></div><div><dt>Validation and its error</dt><dd>Drawn CAD and hand sizing, on the 5 Dec 2026 revision. The torsion model behind it has assumed damping and is not validated. The fluid seal and the cooling air duct are not drawn. Cold fluid over-damps: the ring can lock to its housing, which would put the rigid tail at 2.26e-3 kg m2.</dd></div></dl></section>

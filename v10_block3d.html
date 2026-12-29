@@ -2,13 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(()=>{const own=u=>String(u).startsWith(location.origin+'/')&&/\/assets[^/]*\//.test(u),f=window.fetch.bind(window);let on=0;
+window.fetch=async(a,o)=>{const u=a&&a.url||new URL(a,location.href).href,m=o&&o.method||a&&a.method||'GET';if(!own(u)||m!=='GET')return f(a,o);try{const r=await f(a,o);if(r.ok)return r}catch(e){if(e&&e.name==='AbortError')throw e}return f(u,{cache:'reload',signal:o&&o.signal})};
+const code=async()=>{if(on++)return false;try{const k='again '+location.pathname;if(+sessionStorage.getItem(k)>Date.now()-6e4)return false;sessionStorage.setItem(k,Date.now())}catch(e){return false}
+const L=new Set([...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href).concat(performance.getEntriesByType('resource').map(e=>e.name)).filter(u=>own(u)&&/\.(js|css)$/.test(u)));
+if(!await f(location.href,{cache:'reload'}).then(r=>r.ok,()=>false))return false;await Promise.all([...L].map(u=>f(u,{cache:'reload'}).catch(()=>0)));location.reload();return true};window.__again=code;
+addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t.dataset.again&&own(t.currentSrc||t.src)){t.dataset.again=1;f(t.currentSrc||t.src,{cache:'reload'}).then(r=>{if(r.ok)t.src=t.src}).catch(()=>0)}}else if(n==='SCRIPT'||n==='LINK'&&t.rel==='stylesheet'||/does not provide an export|dynamically imported module|Importing a module/.test(e.message||''))code()},true)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Block and bedplate · V10 engine · Tri Nguyen</title>
 <meta name="description" content="Cylinder block and bedplate.">
-<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/big-shoulders-display-latin.woff2" crossorigin>
-<link rel="stylesheet" href="./assets/css/hero3d.css">
-<link rel="stylesheet" href="./assets/css/project3d.css">
-<script type="importmap">{"imports":{"three":"./assets/vendor/three/build/three.module.min.js"}}</script>
+<link rel="preload" as="font" type="font/woff2" href="./assets-184a136718/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets-184a136718/css/hero3d.css">
+<link rel="stylesheet" href="./assets-184a136718/css/project3d.css">
+<script type="importmap">{"imports":{"three":"./assets-184a136718/vendor/three/build/three.module.min.js"}}</script>
 </head>
 <body>
 <a class="skip" href="#s1">Skip to the text</a>
@@ -24,13 +30,13 @@
     <p class="pj-lede">Cylinder block and bedplate.</p>
     <p class="pj-basis">A personal design study. Results are calculated, not tested. Draft display model.</p>
   </div>
-  <figure class="eng wide" id="fig-v10pkg" data-match="^block_heads/bh_(block|bedplate)$"><div class="stagebox"><picture><source media="(max-width: 619px)" srcset="./assets/img/v10/pkg/block_live_phone.webp"><source media="(max-width: 899px)" srcset="./assets/img/v10/pkg/block_live_mid.webp"><img class="poster" src="./assets/img/v10/pkg/block_live_wide.webp" width="1760" height="800" alt="The block and bedplate of the V10, shown alone in the display model"></picture><div class="view"><canvas aria-label="The block and bedplate of the V10, shown alone in the display model. Drag or use the arrow keys to turn it."></canvas><p class="stamp">Draft display model, 28 December 2026. Not for measurement · 2 parts shown</p></div></div><div class="fig-ctl"></div></figure>
+  <figure class="eng wide" id="fig-v10pkg" data-match="^block_heads/bh_(block|bedplate)$"><div class="stagebox"><picture><source media="(max-width: 619px)" srcset="./assets-184a136718/img/v10/pkg/block_live_phone.webp"><source media="(max-width: 899px)" srcset="./assets-184a136718/img/v10/pkg/block_live_mid.webp"><img class="poster" src="./assets-184a136718/img/v10/pkg/block_live_wide.webp" width="1760" height="800" alt="The block and bedplate of the V10, shown alone in the display model"></picture><div class="view"><canvas aria-label="The block and bedplate of the V10, shown alone in the display model. Drag or use the arrow keys to turn it."></canvas><p class="stamp">Draft display model, 28 December 2026. Not for measurement · 2 parts shown</p></div></div><div class="fig-ctl"></div></figure>
 </header>
 <p class="an-rev" style="margin-top:28px">The model is a draft display model, put together on 28 Dec 2026 from the current package builds. The study below was run on an earlier revision, and says which.</p><p class="an-rev">The masses below are those of the 5 Dec 2026 revision; the parts pictured are a later build.</p>
 <section class="an" id="s1" aria-labelledby="s1-h"><div class="an-h"><b>01</b><h2 id="s1-h" class="sm">As drawn: mass, material, bores</h2></div><dl class="mir wide"><div><dt>Method</dt><dd>Read from the revision of 5 Dec: NX mass of each body at the stated material density.</dd></div><div><dt>Result</dt><dd>Mass as modelled: block 12.39 kg, bedplate 8.48 kg (block and heads together 37.88 kg). Material: A357.0-T6 sand-cast aluminium (grade assumed; density 2.68 g/cm3). Cylinder bores: Nikasil, electroplated nickel with silicon carbide directly on the aluminium, as in Honda&#x27;s closed-deck engines from 2002.</dd></div><div><dt>Validation and its error</dt><dd>Masses as modelled, at the stated density.</dd></div></dl></section>
 <section class="an" id="parts" aria-labelledby="parts-h"><div class="an-h"><b>02</b><h2 id="parts-h" class="sm">Parts</h2></div><p class="an-rev">Draft display model: 2 parts.</p><div class="fb"><table><caption>Parts of this package in the display model, by the build's own part names</caption><thead><tr><th class="l">Part</th><th>Count</th><th class="l">Material class</th></tr></thead><tbody><tr><th scope="row" class="l">block</th><td>1</td><td class="l">cast aluminium</td></tr><tr><th scope="row" class="l">bedplate</th><td>1</td><td class="l">cast aluminium</td></tr></tbody></table></div></section>
 <section class="pj-end"><h2>Block and bedplate</h2><p class="pj-a"><a href="./v10_valves3d.html">Previous: Valves and air springs</a><a href="./v10_heads3d.html">Next: Cylinder heads</a><a href="./v10_3d.html#packages">All packages</a></p></section>
 </main>
-<script type="module" src="./assets/js/v10part.js"></script>
+<script type="module" src="./assets-184a136718/js/v10part.js"></script>
 </body>
 </html>

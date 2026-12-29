@@ -1,0 +1,14 @@
+{
+ "arm": {
+  "nodes": 54237,
+  "load_N": 20.6,
+  "deflection_mm": 0.28753254391604827,
+  "largest_drawn_MPa": 25.926
+ },
+ "plate": {
+  "nodes": 108684,
+  "load_N": 24.525,
+  "deflection_mm": 0.009901535783244198,
+  "largest_drawn_MPa": 2.322
+ }
+}

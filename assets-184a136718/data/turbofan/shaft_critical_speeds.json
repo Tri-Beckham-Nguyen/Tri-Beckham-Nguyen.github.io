@@ -1,0 +1,227 @@
+{
+ "title": "Coupled LP/HP rotor: critical speeds, damped, assumed supports",
+ "method": "Euler-Bernoulli consistent mass + rotary inertia, shear-corrected stiffness (kappa 0.53), gyroscopic; Ti fan arm modelled with its own E and rho",
+ "supports": "assumed values: k_eff = rolling element in series with support (squirrel cage); squeeze-film damper as a linear viscous damper at the journal; isotropic; rigid casings/frames; linearised SFD (no cavitation/nonlinear stiffening)",
+ "lumps": "rigid bodies with axial CG offset; masses from the CAD parts, polar/diametral inertias from revolved profiles + blade rows, scaled to those masses",
+ "speed_schedule_rpm": {
+  "N1": [
+   0,
+   735.0,
+   2500,
+   2625
+  ],
+  "N2": [
+   0,
+   6000,
+   10000,
+   10500
+  ]
+ },
+ "operating_range_N1_rpm": [
+  735.0,
+  2625
+ ],
+ "design_N1_rpm": 2500,
+ "masses_kg": {
+  "LP_total": 1607.5,
+  "HP_total": 436.2
+ },
+ "critical_speeds": [
+  {
+   "excitation": "1xN1",
+   "branch": 3,
+   "freq_Hz": 18.358,
+   "N1_rpm": 1101.47,
+   "N2_rpm": 6830.5,
+   "mode_type": "shaft/rotor BENDING mode",
+   "rotor": "LP",
+   "zone": "INSIDE operating range idle..redline",
+   "support_strain_energy_fraction": 0.469,
+   "LP_kinetic_energy_fraction": 0.922
+  },
+  {
+   "excitation": "1xN1",
+   "branch": 4,
+   "freq_Hz": 30.725,
+   "N1_rpm": 1843.48,
+   "N2_rpm": 8512.1,
+   "mode_type": "rigid-body / support mode",
+   "rotor": "LP",
+   "zone": "INSIDE operating range idle..redline",
+   "support_strain_energy_fraction": 0.52,
+   "LP_kinetic_energy_fraction": 0.878
+  },
+  {
+   "excitation": "1xN1",
+   "branch": 5,
+   "freq_Hz": 53.713,
+   "N1_rpm": 3222.8,
+   "N2_rpm": 12891.1,
+   "mode_type": "rigid-body / support mode",
+   "rotor": "HP",
+   "zone": "above redline",
+   "support_strain_energy_fraction": 0.821,
+   "LP_kinetic_energy_fraction": 0.238
+  },
+  {
+   "excitation": "1xN2",
+   "branch": 3,
+   "freq_Hz": 13.118,
+   "N1_rpm": 96.4,
+   "N2_rpm": 787.1,
+   "mode_type": "shaft/rotor BENDING mode",
+   "rotor": "LP",
+   "zone": "below idle (start-up transient)",
+   "support_strain_energy_fraction": 0.358,
+   "LP_kinetic_energy_fraction": 0.948
+  },
+  {
+   "excitation": "1xN2",
+   "branch": 4,
+   "freq_Hz": 30.718,
+   "N1_rpm": 225.8,
+   "N2_rpm": 1843.1,
+   "mode_type": "shaft/rotor BENDING mode",
+   "rotor": "LP",
+   "zone": "below idle (start-up transient)",
+   "support_strain_energy_fraction": 0.4,
+   "LP_kinetic_energy_fraction": 0.77
+  },
+  {
+   "excitation": "1xN2",
+   "branch": 5,
+   "freq_Hz": 44.332,
+   "N1_rpm": 325.8,
+   "N2_rpm": 2659.9,
+   "mode_type": "rigid-body / support mode",
+   "rotor": "HP",
+   "zone": "below idle (start-up transient)",
+   "support_strain_energy_fraction": 0.918,
+   "LP_kinetic_energy_fraction": 0.132
+  },
+  {
+   "excitation": "1xN2",
+   "branch": 6,
+   "freq_Hz": 88.628,
+   "N1_rpm": 651.4,
+   "N2_rpm": 5317.7,
+   "mode_type": "shaft/rotor BENDING mode",
+   "rotor": "LP",
+   "zone": "below idle (start-up transient)",
+   "support_strain_energy_fraction": 0.188,
+   "LP_kinetic_energy_fraction": 0.743
+  }
+ ],
+ "n_critical_speeds": 7,
+ "critical_speeds_later_run": [
+  {
+   "excitation": "1xN2",
+   "branch": 7,
+   "freq_Hz": 173.055,
+   "N1_rpm": 2595.8,
+   "N2_rpm": 10383.3,
+   "mode_type": "shaft/rotor BENDING mode",
+   "rotor": "LP",
+   "zone": "INSIDE operating range idle..redline",
+   "support_strain_energy_fraction": 0.105,
+   "LP_kinetic_energy_fraction": 0.981
+  },
+  {
+   "excitation": "1xN2",
+   "branch": 8,
+   "freq_Hz": 189.412,
+   "N1_rpm": 2841.2,
+   "N2_rpm": 11364.7,
+   "mode_type": "rigid-body / support mode",
+   "rotor": "coupled LP+HP",
+   "zone": "above redline",
+   "support_strain_energy_fraction": 0.725,
+   "LP_kinetic_energy_fraction": 0.528
+  }
+ ],
+ "later_run_basis": "the same rotor, supports and speed schedule, tracking 18 forward whirl branches (up to 1578 Hz) instead of the record's 8, at beam element size 40/30 mm (the record: 20/15 mm) and an HP rotor mass of 433.8 kg (the record: 436.2 kg); it reproduces the record's critical speeds within 0.11 %",
+ "whirl_at_design": {
+  "forward_Hz": [
+   8.635,
+   24.929,
+   25.74,
+   31.094,
+   51.082
+  ],
+  "backward_Hz": [
+   0.847,
+   4.099,
+   5.633,
+   29.111,
+   35.223
+  ]
+ },
+ "beam_convergence": {
+  "element_size_mm": [
+   [
+    40.0,
+    30.0
+   ],
+   [
+    20.0,
+    15.0
+   ]
+  ],
+  "worst_change_pct": 0.93
+ },
+ "beam_element_check": {
+  "case": "simply supported tube r70/50, L=2 m",
+  "fe_Hz": 80.363,
+  "analytic_Hz": 81.444
+ },
+ "torsion": {
+  "HP": {
+   "material": "Inconel 718",
+   "torque_Nm": 64146,
+   "tau_max_MPa": 57.9,
+   "twist_deg": 0.13
+  }
+ },
+ "torsion_basis": "design torque, an input, times a transient factor of 1.5",
+ "checks": [
+  "each critical frequency equals its excitation speed / 60",
+  "each critical lies on the N1-N2 speed schedule (extended linearly past redline)"
+ ],
+ "sources": [
+  "Released Rev D shaft run, 6 Dec 2026",
+  "A later run of the same rotor and supports that tracks more whirl branches, 18 Dec 2026 (critical_speeds_later_run only)"
+ ],
+ "scope": "critical_speeds: seven from the released Rev D run (8 whirl branches). critical_speeds_later_run: two more from a later run of the same rotor and supports, tracking more modes, at a coarser element size.",
+ "with_published_supports": {
+  "bearing_stiffness_MN_m": [
+   390,
+   150,
+   310,
+   150,
+   150
+  ],
+  "support_stiffness_MN_m": [
+   52.5,
+   52.5,
+   52.5,
+   null,
+   87.6
+  ],
+  "damper_kN_s_m": [
+   53,
+   53,
+   53,
+   0,
+   0
+  ],
+  "in_range_LP_line_rpm": [
+   1241,
+   1962
+  ],
+  "instead_of_rpm": [
+   1101,
+   1843
+  ]
+ },
+ "second_solver": "finds these nine critical speeds within 0.05 %; three more that the released run listed, all below 75 rpm LP speed, it does not find, and they are left out"
+}

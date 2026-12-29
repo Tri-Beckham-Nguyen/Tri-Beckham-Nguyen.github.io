@@ -2,13 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(()=>{const own=u=>String(u).startsWith(location.origin+'/')&&/\/assets[^/]*\//.test(u),f=window.fetch.bind(window);let on=0;
+window.fetch=async(a,o)=>{const u=a&&a.url||new URL(a,location.href).href,m=o&&o.method||a&&a.method||'GET';if(!own(u)||m!=='GET')return f(a,o);try{const r=await f(a,o);if(r.ok)return r}catch(e){if(e&&e.name==='AbortError')throw e}return f(u,{cache:'reload',signal:o&&o.signal})};
+const code=async()=>{if(on++)return false;try{const k='again '+location.pathname;if(+sessionStorage.getItem(k)>Date.now()-6e4)return false;sessionStorage.setItem(k,Date.now())}catch(e){return false}
+const L=new Set([...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href).concat(performance.getEntriesByType('resource').map(e=>e.name)).filter(u=>own(u)&&/\.(js|css)$/.test(u)));
+if(!await f(location.href,{cache:'reload'}).then(r=>r.ok,()=>false))return false;await Promise.all([...L].map(u=>f(u,{cache:'reload'}).catch(()=>0)));location.reload();return true};window.__again=code;
+addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t.dataset.again&&own(t.currentSrc||t.src)){t.dataset.again=1;f(t.currentSrc||t.src,{cache:'reload'}).then(r=>{if(r.ok)t.src=t.src}).catch(()=>0)}}else if(n==='SCRIPT'||n==='LINK'&&t.rel==='stylesheet'||/does not provide an export|dynamically imported module|Importing a module/.test(e.message||''))code()},true)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cam drive · V10 engine · Tri Nguyen</title>
 <meta name="description" content="Gear train from the crank gear through the idlers to the four cam gears.">
-<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/big-shoulders-display-latin.woff2" crossorigin>
-<link rel="stylesheet" href="./assets/css/hero3d.css">
-<link rel="stylesheet" href="./assets/css/project3d.css">
-<script type="importmap">{"imports":{"three":"./assets/vendor/three/build/three.module.min.js"}}</script>
+<link rel="preload" as="font" type="font/woff2" href="./assets-184a136718/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets-184a136718/css/hero3d.css">
+<link rel="stylesheet" href="./assets-184a136718/css/project3d.css">
+<script type="importmap">{"imports":{"three":"./assets-184a136718/vendor/three/build/three.module.min.js"}}</script>
 </head>
 <body>
 <a class="skip" href="#s2">Skip to the text</a>
@@ -24,13 +30,13 @@
     <p class="pj-lede">Gear train from the crank gear through the idlers to the four cam gears.</p>
     <p class="pj-basis">A personal design study. Results are calculated, not tested. Draft display model.</p>
   </div>
-  <figure class="eng wide gears" id="fig-v10pkg" data-match="^valve_train/vt_.*(gear|idler)"><div class="stagebox"><picture><source media="(max-width: 619px)" srcset="./assets/img/v10/pkg/cam_drive_live_phone.webp"><source media="(max-width: 899px)" srcset="./assets/img/v10/pkg/cam_drive_live_mid.webp"><img class="poster" src="./assets/img/v10/pkg/cam_drive_live_wide.webp" width="1760" height="800" alt="The gears of the cam drive, shown alone in the display model"></picture><div class="view"><canvas aria-label="The gears of the cam drive, shown alone in the display model. Drag or use the arrow keys to turn it."></canvas><p class="stamp">Draft display model, 28 December 2026. Not for measurement · The gears of the cam drive, 19 parts</p></div></div><div class="fig-ctl"></div></figure>
+  <figure class="eng wide gears" id="fig-v10pkg" data-match="^valve_train/vt_.*(gear|idler)"><div class="stagebox"><picture><source media="(max-width: 619px)" srcset="./assets-184a136718/img/v10/pkg/cam_drive_live_phone.webp"><source media="(max-width: 899px)" srcset="./assets-184a136718/img/v10/pkg/cam_drive_live_mid.webp"><img class="poster" src="./assets-184a136718/img/v10/pkg/cam_drive_live_wide.webp" width="1760" height="800" alt="The gears of the cam drive, shown alone in the display model"></picture><div class="view"><canvas aria-label="The gears of the cam drive, shown alone in the display model. Drag or use the arrow keys to turn it."></canvas><p class="stamp">Draft display model, 28 December 2026. Not for measurement · The gears of the cam drive, 19 parts</p></div></div><div class="fig-ctl"></div></figure>
 </header>
 <p class="an-rev" style="margin-top:28px">The model is a draft display model, put together on 28 Dec 2026 from the current package builds. The study below was run on an earlier revision, and says which. The link and head idlers are split gears; the springs between their halves are not drawn.</p>
 <section class="an" id="s2" aria-labelledby="s2-h"><div class="an-h"><b>01</b><h2 id="s2-h" class="sm">Accessory drive on the front cam gear train</h2></div><dl class="mir wide"><div><dt>Method</dt><dd>Search over pump gear and idler tooth counts for a slower pump drive.</dd></div><div><dt>Inputs and sources</dt><dd>Front gear train from the project layout: crank 27 T, idlers 60 T, head idler 36 T, exhaust cam gear 54 T, module 1.5, gears between x -38.5 and -19 mm. Run for the 5 Dec 2026 revision; unchanged in that of 19 Dec.</dd></div><div><dt>Result</dt><dd>Take-offs: oil pump A 36 T 0.750; oil pump B 36 T 0.750; water pump 54 T 0.500; fuel pump pad 54 T 0.500; alternator 27 T 1.000; hydraulic pump 54 T 0.500.</dd></div><div><dt>Validation and its error</dt><dd>Geometry only: the accessory gears' tooth strength, backlash and teeth are not modelled.</dd></div></dl></section>
 <section class="an" id="parts" aria-labelledby="parts-h"><div class="an-h"><b>02</b><h2 id="parts-h" class="sm">Parts</h2></div><p class="an-rev">Draft display model: 31 parts.</p><div class="fb"><table><caption>Parts of this package in the display model, by the build's own part names</caption><thead><tr><th class="l">Part</th><th>Count</th><th class="l">Material class</th></tr></thead><tbody><tr><th scope="row" class="l">crank gear</th><td>1</td><td class="l">steel</td></tr><tr><th scope="row" class="l">idler</th><td>4</td><td class="l">steel</td></tr><tr><th scope="row" class="l">head idler</th><td>2</td><td class="l">steel</td></tr><tr><th scope="row" class="l">head idler, spring half</th><td>2</td><td class="l">steel</td></tr><tr><th scope="row" class="l">exhaust cam gear</th><td>2</td><td class="l">steel</td></tr><tr><th scope="row" class="l">link gear exhaust</th><td>2</td><td class="l">steel</td></tr><tr><th scope="row" class="l">link idler</th><td>2</td><td class="l">steel</td></tr><tr><th scope="row" class="l">link idler, spring half</th><td>2</td><td class="l">steel</td></tr><tr><th scope="row" class="l">link gear inlet</th><td>2</td><td class="l">steel</td></tr><tr><th scope="row" class="l">head idler stub</th><td>2</td><td class="l">steel</td></tr><tr><th scope="row" class="l">idler stub</th><td>2</td><td class="l">steel</td></tr><tr><th scope="row" class="l">idler rotor</th><td>2</td><td class="l">steel</td></tr><tr><th scope="row" class="l">idler stator cup</th><td>2</td><td class="l">steel</td></tr><tr><th scope="row" class="l">idler dowel</th><td>4</td><td class="l">steel</td></tr></tbody></table></div></section>
 <section class="pj-end"><h2>Cam drive</h2><p class="pj-a"><a href="./v10_camshafts3d.html">Previous: Camshafts</a><a href="./v10_valves3d.html">Next: Valves and air springs</a><a href="./v10_3d.html#packages">All packages</a></p></section>
 </main>
-<script type="module" src="./assets/js/v10part.js"></script>
+<script type="module" src="./assets-184a136718/js/v10part.js"></script>
 </body>
 </html>
