@@ -44,6 +44,16 @@ function frame(t) { raf = 0; const goal = forced === null ? target : forced, dt 
 function kick() { if (!raf && visible && on) raf = requestAnimationFrame(frame); }
 function mode() { const v = room.matches && !calm.matches && !root.dataset.print && !gone; if (v !== on) { on = v; root.classList.toggle('mech-on', on); root.classList.toggle('v10-live', on); dispatchEvent(new Event('homemode')); if (!on) { if (live) live.close(); } }
   if (on) { if (live) live.size(); target = u = goalNow(); for (const c of chapters) { c.o = null; c.el.style.removeProperty('--up'); } words(); kick(); if (visible) open(); } }
+/* after the frame-rate guard has given up (not after a load error): two more goes, each made while nothing of this scene or of another 3D view is on screen */
+const WAITS = [20000, 60000]; let tries = 0;
+const seen = (e) => { const r = e.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < innerHeight; };
+function later() { if (tries >= WAITS.length) return; const due = performance.now() + WAITS[tries], id = setInterval(() => {
+  if (performance.now() < due || document.hidden || calm.matches || !room.matches || root.dataset.print) return;
+  const plain = document.getElementById('working') || head;   // the last of the picture scenes that stand in for the model
+  if (plain.getBoundingClientRect().bottom > -innerHeight / 4 || [...document.querySelectorAll('canvas')].some(seen)) return;
+  clearInterval(id); tries++; const next = plain.nextElementSibling, was = next.getBoundingClientRect().top;
+  root.style.overflowAnchor = 'none'; gone = false; mode(); scrollBy({ top: next.getBoundingClientRect().top - was, behavior: 'instant' });   // the page above changes height: what is being read stays put
+  requestAnimationFrame(() => root.style.removeProperty('overflow-anchor')); open(); }, 1000); }
 async function open() { if (live || making || gone || !on) return; making = true; try { await make(); } catch (e) { console.error(e); gone = true; mode(); } making = false; }
 
 async function make() {
@@ -153,7 +163,7 @@ async function make() {
   if (dead) return; await nextFrame();
   performance.mark('upload'); for (const b of batches) b.mesh.visible = false; for (const shade of [false, true]) for (const b of batches) { b.mesh.visible = true; if (shade) r.shadowMap.needsUpdate = true; r.render(scene, cam); b.mesh.visible = false; await nextFrame(); if (dead) return; } for (const b of batches) b.mesh.visible = true;
   performance.mark('states'); for (const x of [0, 5, U.turn[0] + 0.5, U.cut[0] + 0.7, U.work[0] + 1]) { const w = u; u = x; draw(); u = w; await nextFrame(); if (dead) return; }
-  performance.mark('live'); pace = watch({ top: topRatio, set: (v) => { r.setPixelRatio(v); size(); }, give: () => { gone = true; mode(); } });
+  performance.mark('live'); pace = watch({ top: topRatio, set: (v) => { r.setPixelRatio(v); size(); }, give: () => { gone = true; mode(); later(); } });
   live = me; dirty = true; draw(); root.classList.add('mech-ready'); setTimeout(() => { if (live === me) stills.hidden = true; }, 700); kick();
   window.__v10live = { U, D, parts: parts.length, calls: () => r.info.render.calls, tris: () => r.info.render.triangles, get ratio() { return pace.ratio; }, state: () => ({ p: u }), set: (x) => { forced = x; if (x !== null) { u = x; dirty = true; draw(); words(); } else kick(); }, turn: (x) => { ran = x; dirty = true; draw(); }, rodWorst: () => info.rodWorst, angle, cost(x, dx = 0.02, n = 30, sh = true) { const g = r.getContext(), px = new Uint8Array(4); let c = 0; u = x; draw(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); const t = performance.now(); for (let i = 0; i < n; i++) { u = x + dx * i / n; if (!sh) shade = 0; const q = performance.now(); draw(); c += performance.now() - q; g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); } return [+(c / n).toFixed(1), +((performance.now() - t) / n).toFixed(1)]; }, r, pick, get done() { return !!blur && blur.done; }, err: () => r.getContext().getError(),
     /* extents on screen of what is shown at place x, along the right and up of a view: used once to make live.json */

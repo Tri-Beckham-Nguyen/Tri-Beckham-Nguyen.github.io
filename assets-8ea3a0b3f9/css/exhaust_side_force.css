@@ -1,0 +1,9 @@
+/* The exhaust side force viewer. Goes after study.css. */
+.ex .vs-v { height: clamp(360px, min(40vw, 100svh - 260px), 540px); } .ex .ex-a { height: 214px; } .ex .ex-b { height: 236px; margin-top: 16px; } .ex .vs-g svg { cursor: default; }
+.ex .vs-g .ex-v { fill: var(--ink); font-size: 13.5px; font-weight: 600; } .ex .vs-g .ex-r { fill: #4d9bf0; opacity: 0.2; } .ex .vs-g .ex-d { fill: #e8793a; } .ex .vs-g .ex-l { stroke: #ffcf87; stroke-width: 1.5; } .ex .vs-g .ex-lt { fill: #ffcf87; } .ex .vs-g .ex-1 { fill: #e8793a; } .ex .vs-g .ex-2 { fill: #7d8894; } .ex .vs-g .ex-h { fill: var(--ink-2); font-size: 13px; }
+.ex-k { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 6px 0 0; font-size: 0.86rem; color: var(--ink-2); } .ex-k span { display: inline-flex; align-items: center; gap: 8px; } .ex-k i { width: 22px; height: 8px; background: #e8793a; } .ex-k i.d2 { background: #7d8894; } .ex.off .ex-k { display: none; }
+.ex-t { position: absolute; left: 0; top: 0; min-width: 1.5em; padding: 1px 4px; box-sizing: border-box; text-align: center; font-size: 0.86rem; font-weight: 600; color: #0b0d10; background: #c3c8ce; pointer-events: none; } .ex:not(.ready) .ex-t, .ex.flat .ex-t { display: none; }
+.ex-m { position: absolute; left: 10px; right: 10px; bottom: 8px; margin: 0; font-size: 0.86rem; color: var(--ink-2); pointer-events: none; } .ex:not(.ready) .ex-m, .ex.flat .ex-m { display: none; }
+.ex [data-play] { min-height: 40px; } .ex.flat [data-play], .ex.flat [aria-label="Growth drawn"], .ex.still [data-play] { display: none; }
+@media (max-width: 860px) { .ex .vs-v { height: min(96vw, 440px); } .ex .ex-a { height: 204px; } }
+.ex .vs-g .ex-b text, .ex .vs-g .ex-a .ex-v { paint-order: stroke; stroke: #0b0d10; stroke-width: 4px; stroke-linejoin: round; }

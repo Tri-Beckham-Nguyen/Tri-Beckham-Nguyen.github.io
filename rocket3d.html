@@ -11,11 +11,13 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hydrogen and oxygen rocket engine · Tri Nguyen</title>
 <meta name="description" content="A paper and CAD design study of an upper-stage class rocket engine for liquid hydrogen and oxygen: its thrust chamber cut open, with cooling channels, injector and gas flow.">
-<link rel="preload" as="font" type="font/woff2" href="./assets-37727a37bb/fonts/big-shoulders-display-latin.woff2" crossorigin>
-<link rel="stylesheet" href="./assets-37727a37bb/css/hero3d.css">
-<link rel="stylesheet" href="./assets-37727a37bb/css/project3d.css">
-<link rel="stylesheet" href="./assets-37727a37bb/css/rocket.css"><link rel="stylesheet" href="./assets-37727a37bb/css/orbit.css">
-<script type="importmap">{"imports":{"three":"./assets-37727a37bb/vendor/three/build/three.module.min.js"}}</script>
+<link rel="preload" as="font" type="font/woff2" href="./assets-8ea3a0b3f9/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets-8ea3a0b3f9/css/hero3d.css">
+<link rel="stylesheet" href="./assets-8ea3a0b3f9/css/project3d.css">
+<link rel="stylesheet" href="./assets-8ea3a0b3f9/css/rocket.css"><link rel="stylesheet" href="./assets-8ea3a0b3f9/css/orbit.css">
+<link rel="stylesheet" href="./assets-8ea3a0b3f9/css/study.css">
+<link rel="stylesheet" href="./assets-8ea3a0b3f9/css/rotor.css">
+<script type="importmap">{"imports":{"three":"./assets-8ea3a0b3f9/vendor/three/build/three.module.min.js"}}</script>
 </head>
 <body>
 <a class="skip" href="#facts">Skip to the facts</a>
@@ -23,14 +25,14 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <main>
 <section class="rk" aria-label="The rocket engine's thrust chamber"><div class="rk-s">
 <canvas aria-label="The thrust chamber in 3D. Drag, or use the left and right arrow keys, to turn." role="img" tabindex="0"></canvas>
-<picture class="rk-st" aria-hidden="true"><source media="(max-width: 899px)" srcset="./assets-37727a37bb/img/rocket/first_narrow.webp"><img src="./assets-37727a37bb/img/rocket/first_wide.webp" alt="" width="1600" height="620"></picture>
+<picture class="rk-st" aria-hidden="true"><source media="(max-width: 899px)" srcset="./assets-8ea3a0b3f9/img/rocket/first_narrow.webp"><img src="./assets-8ea3a0b3f9/img/rocket/first_wide.webp" alt="" width="1600" height="620"></picture>
 <ol>
-<li><h1>Hydrogen and oxygen rocket engine</h1><p>An upper-stage class engine for use in vacuum, 120 kN class, burning liquid hydrogen with liquid oxygen. This is its thrust chamber: injector, copper liner, outer shell, steel nozzle section and carbon nozzle extension, with the rings that carry the hydrogen.</p><p class="q">Paper and CAD design study. Nothing is built, fired or tested.</p><p class="q">Thrust chamber, draft concept.</p><img decoding="async" src="./assets-37727a37bb/img/rocket/rk_1.webp" alt="The thrust chamber with its injector and long nozzle" loading="lazy" width="1200" height="633"></li>
-<li><h2>200 channels at the throat</h2><p>The wall sliced at its narrowest place. 200 channels run through chamber and throat, 400 further back.</p><p class="q">Design values, draft concept.</p><button type="button" class="btn" data-near>Closer to the channels</button><img decoding="async" src="./assets-37727a37bb/img/rocket/rk_2.webp" alt="The throat sliced across: a copper ring with 200 open channels inside a grey shell" loading="lazy" width="1200" height="633"></li>
-<li><h2>Cold: hydrogen cools the wall</h2><p>Hydrogen flows through channels in the wall, from the nozzle towards the injector, and warms from about 40 K to 210 to 260 K. Then it drives the pumps.</p><p class="rk-c"><span>40 K</span><i></i><span>260 K</span></p><p class="q">Calculated. Speed of the lines not to scale. Channels of the steel section are not drawn.</p><img decoding="async" src="./assets-37727a37bb/img/rocket/rk_3.webp" alt="The chamber cut open, lines of hydrogen along its wall from blue at the nozzle to orange at the injector" loading="lazy" width="1200" height="633"></li>
-<li><h2>In: 331 elements</h2><p><b class="ox">Oxygen</b> fills the dome and runs through the middle of 331 posts. <b class="hy">Hydrogen</b> comes back from the turbines through the ring and leaves through the gap around each post. They meet at the copper face.</p><p class="q">Design values, draft concept. Lines are schematic.</p><img decoding="async" src="./assets-37727a37bb/img/rocket/rk_4.webp" alt="The injector cut open: oxygen lines through dome and posts, hydrogen lines around them" loading="lazy" width="1200" height="633"></li>
-<li><h2>Fire: Mach 1 at the throat</h2><p>The gas burns at about 3,500 K, then speeds up to about Mach 5 at the exit and cools to about 1,000 K. Calculated.</p><p class="rk-k"><span class="ox">Oxygen</span><span class="hy">Hydrogen in</span><span class="ga">Burning gas</span></p><div class="rk-g"></div><p class="rk-v" aria-live="off"></p><p class="q"><span class="rk-lv">Drag along the graph to move the ring in the engine. The graph shows the nominal case. </span>Flame, glow and streaks are illustration.</p><img decoding="async" src="./assets-37727a37bb/img/rocket/rk_5.webp" alt="The engine cut open and burning: glowing gas from the injector through the throat into the nozzle" loading="lazy" width="1200" height="633"></li>
-<li><h2>Out: a burn in vacuum</h2><p>With no air around it the exhaust spreads wide and thin, with almost no colour.</p><p class="q">Plume and glow are illustration.</p><img decoding="async" src="./assets-37727a37bb/img/rocket/rk_6.webp" alt="The burning engine with a wide, pale plume behind its nozzle" loading="lazy" width="1200" height="633"></li>
+<li><h1>Hydrogen and oxygen rocket engine</h1><p>An upper-stage class engine for use in vacuum, 120 kN class, burning liquid hydrogen with liquid oxygen. This is its thrust chamber: injector, copper liner, outer shell, steel nozzle section and carbon nozzle extension, with the rings that carry the hydrogen.</p><p class="q">Paper and CAD design study. Nothing is built, fired or tested.</p><p class="q">Thrust chamber, draft concept.</p><img decoding="async" src="./assets-8ea3a0b3f9/img/rocket/rk_1.webp" alt="The thrust chamber with its injector and long nozzle" loading="lazy" width="1200" height="633"></li>
+<li><h2>200 channels at the throat</h2><p>The wall sliced at its narrowest place. 200 channels run through chamber and throat, 400 further back.</p><p class="q">Design values, draft concept.</p><button type="button" class="btn" data-near>Closer to the channels</button><img decoding="async" src="./assets-8ea3a0b3f9/img/rocket/rk_2.webp" alt="The throat sliced across: a copper ring with 200 open channels inside a grey shell" loading="lazy" width="1200" height="633"></li>
+<li><h2>Cold: hydrogen cools the wall</h2><p>Hydrogen flows through channels in the wall, from the nozzle towards the injector, and warms from about 40 K to 210 to 260 K. Then it drives the pumps.</p><p class="rk-c"><span>40 K</span><i></i><span>260 K</span></p><p class="q">Calculated. Speed of the lines not to scale. Channels of the steel section are not drawn.</p><img decoding="async" src="./assets-8ea3a0b3f9/img/rocket/rk_3.webp" alt="The chamber cut open, lines of hydrogen along its wall from blue at the nozzle to orange at the injector" loading="lazy" width="1200" height="633"></li>
+<li><h2>In: 331 elements</h2><p><b class="ox">Oxygen</b> fills the dome and runs through the middle of 331 posts. <b class="hy">Hydrogen</b> comes back from the turbines through the ring and leaves through the gap around each post. They meet at the copper face.</p><p class="q">Design values, draft concept. Lines are schematic.</p><img decoding="async" src="./assets-8ea3a0b3f9/img/rocket/rk_4.webp" alt="The injector cut open: oxygen lines through dome and posts, hydrogen lines around them" loading="lazy" width="1200" height="633"></li>
+<li><h2>Fire: Mach 1 at the throat</h2><p>The gas burns at about 3,500 K, then speeds up to about Mach 5 at the exit and cools to about 1,000 K. Calculated.</p><p class="rk-k"><span class="ox">Oxygen</span><span class="hy">Hydrogen in</span><span class="ga">Burning gas</span></p><div class="rk-g"></div><p class="rk-v" aria-live="off"></p><p class="q"><span class="rk-lv">Drag along the graph to move the ring in the engine. The graph shows the nominal case. </span>Flame, glow and streaks are illustration.</p><img decoding="async" src="./assets-8ea3a0b3f9/img/rocket/rk_5.webp" alt="The engine cut open and burning: glowing gas from the injector through the throat into the nozzle" loading="lazy" width="1200" height="633"></li>
+<li><h2>Out: a burn in vacuum</h2><p>With no air around it the exhaust spreads wide and thin, with almost no colour.</p><p class="q">Plume and glow are illustration.</p><img decoding="async" src="./assets-8ea3a0b3f9/img/rocket/rk_6.webp" alt="The burning engine with a wide, pale plume behind its nozzle" loading="lazy" width="1200" height="633"></li>
 </ol>
 <p class="rk-r" aria-hidden="true"><span>Hydrogen </span><b></b></p>
 <p class="rk-n" aria-hidden="true"><span>Channels of the part cut away</span></p>
@@ -41,8 +43,28 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <dl><div><dt>Thrust</dt><dd>120 kN class</dd><p>chosen</p></div><div><dt>Cycle</dt><dd>Closed expander</dd><p>chosen</p></div><div><dt>Hydrogen pump</dt><dd>About 59,500 rpm</dd><p>design speed, calculated</p></div></dl>
 <p>Hydrogen cools the chamber. The warmed gas drives the pumps' turbines, and then all of it burns.</p>
 <p class="q">Paper and CAD design study. Nothing is built, fired or tested.</p></section>
+<section class="vs rr" id="rotor" aria-labelledby="rr-h"><h2 id="rr-h">Hydrogen pump rotor, draft concept</h2>
+<p class="vs-l">Inducer, two impellers and two turbine discs on one shaft. Drawn concept of 30 December 2026, from hand calculations; nothing built or tested.</p>
+<div class="vs-s">
+<div><div class="vs-v"><img decoding="async" src="./assets-8ea3a0b3f9/img/rocket/rotor_still.webp" alt="The rotor of the hydrogen pump: a screw-shaped inducer, two impellers and two bladed turbine discs on one shaft" loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="The rotor of the hydrogen pump in 3D. Drag or use the arrow keys to turn the view."></canvas><p class="rr-m" data-say></p></div>
+<div class="vs-u"><span role="group" aria-label="Whole or cut"><button type="button" data-cut="0" aria-pressed="true">Whole</button><button type="button" data-cut="1" aria-pressed="false">Cut open</button></span><button type="button" class="btn" data-turn aria-pressed="false">Turn</button><label class="rr-s"><span>Together</span><input type="range" min="0" max="100" value="0" step="1" data-apart aria-label="Taken apart, from together to apart"><span>apart</span></label><span role="group" aria-label="View"><button type="button" data-view="closer" aria-label="Closer">+</button><button type="button" data-view="further" aria-label="Further">&minus;</button><button type="button" data-view="home">Reset view</button></span></div>
+<div class="vs-u"><span class="rr-p" role="group" aria-label="Show one part"></span></div></div>
+<div class="vs-g">
+<p class="vs-w">Liquid hydrogen comes in at the inducer, which is shaped like a screw, and the two impellers raise its pressure one after the other. Warm hydrogen gas from the cooling channels turns the two turbine discs at the other end. Everything sits on one shaft, and the parts drive each other through teeth on their faces.</p>
+<p class="vs-w">Design speed about <b data-rpm></b> rpm, calculated from the engine cycle. <span data-slow></span></p>
+<h3>What is not finished</h3>
+<ul class="rr-n">
+<li>The sealing rings grow more at speed than the first limit allowed, so the gaps were opened up. That costs leakage and is not finished.</li>
+<li>Whether the rotor runs smoothly depends on the sealing rings behaving better than the cautious estimate. That is a requirement on the design, not something shown.</li>
+<li>The bearing seats do not yet meet the fit rule.</li>
+<li>The bearings came out stiffer than first assumed; the rotor model was rerun with that.</li>
+<li>One vibration limit, set far above the running speed, does not hold as written.</li>
+<li>Nothing is built or tested.</li>
+</ul></div>
+</div>
+<p class="fine" data-basis></p></section>
 <section class="or flat off" id="orbit" aria-labelledby="or-h"><h2 id="or-h">Burn to orbit</h2><p class="or-l">A first stage has carried this upper stage up here and dropped away. Now one engine pushes it until it is fast enough to stay up. As the tanks empty the stage gets lighter, so it speeds up faster and faster. It climbs above its orbit first, then settles down into it.</p>
-<img decoding="async" class="or-p" src="./assets-37727a37bb/img/scenes/orbit.webp" alt="The upper stage over the earth's edge, its engine burning" loading="lazy" width="1075" height="520">
+<img decoding="async" class="or-p" src="./assets-8ea3a0b3f9/img/scenes/orbit.webp" alt="The upper stage over the earth's edge, its engine burning" loading="lazy" width="1075" height="520">
 <div class="or-s"><div class="or-a" tabindex="0" role="img" aria-label="The upper stage over the earth, its tanks emptying. Drag or use the arrow keys to look round it."><canvas aria-hidden="true"></canvas><b data-tag="ox">Oxygen</b><b data-tag="hy">Hydrogen</b><b data-tag="st">Assumed stage</b></div>
 <div class="or-b"><div class="or-m"><canvas width="512" height="512" aria-hidden="true"></canvas><svg data-map role="img" aria-label="The earth from the side, true to scale, with the path flown and the orbit that would follow if the engine stopped now"></svg></div><p class="or-k"><span><i></i>Flown</span><span><i class="o"></i>Orbit if the engine stopped now</span></p><p data-free></p></div></div>
 <p class="or-n">Calculated, with an assumed stage. The engine is a paper design: it has not been built or fired.</p>
@@ -50,6 +72,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <div class="or-g"><div><h3>Height <b data-n="height"></b></h3><svg data-c="height" tabindex="0" role="slider" aria-label="Time since ignition"></svg></div><div><h3>Speed, seen from space <b data-n="speed_inertial"></b></h3><svg data-c="speed_inertial" aria-hidden="true"></svg></div><div><h3>Acceleration on board <b data-n="acceleration"></b></h3><svg data-c="acceleration" aria-hidden="true"></svg></div><div><h3>Propellant left <b data-n="propellant_left_share"></b></h3><svg data-c="propellant_left_share" aria-hidden="true"></svg></div></div>
 <p class="fine">Assumed stage. Thrust and specific impulse are design values of an unbuilt engine. The thrust chamber is drawn; pumps and mounting, and the payload, are not drawn.</p><p class="fine">Plume is illustration. So are the stage's shape, the clouds and the light.</p></section>
 </main>
-<script type="module" src="./assets-37727a37bb/js/rocket.js"></script>
-<script type="module" src="./assets-37727a37bb/js/orbit.js"></script></body>
+<script type="module" src="./assets-8ea3a0b3f9/js/rocket.js"></script>
+<script type="module" src="./assets-8ea3a0b3f9/js/orbit.js"></script>
+<script type="module" src="./assets-8ea3a0b3f9/js/rotor.js"></script></body>
 </html>

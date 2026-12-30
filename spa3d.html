@@ -11,20 +11,20 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A calculated lap of Spa-Francorchamps · Tri Nguyen</title>
 <meta name="description" content="A calculated lap of Spa-Francorchamps in 3D, with the track's heights, for a car model with a 3.0 litre V10. The car is assumed. Calculated, not compared with a measured lap.">
-<link rel="preload" as="font" type="font/woff2" href="./assets-37727a37bb/fonts/big-shoulders-display-latin.woff2" crossorigin>
-<link rel="stylesheet" href="./assets-37727a37bb/css/hero3d.css">
-<link rel="stylesheet" href="./assets-37727a37bb/css/project3d.css">
-<link rel="stylesheet" href="./assets-37727a37bb/css/v10lap.css">
-<script type="importmap">{"imports":{"three":"./assets-37727a37bb/vendor/three/build/three.module.min.js"}}</script>
+<link rel="preload" as="font" type="font/woff2" href="./assets-8ea3a0b3f9/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets-8ea3a0b3f9/css/hero3d.css">
+<link rel="stylesheet" href="./assets-8ea3a0b3f9/css/project3d.css">
+<link rel="stylesheet" href="./assets-8ea3a0b3f9/css/v10lap.css">
+<script type="importmap">{"imports":{"three":"./assets-8ea3a0b3f9/vendor/three/build/three.module.min.js"}}</script>
 </head>
 <body>
 <a class="skip" href="#lap">Skip to the lap</a>
 <header class="top"><a class="who" href="./index.html">Tri Nguyen</a><nav aria-label="Primary"><a href="./projects3d.html">Projects</a><a href="./about3d.html">About</a><a href="./about3d.html#contact">Contact</a></nav></header>
 <main>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Spa-Francorchamps</h1>
-<section class="lap flat" id="lap" data-follow data-from="./assets-37727a37bb/data/spa/" aria-labelledby="lap-h"><h2 id="lap-h">A calculated lap of Spa-Francorchamps</h2>
+<section class="lap flat" id="lap" data-follow data-from="./assets-8ea3a0b3f9/data/spa/" aria-labelledby="lap-h"><h2 id="lap-h">A calculated lap of Spa-Francorchamps</h2>
 <p class="lap-lede">A car model on a track. The engine's design target is an input and the car is assumed. It is not a prediction of this engine. Not compared with a measured lap.</p>
-<div class="lap-g"><div><div class="lap-3d"><canvas role="img" aria-label="Spa-Francorchamps in 3D with its heights, its line coloured by the calculated speed, with a small car on it"></canvas><p class="lap-wait">Drawing the track</p><img decoding="async" src="./assets-37727a37bb/img/spa/lap_map.webp" alt="Spa-Francorchamps from above, the line coloured by the calculated speed" loading="lazy" width="1600" height="1400"></div>
+<div class="lap-g"><div><div class="lap-3d"><canvas role="img" aria-label="Spa-Francorchamps in 3D with its heights, its line coloured by the calculated speed, with a small car on it"></canvas><p class="lap-wait">Drawing the track</p><img decoding="async" src="./assets-8ea3a0b3f9/img/spa/lap_map.webp" alt="Spa-Francorchamps from above, the line coloured by the calculated speed" loading="lazy" width="1600" height="1400"></div>
 <div class="lap-c"><button type="button" class="btn" data-play>Play</button><div class="seg" role="group" aria-label="Speed of the replay"><button type="button" data-rate="1" aria-pressed="true">Real speed</button><button type="button" data-rate="2" aria-pressed="false">2×</button><button type="button" data-rate="4" aria-pressed="false">4×</button></div><div class="seg" role="group" aria-label="Camera"><button type="button" data-view="angle" aria-pressed="true">Whole track</button><button type="button" data-view="follow" aria-pressed="false">Follow</button><button type="button" data-view="above" aria-pressed="false">From above</button></div><div class="lap-key" role="img" aria-label="Colour of the line: from 80 km/h, dark violet, to 330 km/h, yellow"><b>80</b><i></i><b>330 km/h</b></div></div>
 <p class="lap-here" data-here role="status"></p><ul class="lap-mk"><li class="dip">dip or crest left out here</li><li class="filled">speed rests in part on filled heights</li><li class="gap">gap of 6 m in the heights</li><li class="unsure">track line uncertain here</li></ul>
 <p class="lap-say">Slopes from map heights. Dips and crests are left out. Tyre assumptions change the speed by up to 25 km/h.</p><p class="lap-say">No limit of the brakes is modelled.</p>
@@ -37,8 +37,8 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <p class="fine">The ground model has the stream at Eau Rouge filled. The gap of 6 m is closed by a smooth curve. From about 80 m before to 80 m after the gap the slope, and so the speed, rests in part on filled heights. The way out of the first corner is uncertain by up to 5.6 m sideways.</p>
 <p class="fine lap-credit">Track line: made from Spa.csv of the racetrack database of the TU Munich Institute of Automotive Technology (<a href="https://github.com/TUMFTM/racetrack-database">github.com/TUMFTM/racetrack-database</a>, LGPL-3.0). Contains information from OpenStreetMap, (c) OpenStreetMap contributors, which is made available here under the Open Database License (ODbL), <a href="https://openstreetmap.org/copyright">openstreetmap.org/copyright</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0">opendatacommons.org/licenses/odbl/1-0</a>. The track line in this file is offered under the ODbL. Changed from the source: a smooth curve through the points, read at equal steps. Changed further: the line is moved sideways inside the source's track widths by a calculation (least sum of curvature squared).</p><p class="fine lap-credit">Heights: Service public de Wallonie (SPW), Relief de la Wallonie, modele numerique de terrain 2013-2014, CC BY 4.0; read point by point, smoothed here. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 <p class="fine lap-credit">Contains information from OpenStreetMap, (c) OpenStreetMap contributors, which is made available here under the Open Database License (ODbL).</p>
-<p class="fine"><a href="./assets-37727a37bb/data/spa/spa_track_and_heights.json" download>Track line and heights (JSON)</a>: line <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, heights <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. One point in two of the calculated line is kept.</p><p class="pj-a"><a href="./v10_3d.html#lap">A calculated lap of Silverstone</a> <a href="./v10_3d.html">V10 engine</a></p></section>
+<p class="fine"><a href="./assets-8ea3a0b3f9/data/spa/spa_track_and_heights.json" download>Track line and heights (JSON)</a>: line <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, heights <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. One point in two of the calculated line is kept.</p><p class="pj-a"><a href="./v10_3d.html#lap">A calculated lap of Silverstone</a> <a href="./v10_3d.html">V10 engine</a></p></section>
 </main>
-<script type="module" src="./assets-37727a37bb/js/v10lap.js"></script>
+<script type="module" src="./assets-8ea3a0b3f9/js/v10lap.js"></script>
 </body>
 </html>
