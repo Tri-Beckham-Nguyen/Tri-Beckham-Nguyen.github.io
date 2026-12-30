@@ -1,0 +1,204 @@
+{
+ "title": "Fan blade Campbell diagram",
+ "revision": "Rev D (released)",
+ "model": "Fan blade modal / Campbell (linear, fixed dovetail flanks; approximate)",
+ "mesh": {
+  "nodes": 31657,
+  "tets": 16171,
+  "h_mm": 14.0
+ },
+ "basis": "linear FE modes with centrifugal stiffening and spin softening at 0, idle, design and redline; Southwell fit f^2 = a + b Omega^2 between them",
+ "status": "finite element result",
+ "speeds_rpm": {
+  "0": 0.0,
+  "idle": 735.0,
+  "design": 2500,
+  "redline": 2625
+ },
+ "freq_Hz": {
+  "0": [
+   39.95629304919576,
+   114.06394639483726,
+   209.2964566804583,
+   258.25975321526164,
+   414.4110786391114,
+   431.85258390852124
+  ],
+  "idle": [
+   42.16863276591601,
+   116.93616514972936,
+   210.05458592321733,
+   260.7459519987065,
+   417.21239649114074,
+   433.08965723311536
+  ],
+  "design": [
+   59.17089843653202,
+   142.5929410693836,
+   217.76164441929782,
+   285.2987857197667,
+   442.47597119293914,
+   449.0756920990595
+  ],
+  "redline": [
+   60.66161438664423,
+   145.03948779432935,
+   218.6046887391838,
+   287.8786947884395,
+   444.2823777927502,
+   451.73614391433085
+  ]
+ },
+ "mode_labels_0rpm": [
+  "tangential(Y)-dominant, LE/TE in phase (bending-like)",
+  "axial(X)-dominant, LE/TE in phase (bending-like)",
+  "axial(X)-dominant, LE/TE out of phase (torsion-like)",
+  "tangential(Y)-dominant, LE/TE in phase (bending-like)",
+  "axial(X)-dominant, LE/TE in phase (bending-like)",
+  "axial(X)-dominant, LE/TE out of phase (torsion-like)"
+ ],
+ "southwell_fit": [
+  {
+   "mode": 1,
+   "a_Hz2": 1605.7343634283652,
+   "b_Hz2_per_rad2s2": 0.027546906103412514,
+   "max_fit_err_pct": 0.28862132903161797
+  },
+  {
+   "mode": 2,
+   "a_Hz2": 13027.926240726129,
+   "b_Hz2_per_rad2s2": 0.10626162449368955,
+   "max_fit_err_pct": 0.06662498196113029
+  },
+  {
+   "mode": 3,
+   "a_Hz2": 43807.831637899566,
+   "b_Hz2_per_rad2s2": 0.05268876119361652,
+   "max_fit_err_pct": 0.0033510208392266375
+  },
+  {
+   "mode": 4,
+   "a_Hz2": 66709.29480426169,
+   "b_Hz2_per_rad2s2": 0.21408710741613834,
+   "max_fit_err_pct": 0.00839169612037172
+  },
+  {
+   "mode": 5,
+   "a_Hz2": 171901.0917626947,
+   "b_Hz2_per_rad2s2": 0.34240549773329987,
+   "max_fit_err_pct": 0.10624192669874294
+  },
+  {
+   "mode": 6,
+   "a_Hz2": 186337.85043506455,
+   "b_Hz2_per_rad2s2": 0.22960103103236798,
+   "max_fit_err_pct": 0.10048054156827381
+  }
+ ],
+ "engine_orders": [
+  1,
+  2,
+  3,
+  4,
+  8,
+  48
+ ],
+ "crossings": [
+  {
+   "mode": 1,
+   "EO": 2,
+   "N1_rpm": 1408.82078449955,
+   "freq_Hz": 46.960692816651665
+  },
+  {
+   "mode": 1,
+   "EO": 3,
+   "N1_rpm": 854.7349575766166,
+   "freq_Hz": 42.736747878830826
+  },
+  {
+   "mode": 1,
+   "EO": 4,
+   "N1_rpm": 622.6055577643765,
+   "freq_Hz": 41.50703718429177
+  },
+  {
+   "mode": 1,
+   "EO": 8,
+   "N1_rpm": 303.1235356863525,
+   "freq_Hz": 40.416471424847
+  },
+  {
+   "mode": 1,
+   "EO": 48,
+   "N1_rpm": 50.10134482482667,
+   "freq_Hz": 40.081075859861336
+  },
+  {
+   "mode": 2,
+   "EO": 3,
+   "N1_rpm": 3124.2375164220784,
+   "freq_Hz": 156.21187582110392
+  },
+  {
+   "mode": 2,
+   "EO": 4,
+   "N1_rpm": 1993.2264907511385,
+   "freq_Hz": 132.8817660500759
+  },
+  {
+   "mode": 2,
+   "EO": 8,
+   "N1_rpm": 885.5647002178681,
+   "freq_Hz": 118.07529336238241
+  },
+  {
+   "mode": 2,
+   "EO": 48,
+   "N1_rpm": 142.80499319196505,
+   "freq_Hz": 114.24399455357204
+  },
+  {
+   "mode": 3,
+   "EO": 4,
+   "N1_rpm": 3365.9571778767504,
+   "freq_Hz": 224.39714519178335
+  },
+  {
+   "mode": 3,
+   "EO": 8,
+   "N1_rpm": 1595.9228648307821,
+   "freq_Hz": 212.78971531077096
+  },
+  {
+   "mode": 3,
+   "EO": 48,
+   "N1_rpm": 261.74718665969704,
+   "freq_Hz": 209.39774932775762
+  },
+  {
+   "mode": 4,
+   "EO": 8,
+   "N1_rpm": 2079.26340018823,
+   "freq_Hz": 277.2351200250974
+  },
+  {
+   "mode": 4,
+   "EO": 48,
+   "N1_rpm": 323.4455787577218,
+   "freq_Hz": 258.75646300617746
+  },
+  {
+   "mode": 5,
+   "EO": 48,
+   "N1_rpm": 519.789007654284,
+   "freq_Hz": 415.8312061234272
+  },
+  {
+   "mode": 6,
+   "EO": 48,
+   "N1_rpm": 540.6504000389597,
+   "freq_Hz": 432.5203200311678
+  }
+ ]
+}
