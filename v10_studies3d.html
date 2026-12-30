@@ -11,17 +11,17 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>V10 studies · Tri Nguyen</title>
 <meta name="description" content="Calculations on the V10 engine, to turn and to change: crank twist, main bearing load, rod bolts, cam contact, oil pressure and cooling water. Calculated, not tested.">
-<link rel="preload" as="font" type="font/woff2" href="./assets-ca5babeda1/fonts/big-shoulders-display-latin.woff2" crossorigin>
-<link rel="stylesheet" href="./assets-ca5babeda1/css/hero3d.css">
-<link rel="stylesheet" href="./assets-ca5babeda1/css/project3d.css">
-<link rel="stylesheet" href="./assets-ca5babeda1/css/study.css">
-<link rel="stylesheet" href="./assets-ca5babeda1/css/main_bearing_load.css">
-<link rel="stylesheet" href="./assets-ca5babeda1/css/rod_bolt_joint.css">
-<link rel="stylesheet" href="./assets-ca5babeda1/css/cam_contact.css">
-<link rel="stylesheet" href="./assets-ca5babeda1/css/oil_pressure.css">
-<link rel="stylesheet" href="./assets-ca5babeda1/css/coolant_flow.css">
-<link rel="stylesheet" href="./assets-ca5babeda1/css/v10_studies.css">
-<script type="importmap">{"imports":{"three":"./assets-ca5babeda1/vendor/three/build/three.module.min.js"}}</script>
+<link rel="preload" as="font" type="font/woff2" href="./assets-2d15aee0c7/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets-2d15aee0c7/css/hero3d.css">
+<link rel="stylesheet" href="./assets-2d15aee0c7/css/project3d.css">
+<link rel="stylesheet" href="./assets-2d15aee0c7/css/study.css">
+<link rel="stylesheet" href="./assets-2d15aee0c7/css/main_bearing_load.css">
+<link rel="stylesheet" href="./assets-2d15aee0c7/css/rod_bolt_joint.css">
+<link rel="stylesheet" href="./assets-2d15aee0c7/css/cam_contact.css">
+<link rel="stylesheet" href="./assets-2d15aee0c7/css/oil_pressure.css">
+<link rel="stylesheet" href="./assets-2d15aee0c7/css/coolant_flow.css">
+<link rel="stylesheet" href="./assets-2d15aee0c7/css/v10_studies.css">
+<script type="importmap">{"imports":{"three":"./assets-2d15aee0c7/vendor/three/build/three.module.min.js"}}</script>
 </head>
 <body>
 <a class="skip" href="#crank-torsion">Skip to the first study</a>
@@ -32,7 +32,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs ct off" id="crank-torsion" aria-labelledby="ct-h"><h3 id="ct-h">How the crank twists</h3><p class="vx-d">Crank train · Revision 2 · 29 Dec 2026</p>
 <p class="vs-l">The crank can swing in twist in two shapes, each at its own frequency. Every order of the engine rises with speed and meets them one after another. Move the speed until a crossing lights up.</p>
 <div class="vs-s">
-<div><div class="vs-v"><img decoding="async" src="./assets-ca5babeda1/img/v10/crank_torsion_still.webp" alt="The crank twisted in its own shape: one end blue, the other orange, grey between them where it stays still" loading="lazy" width="1000" height="700"><canvas tabindex="0" role="img" aria-label="The crank twisting to and fro, coloured by the way each part turns. Drag or use the arrow keys to turn the view."></canvas></div>
+<div><div class="vs-v"><img decoding="async" src="./assets-2d15aee0c7/img/v10/crank_torsion_still.webp" alt="The crank twisted in its own shape: one end blue, the other orange, grey between them where it stays still" loading="lazy" width="1000" height="700"><canvas tabindex="0" role="img" aria-label="The crank twisting to and fro, coloured by the way each part turns. Drag or use the arrow keys to turn the view."></canvas></div>
 <div class="vs-u"><button type="button" class="btn" data-play>Pause</button><span role="group" aria-label="Shape"><button type="button" data-mode aria-pressed="false"></button><button type="button" data-mode aria-pressed="true"></button></span><span role="group" aria-label="View"><button type="button" data-view="closer" aria-label="Closer">+</button><button type="button" data-view="further" aria-label="Further">&minus;</button><button type="button" data-view="home">Reset view</button></span></div>
 <svg class="ct-t" role="img" aria-label="Twist along the crank, from the cam drive to the clutch"></svg>
 <div class="vs-k"><div></div><span>turns one way</span><span>the other way</span></div></div>
@@ -46,7 +46,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs mb off" id="main-bearing-load" aria-labelledby="mb-h"><h3 id="mb-h">What main bearing 3 has to carry</h3><p class="vx-d">Crank train · Revision 1 · 29 Dec 2026</p>
 <p class="vs-l">The arrow is the push of the crank on the block. It grows and swings as the crank turns, and its tip draws the line. Drag the curve to any crank angle.</p>
 <div class="vs-s">
-<div><div class="vs-v"><img decoding="async" src="./assets-ca5babeda1/img/v10/main_bearing_load_still.webp" alt="A cut through the block at main bearing 3 with the crank in it, an arrow for the load and the closed line its tip draws over the cycle" loading="lazy" width="1000" height="919"><canvas role="img" aria-label="The crank turning in a cut through the block at main bearing 3, with the load as an arrow"></canvas></div>
+<div><div class="vs-v"><img decoding="async" src="./assets-2d15aee0c7/img/v10/main_bearing_load_still.webp" alt="A cut through the block at main bearing 3 with the crank in it, an arrow for the load and the closed line its tip draws over the cycle" loading="lazy" width="1000" height="919"><canvas role="img" aria-label="The crank turning in a cut through the block at main bearing 3, with the load as an arrow"></canvas></div>
 <div class="vs-u"><button type="button" class="btn" data-play>Pause</button><button type="button" class="btn" data-top>Highest load</button><span role="group" aria-label="Engine speed"><button type="button" data-rate aria-pressed="false"></button><button type="button" data-rate aria-pressed="true"></button></span></div>
 <p class="vs-w" data-split></p></div>
 <div class="vs-g"><p class="vs-n"><span><b data-now></b> kN</span><span>crank angle <b data-ang></b></span></p><svg aria-hidden="true"></svg>
@@ -57,7 +57,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs rj off" id="rod-bolt-joint" aria-labelledby="rj-h"><h3 id="rj-h">What the big end asks of its bolts</h3><p class="vx-d">Crank train · Revision 2 · 29 Dec 2026</p>
 <p class="vs-l" data-res></p>
 <div class="vs-s">
-<div><div class="vs-v"><img decoding="async" src="./assets-ca5babeda1/img/v10/rod_joint_still.webp" alt="The connecting rod with its cap held by two bolts. Marked: the edges of the split beside the crankpin and the seats under the bolts' heads" loading="lazy" width="1000" height="919"><canvas tabindex="0" role="img" aria-label="The connecting rod with its split and the bolts' heads marked. Drag or use the arrow keys to turn the view."></canvas><span class="rj-t">edge of the split</span><span class="rj-t">bolt's head</span><p class="rj-m">Cut along the crank. White: middle of the rod. Yellow: middle of the bearing.</p></div>
+<div><div class="vs-v"><img decoding="async" src="./assets-2d15aee0c7/img/v10/rod_joint_still.webp" alt="The connecting rod with its cap held by two bolts. Marked: the edges of the split beside the crankpin and the seats under the bolts' heads" loading="lazy" width="1000" height="919"><canvas tabindex="0" role="img" aria-label="The connecting rod with its split and the bolts' heads marked. Drag or use the arrow keys to turn the view."></canvas><span class="rj-t">edge of the split</span><span class="rj-t">bolt's head</span><p class="rj-m">Cut along the crank. White: middle of the rod. Yellow: middle of the bearing.</p></div>
 <div class="vs-u"><span role="group" aria-label="Look at"><button type="button" data-look="whole" aria-pressed="true">Whole rod</button><button type="button" data-look="split" aria-pressed="false">Split</button><button type="button" data-look="seat" aria-pressed="false">Bolt's head</button><button type="button" data-look="off" aria-pressed="false">Bearing's place</button></span><button type="button" class="btn" data-cut aria-pressed="false">Cut open</button><span role="group" aria-label="View"><button type="button" data-view="closer" aria-label="Closer">+</button><button type="button" data-view="further" aria-label="Further">&minus;</button><button type="button" data-view="home">Reset view</button></span></div></div>
 <div class="vs-g"><svg class="rj-a" role="img"></svg>
 <div class="rj-p" role="group" aria-label="What the asked tension is made of"></div>
@@ -67,7 +67,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs cc off" id="cam-contact" aria-labelledby="cc-h"><h3 id="cc-h">Where the cam presses hardest</h3><p class="vx-d">Valve train · Revision 3 · 29 Dec 2026</p>
 <p class="vs-l">The cam pushes the valve open through a small finger with a curved pad. The colour on its rim is the contact stress each place carries as it passes the pad. Choose a case in the table, or drag the curve.</p>
 <div class="vs-s">
-<div><div class="vs-v"><img decoding="async" src="./assets-ca5babeda1/img/v10/cam_contact_still.webp" alt="A cam lobe on the curved pad of its follower, the rim coloured by contact stress, brightest at the nose" loading="lazy" width="1000" height="731"><canvas role="img" aria-label="The cam lobe turning against the pad of its follower, its rim coloured by contact stress"></canvas><p class="cc-s" data-shut></p></div>
+<div><div class="vs-v"><img decoding="async" src="./assets-2d15aee0c7/img/v10/cam_contact_still.webp" alt="A cam lobe on the curved pad of its follower, the rim coloured by contact stress, brightest at the nose" loading="lazy" width="1000" height="731"><canvas role="img" aria-label="The cam lobe turning against the pad of its follower, its rim coloured by contact stress"></canvas><p class="cc-s" data-shut></p></div>
 <div class="vs-k"><div></div><span></span><span></span></div>
 <div class="vs-u"><button type="button" class="btn" data-play>Pause</button><button type="button" class="btn" data-top>Highest place</button><span role="group" aria-label="Valve"><button type="button" data-kind aria-pressed="true">Inlet</button><button type="button" data-kind aria-pressed="false">Exhaust</button></span></div>
 <div class="cc-t" role="group" aria-label="Highest contact stress in MPa, by speed and oil"></div></div>
@@ -80,7 +80,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <p class="vs-l">One pump is meant to feed the bearings, the heads and the jets that cool the pistons. If the engine takes more than the pump gives, the pressure falls. Change the case and the speed.</p>
 <div class="vs-u"><span role="group" aria-label="Case"><button type="button" data-case aria-pressed="false">Nominal case</button><button type="button" data-case aria-pressed="true">Worst case</button></span><span role="group" aria-label="Circuit at"><button type="button" data-state aria-pressed="true"></button><button type="button" data-state aria-pressed="false"></button></span><button type="button" class="btn" data-play>Stop the flow</button></div>
 <div class="vs-s">
-<div><div class="op-m"><img decoding="async" src="./assets-ca5babeda1/img/v10/oil_circuit_still.webp" alt="The oil circuit from the pump through filter, front cover and main gallery to the bearings, heads and piston jets, each strip as wide as its flow" loading="lazy" width="1000" height="799"><svg role="img" aria-label="The oil circuit from the pump through filter, front cover and main gallery, each strip as wide as its flow. Dashed strips are proposed and not drawn yet"></svg><p><i></i>Dashed: proposed, not drawn yet</p></div>
+<div><div class="op-m"><img decoding="async" src="./assets-2d15aee0c7/img/v10/oil_circuit_still.webp" alt="The oil circuit from the pump through filter, front cover and main gallery to the bearings, heads and piston jets, each strip as wide as its flow" loading="lazy" width="1000" height="799"><svg role="img" aria-label="The oil circuit from the pump through filter, front cover and main gallery, each strip as wide as its flow. Dashed strips are proposed and not drawn yet"></svg><p><i></i>Dashed: proposed, not drawn yet</p></div>
 <p class="vs-w" data-sum aria-live="polite"></p></div>
 <div class="vs-g"><p class="op-h">At <b data-rpm></b> rpm, holding 900 kPa takes <b data-need></b> l/min</p>
 <div class="op-r"><i class="kb"></i><span data-name></span><span><b></b> kPa</span><span data-flow></span><i class="ka"></i><span data-name></span><span><b></b> kPa</span><span data-flow></span></div>
@@ -93,7 +93,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs cw off" id="coolant-flow" aria-labelledby="cw-h"><h3 id="cw-h">Where the cooling water gets stuck</h3><p class="vx-d">Oil and cooling · Revision 2 · 29 Dec 2026</p>
 <p class="vs-l" data-res></p>
 <div class="vs-s">
-<div><div class="vs-v"><img decoding="async" src="./assets-ca5babeda1/img/v10/coolant_way_still.webp" alt="The water's way through the engine: pump, two pipes, the jackets of both heads and of the block, and between them ten small holes that stand out in the brightest colour" loading="lazy" width="1000" height="731"><canvas tabindex="0" role="img" aria-label="The water's way through pump, pipes, heads, deck holes and block, coloured by the pressure each part takes. Drag or use the arrow keys to turn the view."></canvas></div>
+<div><div class="vs-v"><img decoding="async" src="./assets-2d15aee0c7/img/v10/coolant_way_still.webp" alt="The water's way through the engine: pump, two pipes, the jackets of both heads and of the block, and between them ten small holes that stand out in the brightest colour" loading="lazy" width="1000" height="731"><canvas tabindex="0" role="img" aria-label="The water's way through pump, pipes, heads, deck holes and block, coloured by the pressure each part takes. Drag or use the arrow keys to turn the view."></canvas></div>
 <div class="vs-u"><button type="button" class="btn" data-play>Stop the light</button><button type="button" class="btn" data-holes>Go to the deck holes</button><span role="group" aria-label="View"><button type="button" data-view="closer" aria-label="Closer">+</button><button type="button" data-view="further" aria-label="Further">&minus;</button><button type="button" data-view="home">Reset view</button></span></div>
 <div class="vs-k"><div></div><span>0</span><span data-most></span><em>Pressure lost in each part at the wanted flow</em></div>
 <p class="vs-w" data-why></p></div>
@@ -105,11 +105,11 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <p class="fine" data-basis></p></section>
 <p class="vx-end"><a href="./v10_3d.html#studies">All V10 studies</a> <a href="./v10_3d.html">V10 engine</a></p>
 </main>
-<script type="module" src="./assets-ca5babeda1/js/crank_torsion.js"></script>
-<script type="module" src="./assets-ca5babeda1/js/main_bearing_load.js"></script>
-<script type="module" src="./assets-ca5babeda1/js/rod_bolt_joint.js"></script>
-<script type="module" src="./assets-ca5babeda1/js/cam_contact.js"></script>
-<script type="module" src="./assets-ca5babeda1/js/oil_pressure.js"></script>
-<script type="module" src="./assets-ca5babeda1/js/coolant_flow.js"></script>
+<script type="module" src="./assets-2d15aee0c7/js/crank_torsion.js"></script>
+<script type="module" src="./assets-2d15aee0c7/js/main_bearing_load.js"></script>
+<script type="module" src="./assets-2d15aee0c7/js/rod_bolt_joint.js"></script>
+<script type="module" src="./assets-2d15aee0c7/js/cam_contact.js"></script>
+<script type="module" src="./assets-2d15aee0c7/js/oil_pressure.js"></script>
+<script type="module" src="./assets-2d15aee0c7/js/coolant_flow.js"></script>
 </body>
 </html>
