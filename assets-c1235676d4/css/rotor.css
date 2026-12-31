@@ -1,0 +1,11 @@
+/* Rotor draft view: on top of study.css */
+.rr .vs-v { height: clamp(360px, min(42vw, 100svh - 260px), 560px); } .rr h2 { font-family: var(--display); font-weight: 720; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 0.98; margin: 0 0 14px; text-wrap: balance; } .rr h3 { margin: 1.4em 0 0.4em; font-size: 1.05rem; }
+.rr-m { position: absolute; left: 10px; right: 10px; bottom: 6px; margin: 0; font-size: 0.86rem; color: var(--ink-2); pointer-events: none; } .rr:not(.ready) .rr-m { display: none; }
+.rr-s { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; font-size: 0.92rem; color: var(--ink-2); } .rr-s input { width: clamp(120px, 16vw, 220px); accent-color: #e9edf1; }
+.vs-u .rr-p { flex-wrap: wrap; row-gap: 6px; } .vs-u .rr-p button { font-size: 0.88rem; min-height: 36px; padding: 4px 10px; }
+.rr-n { margin: 0; padding-left: 1.15em; color: var(--ink-2); line-height: 1.55; } .rr-n li + li { margin-top: 0.35em; }
+.rr.flat [data-turn], .rr.flat .rr-s, .rr.flat .rr-p, .rr.flat [aria-label="Whole or cut"], .rr.still [data-turn] { display: none; }
+@media (max-width: 860px) { .rr .vs-v { height: min(92vw, 440px); } .rr-s input { width: 44vw; } }
+/* the last line of the page */
+.rk-cad { max-width: 1240px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 48px) 72px; border-top: 1px solid var(--rule); } .rk-cad p { margin: 0; font-size: 1.05rem; } .rk-cad a { color: var(--ink); text-underline-offset: 4px; }
+@media screen and (min-width: 1400px) { .rk-cad { max-width: min(94vw, 1760px); } }
