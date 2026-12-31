@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(()=>{const own=u=>String(u).startsWith(location.origin+'/')&&/\/assets[^/]*\//.test(u),f=window.fetch.bind(window);let on=0;
+window.fetch=async(a,o)=>{const u=a&&a.url||new URL(a,location.href).href,m=o&&o.method||a&&a.method||'GET';if(!own(u)||m!=='GET')return f(a,o);try{const r=await f(a,o);if(r.ok)return r}catch(e){if(e&&e.name==='AbortError')throw e}return f(u,{cache:'reload',signal:o&&o.signal})};
+const code=async()=>{if(on++)return false;try{const k='again '+location.pathname;if(+sessionStorage.getItem(k)>Date.now()-6e4)return false;sessionStorage.setItem(k,Date.now())}catch(e){return false}
+const L=new Set([...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href).concat(performance.getEntriesByType('resource').map(e=>e.name)).filter(u=>own(u)&&/\.(js|css)$/.test(u)));
+if(!await f(location.href,{cache:'reload'}).then(r=>r.ok,()=>false))return false;for(let i=0;i<9;i++){const g=await Promise.all([...L].map(u=>f(u,{cache:'reload'}).then(r=>r.status,()=>0)));if(!g.includes(404))break;if(i<8)await new Promise(r=>setTimeout(r,2500))}location.reload();return true};window.__again=code;
+addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t.dataset.again&&own(t.currentSrc||t.src)){t.dataset.again=1;f(t.currentSrc||t.src,{cache:'reload'}).then(r=>{if(r.ok)t.src=t.src}).catch(()=>0)}}else if(n==='SCRIPT'||n==='LINK'&&t.rel==='stylesheet'||/does not provide an export|dynamically imported module|Importing a module/.test(e.message||''))code()},true)})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocket engine studies · Tri Nguyen</title>
+<meta name="description" content="Nine calculations behind my rocket engine, to turn and to change: heat, pump, injector and flight. Calculated, not tested.">
+<link rel="preload" as="font" type="font/woff2" href="./assets-bb033d75cd/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets-bb033d75cd/css/hero3d.css">
+<link rel="stylesheet" href="./assets-bb033d75cd/css/project3d.css">
+<link rel="stylesheet" href="./assets-bb033d75cd/css/study.css">
+<link rel="stylesheet" href="./assets-bb033d75cd/css/v10_studies.css">
+<link rel="stylesheet" href="./assets-bb033d75cd/css/studies_fold.css">
+<link rel="stylesheet" href="./assets-bb033d75cd/css/rocket_studies.css">
+<script type="importmap">{"imports":{"three":"./assets-bb033d75cd/vendor/three/build/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#rocket-checks">Skip to the first study</a>
+<header class="top"><a class="who" href="./index.html">Tri Nguyen</a><nav aria-label="Primary"><a href="./projects3d.html">Projects</a><a href="./about3d.html">About</a><a href="./about3d.html#contact">Contact</a></nav></header>
+<main>
+<div class="vx-top"><p class="kicker"><a href="./rocket3d.html">Rocket engine</a></p><h1>Rocket engine studies</h1><p>Nine calculations behind my rocket engine, a personal design study. Calculated, not tested. If something did not meet my limit, it says so.</p>
+<nav aria-label="Studies"><a href="#rocket-checks">Testing my formulas on answers I already had</a><a href="#rocket-heat">My heat calculation against NASA’s real chamber</a><a href="#rocket-speeds">The speeds where the pump’s rotor would bend</a><a href="#rocket-steady">Does the rotor calm down after a push?</a><a href="#rocket-spin">Keeping the pump wheels in one piece</a><a href="#rocket-joint">Getting the torque into the second pump wheel</a><a href="#rocket-posts">60 oxygen passages were blocked</a><a href="#rocket-dome">Where the oxygen goes first</a><a href="#rocket-thrust">Same burn, less thrust (or more)</a></nav></div>
+<section class="vs rz rz-checks off" id="rocket-checks" aria-labelledby="rz-checks-h"><h3 id="rz-checks-h">Testing my formulas on answers I already had</h3><p class="vx-d">Whole engine · 28 to 30 Dec 2026</p>
+<p class="vs-l">Before I trusted a formula with my engine, I tried it on something with a known answer: a reference table, or an engine that has flown. Each bar is how far off I was, as a share of my limit. Pick a row.</p>
+<div class="vs-s rz-w">
+<div class="vs-g"><svg role="img" aria-label="Ten checks, each miss as a share of its limit. Eight are inside, two are outside."></svg>
+<label class="vs-i"><span>Check</span><input type="range" data-pick><span></span></label></div>
+<div class="rz-d" aria-live="polite"><h4 data-name></h4><p class="vs-n"><span>off by <b data-off></b></span><span>limit <b data-lim></b></span><span data-met></span></p><p class="vs-w" data-what></p><p class="fine" data-src></p></div>
+</div>
+<p class="vs-w">Two of the ten did not meet their limit. One isn’t used in the design. The other, heat through the wall, changed how I designed the engine, hence the next study.</p>
+<p class="fine">All limits are mine. Meeting them shows a formula works on that case. It doesn’t mean my engine would work as calculated.</p></section>
+
+<section class="vs rz rz-heat off" id="rocket-heat" aria-labelledby="rz-heat-h"><h3 id="rz-heat-h">My heat calculation against NASA’s real chamber</h3><p class="vx-d">Thrust chamber · 28 Dec 2026</p>
+<p class="vs-l">NASA fired a small hydrogen and oxygen chamber and measured how hot the metal between its cooling channels got. I calculated NASA’s chamber two ways. Neither came within my limit of 15% at any of the three places: not met.</p>
+<div class="vs-s">
+<div><div class="vs-v"><img decoding="async" src="./assets-bb033d75cd/img/rocket/rocket_heat_still.webp" alt="NASA’s chamber cut in half, coloured by the speed of the gas in my calculation: slow in the round chamber, fast beyond the narrow throat" loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="NASA’s chamber cut in half, coloured by gas speed, with yellow hoops where NASA measured the metal. Drag or use the arrow keys to turn the view."></canvas><p class="rz-t">Yellow hoops: where NASA measured</p></div>
+<div class="vs-k"><div></div><span>slow</span><span data-fast></span><em>Speed of the gas in my flow calculation of NASA’s chamber</em></div>
+<div class="vs-u"><span role="group" aria-label="Heat from"><button type="button" data-way="foam" aria-pressed="true">Flow calculation</button><button type="button" data-way="hand" aria-pressed="false">Hand formula</button></span><span role="group" aria-label="Measured places"><button type="button" data-st="-15.2" aria-pressed="false">First place</button><button type="button" data-st="-11.4" aria-pressed="true">Second place</button><button type="button" data-st="2.9" aria-pressed="false">Third place</button></span><span role="group" aria-label="View"><button type="button" data-view="closer" aria-label="Closer">+</button><button type="button" data-view="further" aria-label="Further">&minus;</button><button type="button" data-view="home">Reset view</button></span></div></div>
+<div class="vs-g"><p class="vs-n"><span>calculated <b data-calc></b> K</span><span>measured by NASA <b data-meas></b></span><span><b class="no" data-off></b></span></p><svg role="img" aria-label="Temperature along NASA’s chamber, my two calculations against the places NASA measured"></svg>
+<label class="vs-i"><span>Place</span><input type="range" data-x><span></span></label>
+<p class="rz-k"><span><i class="b"></i>flow calculation</span><span><i class="o"></i>hand formula</span><span><i class="d w"></i>measured by NASA</span><span><i class="y"></i>within 15%</span></p></div>
+</div>
+<p class="vs-w">Before the throat, my flow calculation is 44% and 52% too hot. After it, 31% too cold. A finer mesh moved the wall by 8.2 K at most, so it’s not the mesh.</p>
+<p class="vs-w">Also not met: the wall temperature still moved by 5.6 K between steps (limit 5 K), and by 33 K at the end of the nozzle. Two published coolant formulas differ by up to 37% (limit 10%). None of 12 points is within 10% of NASA’s own calculation of another version of the chamber (NASA TM-1998-206313).</p>
+<p class="vs-w">So this result doesn’t size a single cooling channel. I check my engine against a range of heat loads instead, and it doesn’t meet my limits in all of them yet.</p>
+<p class="vs-w vs-must">Calculated, not tested. I don’t know the cause of these misses yet.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">Measured: NASA TM-107270 (1996), figure 13, NASA’s chamber at 10.9 MPa, read off the figure. NASA’s own programs missed the same points by 9% on average, 19% at worst. The 15% limit is mine, set before the first run. Flow: OpenFOAM, 270 by 135 cells, picture at 11 MPa. Both curves: my rerun of 31 December. Wall drawn without its channels.</p></details></section>
+
+<section class="vs rz rz-speeds off" id="rocket-speeds" aria-labelledby="rz-speeds-h"><h3 id="rz-speeds-h">The speeds where the pump’s rotor would bend</h3><p class="vx-d">Hydrogen pump · 29 Dec 2026</p>
+<p class="vs-l">Every shaft has speeds where it swings like a skipping rope, and the pump has to stay well away from them. It runs at 59,500 rpm, or up to 65,000 rpm if the cooling jacket collects a fifth less heat than my low estimate. Move the speed until the rotor bends.</p>
+<div class="vs-s">
+<div><div class="vs-v"><img decoding="async" src="./assets-bb033d75cd/img/rocket/rocket_speeds_still.webp" alt="The rotor of the hydrogen pump with its pump wheels on the left and turbine discs on the right, held at three places" loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="The rotor of the hydrogen pump. It bends when the chosen speed meets one of its bending speeds. Drag or use the arrow keys to turn the view."></canvas><p class="rz-t">Bending drawn far too large, turning 4,000 times too slow</p></div>
+<div class="vs-u"><span role="group" aria-label="Bending shape"><button type="button" data-mode="below" aria-pressed="true">First shape</button><button type="button" data-mode="above" aria-pressed="false">Second shape</button></span><button type="button" class="btn" data-play></button><span role="group" aria-label="View"><button type="button" data-view="closer" aria-label="Closer">+</button><button type="button" data-view="further" aria-label="Further">&minus;</button><button type="button" data-view="home">Reset view</button></span></div>
+<p class="rz-k"><span><i class="w"></i>ball bearings</span><span><i class="b"></i>hydrogen film</span><span><i class="y"></i>straight line</span></p></div>
+<div class="vs-g"><p class="vs-n"><span><b data-rpm></b> rpm</span></p><svg role="img" aria-label="Bending speeds of six revisions of the rotor. All lie outside the range that must stay free."></svg>
+<label class="vs-i"><span>Speed</span><input type="range" data-speed><span></span></label>
+<p class="rz-k"><span><i class="d w"></i>bending speeds</span><span><i class="b z"></i>the pump runs here</span><span><i class="free z"></i>must stay free</span></p>
+<p class="vs-w" data-say aria-live="polite"></p></div>
+</div>
+<p class="vs-w">First bending speed: at most 0.78 of the running speed, limit 0.85. Next one: at least 1.51 times the highest speed, limit 1.25. I moved a bearing, joined the discs by face teeth and moved the drive teeth. Each time the numbers shifted, but the range stayed free.</p>
+<p class="vs-w vs-must">Calculated, not tested. I found no measurement of a hydrogen film like the one in the middle.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">My own beam model of the drawn rotor, over a range of bearing stiffness and film gap, least favourable result shown. Limits after NASA SP-8101. The hydrogen film that holds the middle is calculated too.</p></details></section>
+
+<section class="vs rz rz-steady off" id="rocket-steady" aria-labelledby="rz-steady-h"><h3 id="rz-steady-h">Does the rotor calm down after a push?</h3><p class="vx-d">Hydrogen pump · 28 Dec 2026</p>
+<p class="vs-l">Hydrogen leaks through the narrow rings around the wheels, swirls, and pushes the shaft sideways. If that push beats the damping, a small wobble grows until something touches. The line is the middle of the shaft after a push.</p>
+<div class="vs-s">
+<div><div class="vs-v"><canvas role="img" aria-label="The path of the shaft’s middle after a push, spiralling in"></canvas><img decoding="async" src="./assets-bb033d75cd/img/rocket/rocket_steady_still.webp" alt="The path of the shaft’s middle after a push, spiralling in" loading="lazy" width="1000" height="760"><p class="rz-t">Size of the push is not to scale</p></div>
+<div class="vs-u"><span role="group" aria-label="What changes"><button type="button" data-set="ring" aria-pressed="true">Sideways force</button><button type="button" data-set="film" aria-pressed="false">Film damping</button></span><button type="button" class="btn" data-again>Push again</button></div></div>
+<div class="vs-g"><p class="vs-n"><span>decrement <b data-d></b></span><span>halves in <b data-half></b> turns</span></p><svg role="img" aria-label="How fast a disturbance dies out against the chosen value, with its limit"></svg>
+<label class="vs-i"><span></span><input type="range" data-x><span></span></label>
+<p class="vs-w" data-verdict aria-live="polite"></p></div>
+</div>
+<p class="vs-w">At a ratio of 0.35 the limit is not met, and at 0.40 the wobble hardly dies at all. Hence the condition: the rings may push with a ratio of 0.27 at most, where the decrement is 0.229.</p>
+<p class="vs-w vs-must">Calculated, not tested. The 0.27 rests on a NASA test in air, not in hydrogen, and that test leaves no margin at low speed.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">Where 0.27 comes from: NASA measured up to about 0.17 behind small vanes that stop the swirl, and I multiplied that by 1.6 for safety. NASA’s test used a different kind of seal and gave about 0.27 at low speed, before my factor. For hydrogen the value hasn’t been shown. Source: NASA 19920005140, figure 13, read off the chart at 16,000 rpm. The curves are the lowest value over 30% to 100% speed, forward and backward wobble, all bearing ranges, for the rotor before its drive teeth moved; the later one also gives 0.229. Decrement: natural logarithm of how much the wobble shrinks in one of its own turns. The limit of 0.1 is mine.</p></details></section>
+
+<section class="vs rz rz-spin off" id="rocket-spin" aria-labelledby="rz-spin-h"><h3 id="rz-spin-h">Keeping the pump wheels in one piece</h3><p class="vx-d">Hydrogen pump · 30 Dec 2026</p>
+<p class="vs-l">At 65,000 rpm, a pump wheel is basically trying to pull itself apart. The first shapes of my two wheels did not meet the limit: 1.03 and 0.87, and I wanted 1.2. So I hollowed out the backs, thickened the blades and moved the drive teeth. Now they’re at 1.38 and 1.24.</p>
+<div class="vs-s">
+<div><div class="vs-v"><img decoding="async" src="./assets-bb033d75cd/img/rocket/rocket_spin_still.webp" alt="A pump impeller with a third cut away, coloured by stress. White rings mark the highest stress, in the bore." loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="A pump impeller coloured by stress, with a third cut away and white rings at the highest stress. Drag or use the arrow keys to turn the view."></canvas><p class="rz-t">White ring: highest stress. Yellow: above my limit</p></div>
+<div class="vs-k"><div></div><span>0</span><span>above 600 MPa</span><em>Stress in the metal at the chosen speed</em></div>
+<div class="vs-u"><span role="group" aria-label="Shape"><button type="button" data-shape="first" aria-pressed="true">First shape</button><button type="button" data-shape="now" aria-pressed="false">Shape now</button></span><span role="group" aria-label="Impeller"><button type="button" data-part="1" aria-pressed="false">First impeller</button><button type="button" data-part="2" aria-pressed="true">Second impeller</button></span><button type="button" class="btn" data-cut>Close it</button><button type="button" class="btn" data-play></button><span role="group" aria-label="View"><button type="button" data-view="closer" aria-label="Closer">+</button><button type="button" data-view="further" aria-label="Further">&minus;</button><button type="button" data-view="home">Reset view</button></span></div></div>
+<div class="vs-g"><p class="vs-n"><span><b data-mpa></b> MPa</span><span>strength over stress <b data-m></b></span></p><svg role="img" aria-label="Highest stress against speed, first shape and shape now"></svg>
+<label class="vs-i"><span>Speed</span><input type="range" data-speed><span></span></label>
+<p class="rz-k"><span><i class="o"></i>first shape</span><span><i class="b"></i>shape now</span><span><i class="ring"></i>highest stress</span></p>
+<p class="vs-w" data-say aria-live="polite"></p></div>
+</div>
+<p class="vs-w">That’s strength over stress: the second impeller went from 0.87 to 1.24, the first from 1.03 to 1.38. Above 1, the metal doesn’t stretch for good. The second has little to spare: 1.02 at 110% speed, where I ask for 1.</p>
+<p class="vs-w">Last mesh step: 2.3% change for the first impeller, 1.1% for the second, limit 5%. Not met: the rings at the inlets grow by up to 0.13 mm, more than half their gap of 0.10 mm. So the housing rings are now larger when cold, with a gap of 0.12 to 0.20 mm.</p>
+<p class="vs-w vs-must">Calculated, not tested. Spin only. Sharp corners are above the limit in both shapes and still need rounding.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">The pump runs at 59,500 rpm; 65,000 rpm is the most it needs if the cooling jacket collects a fifth less heat than my low estimate. Left out: pressure, blade bending, clamping, temperature and fatigue. Sharp corners are not in the numbers, because the parts are drawn without fillets; the picture shows them. Titanium Ti-5Al-2.5Sn, yields at 720 MPa, textbook value. The limit of 1.2 is mine, set before the first run. Finite elements: CalculiX, on the drawn shapes.</p></details></section>
+
+<section class="vs rz rz-joint off" id="rocket-joint" aria-labelledby="rz-joint-h"><h3 id="rz-joint-h">Getting the torque into the second pump wheel</h3><p class="vx-d">Hydrogen pump · 29 Dec 2026</p>
+<p class="vs-l">The second impeller takes up to 123 N m from a shaft only 30 mm thick. I had drawn three small keys for that, and checked them late: more than four times over the limit, not met. So I compared six ideas.</p>
+<div class="vs-s">
+<div><div class="vs-v"><img decoding="async" src="./assets-bb033d75cd/img/rocket/rocket_joint_still.webp" alt="The whole pump wheel seen from behind; in its hub three slots for keys, their loaded sides marked in yellow" loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="The hub of the impeller, with the sides that carry the torque in yellow. Drag or use the arrow keys to turn the view."></canvas><p class="rz-t"><span data-cap></span></p></div>
+<div class="vs-u"><span role="group" aria-label="Joint"><button type="button" data-i2="0" aria-pressed="true">Three keys</button><button type="button" data-i2="5" aria-pressed="false">24 teeth</button></span><span role="group" aria-label="Ideas"><button type="button" data-prev>Previous idea</button><button type="button" data-next>Next idea</button></span><button type="button" class="btn" data-whole></button><span role="group" aria-label="View"><button type="button" data-view="closer" aria-label="Closer">+</button><button type="button" data-view="further" aria-label="Further">&minus;</button><button type="button" data-view="home">Reset view</button></span></div>
+<p class="rz-k"><span><i class="d y"></i>sides that carry the torque</span></p></div>
+<div class="vs-g"><svg class="rz-j" role="img" aria-label="Pressure on the flanks for six ideas against the limit"></svg><p class="vs-w" data-idea aria-live="polite"></p></div>
+</div>
+<p class="vs-w">The first spline met the pressure limit and still had to go, because its tooth roots stood right where the metal is already stretched most. If I had only checked the pressure, it would have passed.</p>
+<p class="vs-w vs-must">Calculated, not tested. The pressure on the teeth is an estimate, and how they wear in running is open.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">Pressure with half the teeth or keys carrying and no help from friction, at 65,000 rpm. Limit 138 MPa: NASA SP-8101, page 50, upper value for turbopump splines. Formulas by hand; tooth roots by finite elements, CalculiX, two meshes.</p></details></section>
+
+<section class="vs rz rz-posts off" id="rocket-posts" aria-labelledby="rz-posts-h"><h3 id="rz-posts-h">60 oxygen passages were blocked</h3><p class="vx-d">Injector · 29 Dec 2026</p>
+<p class="vs-l">Five checks on the injector were met, and 60 of the 331 oxygen passages were still blocked. None of the checks had asked if the holes were open. Now one does.</p>
+<div class="vs-s">
+<div><div class="vs-v"><img decoding="async" src="./assets-bb033d75cd/img/rocket/rocket_posts_still.webp" alt="The oxygen dome cut in half above the plate with its posts; the outer ring of posts is marked because the dome’s rim blocks it" loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="The oxygen dome cut in half above the plate with its posts. Blocked posts are yellow, open ones blue. Drag or use the arrow keys to turn the view."></canvas></div>
+<div class="vs-u"><span role="group" aria-label="Dome"><button type="button" data-r="a" aria-pressed="true">First dome</button><button type="button" data-r="b" aria-pressed="false">Dome now</button></span><span role="group" aria-label="View"><button type="button" data-view="closer" aria-label="Closer">+</button><button type="button" data-view="further" aria-label="Further">&minus;</button><button type="button" data-view="home">Reset view</button></span></div>
+<p class="rz-k"><span><i class="d b"></i>open</span><span><i class="d y"></i>blocked</span><span><i class="w"></i>edge of the hollow</span></p></div>
+<div class="vs-g"><p class="vs-n"><span><b data-open></b> open</span><span><b data-shut></b> blocked</span></p><svg role="img" aria-label="Number of open posts against the radius of the dome’s hollow"></svg>
+<label class="vs-i"><span>Hollow</span><input type="range" data-x><span></span></label>
+<p class="vs-w">Oxygen gets into the engine through small tubes, called posts, fed from a dome above them. The dome’s hollow ended at a radius of 86 mm and the outer ring of posts sits at 92 mm, so the rim blocked them: not met. I widened the hollow to 93.4 mm, and now all 331 are open.</p></div>
+</div>
+<p class="vs-w">The new check sends a straight line through every passage of the finished parts. 331 oxygen posts, 331 hydrogen sleeves, 30 holes from the hydrogen ring, 100 holes of the cooling jacket: all open.</p>
+<p class="vs-w vs-must">Checked on the drawing, not on a built part. Open passages don’t mean the engine burns evenly.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">Dome and post positions: my own drawing. Number of posts: my sizing by hand. Dome shown cut in half; its rim is thinner now and carries 265 MPa by formula, 507 MPa allowed.</p></details></section>
+
+<section class="vs rz rz-dome off" id="rocket-dome" aria-labelledby="rz-dome-h"><h3 id="rz-dome-h">Where the oxygen goes first</h3><p class="vx-d">Injector · 31 Dec 2026</p>
+<p class="vs-l">I had assumed that nothing leaves the oxygen dome until it’s full. By my flow calculation, no: the jet from the pipe hits the plate, spreads, and wets 95% of the posts in the model when the dome is only 15% full.</p>
+<div class="vs-s">
+<div><div class="vs-v"><img decoding="async" src="./assets-bb033d75cd/img/rocket/rocket_dome_still.webp" alt="A cut of the oxygen dome: a jet of liquid falls from the pipe onto the plate and spreads outwards as a thin layer" loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="A cut of the oxygen dome with the liquid in blue. Drag or use the arrow keys to turn the view."></canvas><p class="rz-t">The moment when the dome is 15% full</p></div>
+<div class="vs-u"><span role="group" aria-label="View"><button type="button" data-view="closer" aria-label="Closer">+</button><button type="button" data-view="further" aria-label="Further">&minus;</button><button type="button" data-view="home">Reset view</button></span></div>
+<p class="rz-k"><span><i class="d b"></i>liquid oxygen</span><span><i class="d gas"></i>gas</span></p></div>
+<div class="vs-g"><p class="vs-n"><span>dome <b data-full></b>% full</span><span>posts wet <b data-wet></b>%</span></p><svg role="img" aria-label="Share of the posts in the model under liquid against how full the dome is, on two meshes"></svg>
+<label class="vs-i"><span>Filled</span><input type="range" data-x><span></span></label>
+<p class="rz-k"><span><i class="b"></i>fine mesh, 1 mm</span><span><i class="o"></i>coarse mesh, 2 mm</span></p></div>
+</div>
+<p class="vs-w">My mesh limit was not met: at 15% full the two meshes give 95% and 81%, and I allow 10 points between them. The steep part moves by about 1% of the dome’s volume. The runs ended with the dome 27 to 29% full, since the trapped gas has no way out.</p>
+<p class="vs-w vs-must">Calculated, not tested, without boiling. The outer 60 of 331 posts are not in the model.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">OpenFOAM, liquid and gas with a sharp surface, round about the axis; the posts are a layer with their pressure loss. The hollow ends at 86 mm here, as in my first drawing. It now ends at 93.4 mm, which the model doesn’t have. No boiling, no engine around it: it tells where the liquid goes, not how long a start takes.</p></details></section>
+
+<section class="vs rz rz-thrust off" id="rocket-thrust" aria-labelledby="rz-thrust-h"><h3 id="rz-thrust-h">Same burn, less thrust (or more)</h3><p class="vx-d">Flight · 30 Dec 2026</p>
+<p class="vs-l">My engine is designed for 120 kN of thrust. The other two are assumed, in case it settles lower or higher. I calculated the same burn to orbit for all three, and all three get there. The weaker one just burns longer.</p>
+<div class="vs-s">
+<div><div class="vs-v"><img decoding="async" src="./assets-bb033d75cd/img/rocket/rocket_thrust_still.webp" alt="Three calculated paths above the curved edge of the earth, ending on the same orbit" loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="Three calculated paths above the curved edge of the earth, ending on the same orbit. Drag or use the arrow keys to turn the view."></canvas><p class="rz-t">Heights and distances to scale</p></div>
+<div class="vs-u"><button type="button" class="btn" data-play></button><span role="group" aria-label="Thrust"><button type="button" data-kn="107" aria-pressed="false">107 kN</button><button type="button" data-kn="120" aria-pressed="true">120 kN</button><button type="button" data-kn="132" aria-pressed="false">132 kN</button></span><span role="group" aria-label="View"><button type="button" data-view="closer" aria-label="Closer">+</button><button type="button" data-view="further" aria-label="Further">&minus;</button><button type="button" data-view="home">Reset view</button></span></div></div>
+<div class="vs-g"><p class="vs-n"><span><b data-h></b> km up</span><span><b data-v></b> km/s</span></p><svg role="img" aria-label="Height against time for three thrusts"></svg>
+<label class="vs-i"><span>Time</span><input type="range" data-t><span></span></label>
+<p class="vs-w" data-end aria-live="polite"></p></div>
+</div>
+<table class="rz-b"><thead><tr><th scope="col">Thrust</th><th scope="col">Full thrust ends</th><th scope="col">Highest point</th><th scope="col">Propellant left</th></tr></thead><tbody><tr><th scope="row">107 kN, assumed</th><td>756 s</td><td>387 km</td><td><b>10.6%</b></td></tr><tr><th scope="row">120 kN, design value</th><td>661 s</td><td>368 km</td><td><b>12.3%</b></td></tr><tr><th scope="row">132 kN, assumed</th><td>596 s</td><td>356 km</td><td><b>13.0%</b></td></tr></tbody></table>
+<p class="vs-w">At least 1.5% of the propellant must be left. Even at low thrust with a slightly weaker exhaust, 9.9% is left. Steering solved again for each case.</p>
+<p class="vs-w vs-must">Calculated, not tested, with an assumed stage. None of this shows that the engine holds any of these thrusts.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">The stage is assumed. The burn starts from a published rocket flight (its user’s guide, page 2-6). The same program gets a published burn 2.7% too long, limit 5%.</p></details></section>
+
+<p class="vx-end"><a href="./rocket3d.html">Rocket engine</a></p>
+</main>
+<script type="module" src="./assets-bb033d75cd/js/rocket_checks.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/rocket_heat.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/rocket_speeds.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/rocket_steady.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/rocket_spin.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/rocket_joint.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/rocket_posts.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/rocket_dome.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/rocket_thrust.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/fold.js"></script>
+</body>
+</html>

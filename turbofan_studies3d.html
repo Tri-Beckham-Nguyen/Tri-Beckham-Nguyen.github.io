@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(()=>{const own=u=>String(u).startsWith(location.origin+'/')&&/\/assets[^/]*\//.test(u),f=window.fetch.bind(window);let on=0;
+window.fetch=async(a,o)=>{const u=a&&a.url||new URL(a,location.href).href,m=o&&o.method||a&&a.method||'GET';if(!own(u)||m!=='GET')return f(a,o);try{const r=await f(a,o);if(r.ok)return r}catch(e){if(e&&e.name==='AbortError')throw e}return f(u,{cache:'reload',signal:o&&o.signal})};
+const code=async()=>{if(on++)return false;try{const k='again '+location.pathname;if(+sessionStorage.getItem(k)>Date.now()-6e4)return false;sessionStorage.setItem(k,Date.now())}catch(e){return false}
+const L=new Set([...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href).concat(performance.getEntriesByType('resource').map(e=>e.name)).filter(u=>own(u)&&/\.(js|css)$/.test(u)));
+if(!await f(location.href,{cache:'reload'}).then(r=>r.ok,()=>false))return false;for(let i=0;i<9;i++){const g=await Promise.all([...L].map(u=>f(u,{cache:'reload'}).then(r=>r.status,()=>0)));if(!g.includes(404))break;if(i<8)await new Promise(r=>setTimeout(r,2500))}location.reload();return true};window.__again=code;
+addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t.dataset.again&&own(t.currentSrc||t.src)){t.dataset.again=1;f(t.currentSrc||t.src,{cache:'reload'}).then(r=>{if(r.ok)t.src=t.src}).catch(()=>0)}}else if(n==='SCRIPT'||n==='LINK'&&t.rel==='stylesheet'||/does not provide an export|dynamically imported module|Importing a module/.test(e.message||''))code()},true)})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbofan studies · Tri Nguyen</title>
+<meta name="description" content="Seven calculations behind my turbofan, to turn and to change: fan blade, rotors and checks. Calculated, not tested.">
+<link rel="preload" as="font" type="font/woff2" href="./assets-bb033d75cd/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets-bb033d75cd/css/hero3d.css">
+<link rel="stylesheet" href="./assets-bb033d75cd/css/project3d.css">
+<link rel="stylesheet" href="./assets-bb033d75cd/css/study.css">
+<link rel="stylesheet" href="./assets-bb033d75cd/css/v10_studies.css">
+<link rel="stylesheet" href="./assets-bb033d75cd/css/studies_fold.css">
+<link rel="stylesheet" href="./assets-bb033d75cd/css/turbofan_studies.css">
+<script type="importmap">{"imports":{"three":"./assets-bb033d75cd/vendor/three/build/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#turbofan-foot">Skip to the first study</a>
+<header class="top"><a class="who" href="./index.html">Tri Nguyen</a><nav aria-label="Primary"><a href="./projects3d.html">Projects</a><a href="./about3d.html">About</a><a href="./about3d.html#contact">Contact</a></nav></header>
+<main>
+<div class="vx-top"><p class="kicker"><a href="./turbofan3d.html">Turbofan</a></p><h1>Turbofan studies</h1><p>Seven calculations behind my turbofan, a personal design study. Calculated, not tested. If something did not meet my limit, it says so.</p>
+<nav aria-label="Studies"><a href="#turbofan-foot">By my calculation, the fan blade’s foot isn’t strong enough</a><a href="#turbofan-drum">Does the turbine drum start to ripple?</a><a href="#turbofan-shapes">Twenty blade shapes, none strong enough</a><a href="#turbofan-hollow">29 ways to hollow out a blade</a><a href="#turbofan-spinup">Five seconds to full power</a><a href="#turbofan-dampers">The shafts need dampers I couldn’t find</a><a href="#turbofan-notches">Testing my stress model on three notches</a></nav></div>
+<section class="vs-own an turbofan-s" id="turbofan-foot" aria-labelledby="turbofan-foot-h">
+<div class="an-h"><h2 id="turbofan-foot-h">By my calculation, the fan blade’s foot isn’t strong enough</h2></div>
+<p class="an-rev">Fan blade · <span class="num">Rev D</span> (released), finite element result · Dec 2026</p>
+<div class="an-grid wide"><div class="tf-say">
+<p class="tf-lead">At top speed, the whole blade pulls on its foot, and the stress peaks in the radius where the two meet. I want the yield strength to be at least <span class="num">1.5</span> times that stress.</p>
+<p class="tf-res not">Not met. The highest stress settles at <span class="num">627 MPa</span>, a factor of <span class="num">1.32</span> where I need <span class="num">1.5</span>.</p>
+<p>It needs about <span class="num">12 %</span> less stress in the foot, so the next layout starts from new blade shapes.</p>
+<p class="vs-must">Calculated, not tested. This is the pull of the spin alone, without the air load. On a simple bar with the same kind of corner, my model reads <span class="num">16 %</span> above a published formula, where I allow <span class="num">10 %</span>, and <span class="num">2 %</span> above a newer one from <span class="num">2026</span>. If the older formula is right, the foot could just meet my limit.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">Five meshes, each finer than the last. The final step moved the answer by <span class="num">1.42 %</span>. I held the foot in two different ways and use the one that gives the higher stress.</p>
+<p class="fine">Sources: stresses, my own finite element model of the drawn blade, December <span class="num">2026</span>. Yield strength <span class="num">827 MPa</span>, minimum for <span class="num">Ti-6Al-4V</span> bar to <span class="num">AMS 4928</span>; <span class="num">880 MPa</span>, a typical value. Factor of <span class="num">1.5</span>, my own requirement. Stepped bar, published formula: Pilkey, Peterson’s Stress Concentration Factors. Newer formula: Oda, Takahata, Yamashita and Noda, Journal of Japan Society for Design Engineering, <span class="num">2026</span>.</p></details>
+</div>
+<div>
+<figure class="fig" id="turbofan-fig-foot"><p class="fig-t">The stress keeps rising until the mesh is fine enough</p><p class="fig-s">Top speed, <span class="num">2,625 rpm</span>, the pull of the spin alone. Change the yield strength to move the limit.</p>
+<img decoding="async" class="turbofan-still" src="./assets-bb033d75cd/img/turbofan/turbofan_foot_still.webp" alt="Chart: the highest stress in the blade foot rises from 515 MPa to 627 MPa as the mesh gets finer and ends above the allowed 551 MPa" width="1000" height="574" loading="lazy"><div class="fig-ctl turbofan-only"></div><div class="plot"></div><div class="keys"><span data-slot="1"><i></i>Held through springs on the pressure faces</span><span data-slot="0"><i></i>Pressure faces held rigidly</span></div><p class="turbofan-read turbofan-only" aria-live="polite"></p><details class="fb" open><summary>Values as a table</summary><table><caption>Highest stress in the foot radius, MPa</caption><thead><tr><th class="l">Element size, mm</th><th>Points in the mesh</th><th>Held through springs</th><th>Held rigidly</th></tr></thead>
+<tbody><tr><td class="l">10.0</td><td>44,015</td><td>514.8</td><td>467.1</td></tr>
+<tr><td class="l">7.5</td><td>60,288</td><td>544.6</td><td>508.4</td></tr>
+<tr><td class="l">5.5</td><td>94,485</td><td>584.4</td><td>527.5</td></tr>
+<tr><td class="l">3.7</td><td>136,137</td><td>617.9</td><td>553.9</td></tr>
+<tr><td class="l">2.75</td><td>203,305</td><td>626.7</td><td>566.4</td></tr></tbody></table></details>
+<p class="fig-note">The first three sizes refine the whole foot, the last two only the radius.</p></figure>
+</div></div>
+</section>
+
+<section class="vs-own an turbofan-s" id="turbofan-drum" aria-labelledby="turbofan-drum-h">
+<div class="an-h"><h2 id="turbofan-drum-h">Does the turbine drum start to ripple?</h2></div>
+<p class="an-rev">Rotors · <span class="num">Rev D</span> turbine shape, five stages, at the next layout’s <span class="num">6,300 rpm</span>. Finite element result · 29 Dec 2026</p>
+<div class="an-grid wide"><div class="tf-say">
+<p class="tf-lead">The next layout turns this turbine more than twice as fast, and its drum is thin. If a wave ran backwards round the drum as fast as the shaft turns, it would stand still against the casing, and any fixed push there would make it grow. So every wave has to run at least <span class="num">1.15</span> times as fast as the shaft.</p>
+<p class="tf-res">Met for this shape. The slowest wave runs <span class="num">4.95</span> times as fast with the drawn <span class="num">14 mm</span> wall, and still <span class="num">3.14</span> times with <span class="num">5 mm</span>.</p>
+<p>The turbine discs hold the drum round, so thinning the wall changes little.</p>
+<p class="vs-must">Calculated, not tested. Not shown for the next layout’s own turbine: it has four stages, and I have not run it.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">I checked four shapes with known answers: a free ring, a held cylinder, a spinning ring and a free body. All are within <span class="num">0.1 %</span>. In the model, the blades count as weight only, and the metal is cold.</p>
+<p class="fine">Sources: wave speeds, my own finite element model of the drawn <span class="num">Rev D</span> turbine rotor, December <span class="num">2026</span>. Known answers: standard ring and cylinder formulas. The <span class="num">1.15</span> is my own choice.</p></details>
+</div>
+<div>
+<figure class="fig" id="turbofan-fig-drum"><p class="fig-t">Watch the wave race the shaft</p><p class="fig-s">Blue dot: the wave. Orange dot: the turning shaft. If they kept step, the ripple would grow.</p>
+<img decoding="async" class="turbofan-still" src="./assets-bb033d75cd/img/turbofan/turbofan_drum_still.webp" alt="Chart: for every wall thickness the waves run at least 3.14 times as fast as the shaft, above the limit of 1.15" width="1000" height="441" loading="lazy"><div class="fig-ctl turbofan-only"></div><div class="turbofan-two"><div class="turbofan-side"></div><div class="plot"></div></div><p class="turbofan-read turbofan-only" aria-live="polite"></p><details class="fb" open><summary>Values as a table</summary><table><caption>Wave speed over shaft speed at <span class="num">6,300 rpm</span> (at least <span class="num">1.15</span>)</caption><thead><tr><th class="l">Wall, mm</th><th>Weight, kg</th><th><span class="num">2</span> waves</th><th><span class="num">3</span></th><th><span class="num">4</span></th><th><span class="num">5</span></th><th><span class="num">6</span></th></tr></thead>
+<tbody><tr><td class="l">14</td><td>411</td><td>5.85</td><td>6.59</td><td>6.22</td><td>5.46</td><td>4.95</td></tr>
+<tr><td class="l">10</td><td>380</td><td>5.73</td><td>6.23</td><td>5.78</td><td>4.89</td><td>4.31</td></tr>
+<tr><td class="l">7</td><td>356</td><td>5.42</td><td>5.82</td><td>5.14</td><td>4.22</td><td>3.63</td></tr>
+<tr><td class="l">5</td><td>340</td><td>5.09</td><td>5.34</td><td>4.60</td><td>3.72</td><td>3.14</td></tr></tbody></table></details>
+<p class="fig-note">Slowed <span class="num">1,500</span> times. The ripple is drawn far larger than life.</p></figure>
+</div></div>
+</section>
+
+<section class="vs-own an turbofan-s" id="turbofan-shapes" aria-labelledby="turbofan-shapes-h">
+<div class="an-h"><h2 id="turbofan-shapes-h">Twenty blade shapes, none strong enough</h2></div>
+<p class="an-rev">Fan blade · Next layout, never drawn: a <span class="num">2.64 m</span> geared fan, not the <span class="num">Rev D</span> fan. Finite element results · 29 Dec 2026</p>
+<div class="an-grid wide"><div class="tf-say">
+<p class="tf-lead">I wanted a larger, slower fan, so I looked for a titanium blade, solid or hollow, that can take it. The stress may reach <span class="num">551 MPa</span>, and the second and third vibrations have to stay <span class="num">10 %</span> away from three pushes per turn.</p>
+<p class="tf-res not">Not met. Of <span class="num">20</span> shapes, two stay clear of the pushes as calculated, and none is under the stress limit. The closest of the clear ones, blade C, reaches <span class="num">582 MPa</span>.</p>
+<p>A thicker foot lowers the stress, but it also moves the second vibration up towards the pushes. A hollow blade is lighter, but it twists more easily, so the third one drops. Blade C leans against the push of the air, and when the air load goes, the lean bends it the other way.</p>
+<p>None of these shapes gets there, so the next thing to try is another material, a carbon fibre blade. Nothing is known yet about its strength or how it takes a bird strike.</p>
+<p class="vs-must">Calculated, not tested. Blade C still changes between two meshes, so it’s probably worse than shown. My model also reads the second vibration about <span class="num">5 %</span> low; add that back, and blade C is no longer clear either.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">The highest stress in blade C, just above the foot, was <span class="num">572 MPa</span> on the first mesh and <span class="num">582 MPa</span> on the finer one. Carried on to a still finer mesh, it comes to about <span class="num">600 MPa</span>. The foot radius moved by <span class="num">6.3 %</span> between the two meshes, and I allow <span class="num">5 %</span>. On the drawn blade at rest, this model gives <span class="num">108.4 Hz</span> for the second vibration, and <a href="./turbofan3d.html#campbell">the study of the drawn blade</a> gives <span class="num">114.1 Hz</span>.</p>
+<p class="fine">Sources: stresses and vibrations, my own finite element models, December <span class="num">2026</span>, from my own blade sections. Yield strength <span class="num">827 MPa</span>, minimum for <span class="num">Ti-6Al-4V</span> bar to <span class="num">AMS 4928</span>, divided by <span class="num">1.5</span>. The <span class="num">1.5</span>, the <span class="num">10 %</span>, the <span class="num">5 %</span> between meshes and the allowance of <span class="num">1.4</span> are my own choices.</p></details>
+</div>
+<div>
+<figure class="fig" id="turbofan-fig-shapes"><p class="fig-t">Stress and vibration of every shape tried</p><p class="fig-s">Pick a shape in the list or in the chart.</p>
+<ul class="turbofan-rows turbofan-only"></ul><p class="turbofan-lim turbofan-only">Stress limit, <span class="num">551 MPa</span>. Blue: clear of the pushes. Grey: too close.</p><div class="plot"></div><p class="turbofan-read turbofan-only" aria-live="polite"></p><details class="fb" open><summary>Values as a table</summary><table><caption><span class="num">20</span> blade shapes for the <span class="num">2.64 m</span> fan</caption><thead><tr><th class="l">Shape</th><th>Highest stress, MPa (at most <span class="num">551</span>)</th><th>Second vibration, Hz (at most <span class="num">110.0</span>)</th><th>Third, Hz (at least <span class="num">141.2</span>)</th><th>Clear of the pushes</th></tr></thead>
+<tbody><tr><td class="l">As first designed</td><td>1,150</td><td>96.7</td><td>130.0</td><td>no</td></tr>
+<tr><td class="l">Thinner tip</td><td>1,067</td><td>100.0</td><td>134.0</td><td>no</td></tr>
+<tr><td class="l">Outer half tapered</td><td>1,009</td><td>101.0</td><td>133.0</td><td>no</td></tr>
+<tr><td class="l">Hollow. <span class="num">60 %</span> of the thickness taken out.</td><td>712</td><td>101.8</td><td>123.3</td><td>no</td></tr>
+<tr><td class="l">Hub <span class="num">7 %</span> thick. Thickness over width.</td><td>868</td><td>102.4</td><td>133.3</td><td>no</td></tr>
+<tr><td class="l">Hub <span class="num">8.8 %</span> thick</td><td>659</td><td>109.3</td><td>137.2</td><td>no</td></tr>
+<tr><td class="l">Narrower, hub <span class="num">7 %</span>. Width <span class="num">20 %</span> smaller in the outer half.</td><td>781</td><td>105.0</td><td>133.8</td><td>no</td></tr>
+<tr><td class="l">Hollow and narrower. Two meshes differ by <span class="num">17 %</span> at the hub, so not settled.</td><td>601</td><td>112.4</td><td>125.8</td><td>no</td></tr>
+<tr><td class="l">Hub <span class="num">8.8 %</span>, middle <span class="num">4.6 %</span></td><td>668</td><td>111.0</td><td>143.6</td><td>no</td></tr>
+<tr><td class="l">The same, tip leaned <span class="num">15 mm</span>. One way.</td><td>861</td><td>110.6</td><td>143.7</td><td>no</td></tr>
+<tr><td class="l">The same, leaned the other way. By <span class="num">15 mm</span>.</td><td>945</td><td>111.3</td><td>143.5</td><td>no</td></tr>
+<tr><td class="l">The same, tip swept <span class="num">15 mm</span> back</td><td>927</td><td>111.0</td><td>144.1</td><td>no</td></tr>
+<tr><td class="l">The same, swept <span class="num">15 mm</span> forward</td><td>682</td><td>110.9</td><td>143.1</td><td>no</td></tr>
+<tr><td class="l">Blade B. Hub <span class="num">8.8 %</span>, middle <span class="num">4.6 %</span>, swept <span class="num">8 mm</span> forward, real <span class="num">11 mm</span> radius in the mesh.</td><td>574</td><td>110.6</td><td>143.4</td><td>no</td></tr>
+<tr><td class="l">B, thick hub ends lower. At <span class="num">30 %</span> of the height.</td><td>607</td><td>108.0</td><td>139.0</td><td>no</td></tr>
+<tr><td class="l">B, thick hub lower, middle <span class="num">5 %</span></td><td>622</td><td>109.2</td><td>144.6</td><td>yes</td></tr>
+<tr><td class="l">B, thicker tip. By <span class="num">30 %</span>.</td><td>647</td><td>108.0</td><td>140.0</td><td>no</td></tr>
+<tr><td class="l">B, outer half tapered</td><td>563</td><td>116.4</td><td>146.4</td><td>no</td></tr>
+<tr><td class="l">B, hub <span class="num">10 %</span> to <span class="num">20 %</span> of the height. Middle <span class="num">5 %</span>.</td><td>628</td><td>110.6</td><td>143.8</td><td>no</td></tr>
+<tr><td class="l">Blade C. Thick hub lower, middle <span class="num">5 %</span>, swept <span class="num">12 mm</span> forward, leaned <span class="num">4 mm</span>, real <span class="num">11 mm</span> radius.</td><td>582</td><td>108.7</td><td>144.5</td><td>yes</td></tr></tbody></table></details>
+<p class="fig-note">Top speed <span class="num">2,568 rpm</span>, with and without take-off air load, the higher of the two. Shapes solved without a foot radius carry <span class="num">1.4</span> on the foot stress to allow for it. Blades B and C have a real <span class="num">11 mm</span> radius in the mesh. Second vibration at <span class="num">2,445 rpm</span>, third at <span class="num">2,568 rpm</span>.</p></figure>
+<figure class="fig turbofan-blade" id="turbofan-fig-blade"><p class="fig-t">Blade C: turn it, load it, shake it</p><p class="fig-s">The closest of the shapes that stay clear of the pushes. Drag to turn. Point at it or tap it to read a stress.</p>
+<div class="fig-ctl turbofan-only"></div><div class="view"><img decoding="async" class="turbofan-back" src="./assets-bb033d75cd/img/turbofan/turbofan_shapes_still.webp" alt="Blade C coloured by stress at 2,568 rpm. A patch just above the foot is over the 551 MPa allowed" width="1000" height="687" loading="lazy"><canvas aria-label="Blade C coloured by stress. Drag or use the arrow keys to turn it."></canvas><p class="view-msg"></p></div><details class="fb" open><summary>Values as a table</summary><table><caption>Blade C at <span class="num">2,568 rpm</span>, highest stress in MPa (at most <span class="num">551</span>)</caption><thead><tr><th class="l">Place</th><th>Spin alone</th><th>With take-off air load</th></tr></thead>
+<tbody><tr><td class="l">Just above the foot</td><td>582.3</td><td>538.1</td></tr>
+<tr><td class="l">Foot radius</td><td>551.5</td><td>514.1</td></tr>
+<tr><td class="l">Middle of the blade</td><td>577.4</td><td>492.4</td></tr></tbody></table></details>
+<p class="fig-note">The lowest <span class="num">10 mm</span> is left out of the picture. It holds the foot radius, given in the table, and the sharp corners at its two ends, where a model without a radius gives no usable stress.</p></figure>
+</div></div>
+</section>
+
+<section class="vs-own an turbofan-s" id="turbofan-hollow" aria-labelledby="turbofan-hollow-h">
+<div class="an-h"><h2 id="turbofan-hollow-h"><span class="num">29</span> ways to hollow out a blade</h2></div>
+<p class="an-rev">Fan blade · Next layout, never drawn: the <span class="num">2.64 m</span> fan. Energy method on solved vibrations · 29 Dec 2026</p>
+<div class="an-grid wide"><div class="tf-say">
+<p class="tf-lead">A hollow blade is lighter, so I tried to use that to move its vibrations clear of three pushes per turn. The second has to be at most <span class="num">110.0 Hz</span>, the third at least <span class="num">141.2 Hz</span>.</p>
+<p class="tf-res not">Not met. None of the <span class="num">29</span> cores does it. The lowest second vibration is <span class="num">110.8 Hz</span>, and there the third is at most <span class="num">141.0 Hz</span>.</p>
+<p>A core that reaches the tip takes weight from where the blade moves most, so the second vibration goes up. A core kept low hardly changes it.</p>
+<p>The next thing to try is another outer shape. All <span class="num">29</span> cores sit in blade B from my study of <span class="num">20</span> shapes.</p>
+<p class="vs-must">Calculated, not tested. The third vibration is only an upper bound, so it can be lower than shown.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">I compared the method with a hollow blade solved in full. The second vibration agreed within <span class="num">1.5 %</span>. The third came out <span class="num">13 %</span> too high, which is why I only use it as an upper bound.</p>
+<p class="fine">Sources: vibrations, my own energy sums on my own solved model of blade B, December <span class="num">2026</span>. The <span class="num">10 %</span> distance behind both limits is my own choice.</p></details>
+</div>
+<div>
+<figure class="fig" id="turbofan-fig-hollow"><p class="fig-t"><span class="num">29</span> cores, one at a time</p><p class="fig-s">Move the slider, or pick a point.</p>
+<img decoding="async" class="turbofan-still" src="./assets-bb033d75cd/img/turbofan/turbofan_hollow_still.webp" alt="Chart: 29 hollow blades by second and third vibration. None lies in the window that is clear" width="1000" height="475" loading="lazy"><div class="fig-ctl turbofan-only"><label class="turbofan-wide"><span>Core</span><input type="range" min="0" max="28" step="1" value="0"></label></div><div class="turbofan-two"><div class="turbofan-side"></div><div class="plot"></div></div><p class="turbofan-read turbofan-only" aria-live="polite"></p><details class="fb" open><summary>Values as a table</summary><table><caption><span class="num">29</span> hollow cores in blade B</caption><thead><tr><th class="l">Hollow part, % of the height</th><th>Taken out, % of the thickness</th><th>% of the width</th><th>Second vibration, Hz (at most <span class="num">110.0</span>)</th><th>Third, Hz, at most (at least <span class="num">141.2</span>)</th></tr></thead>
+<tbody><tr><td class="l">20-50</td><td>60</td><td>15-85</td><td>110.8</td><td>141.0</td></tr>
+<tr><td class="l">20-50</td><td>45</td><td>15-85</td><td>111.0</td><td>141.6</td></tr>
+<tr><td class="l">37-50</td><td>60</td><td>15-85</td><td>111.1</td><td>142.8</td></tr>
+<tr><td class="l">37-50</td><td>45</td><td>15-85</td><td>111.1</td><td>143.0</td></tr>
+<tr><td class="l">55-65</td><td>45</td><td>15-85</td><td>111.3</td><td>144.6</td></tr>
+<tr><td class="l">55-65</td><td>60</td><td>15-85</td><td>111.4</td><td>144.6</td></tr>
+<tr><td class="l">20-65</td><td>60</td><td>15-85</td><td>112.0</td><td>142.2</td></tr>
+<tr><td class="l">37-65</td><td>45</td><td>15-85</td><td>112.2</td><td>144.3</td></tr>
+<tr><td class="l">20-65</td><td>45</td><td>15-85</td><td>112.2</td><td>142.8</td></tr>
+<tr><td class="l">37-65</td><td>60</td><td>15-85</td><td>112.2</td><td>144.0</td></tr>
+<tr><td class="l">0-94</td><td>60 > 0</td><td>15-85</td><td>112.8</td><td>143.9</td></tr>
+<tr><td class="l">55-80</td><td>45</td><td>15-85</td><td>113.3</td><td>147.5</td></tr>
+<tr><td class="l">55-80</td><td>60</td><td>15-85</td><td>113.6</td><td>147.9</td></tr>
+<tr><td class="l">37-80</td><td>45</td><td>15-85</td><td>114.4</td><td>147.0</td></tr>
+<tr><td class="l">20-80</td><td>45</td><td>15-85</td><td>114.5</td><td>145.5</td></tr>
+<tr><td class="l">37-80</td><td>60</td><td>15-85</td><td>114.7</td><td>147.1</td></tr>
+<tr><td class="l">20-80</td><td>60</td><td>15-85</td><td>114.8</td><td>145.1</td></tr>
+<tr><td class="l">20-94</td><td>60</td><td>15-50</td><td>115.3</td><td>147.0</td></tr>
+<tr><td class="l">20-94</td><td>60</td><td>50-85</td><td>115.4</td><td>148.2</td></tr>
+<tr><td class="l">20-94</td><td>60</td><td>30-70</td><td>116.5</td><td>141.7</td></tr>
+<tr><td class="l">55-94</td><td>45</td><td>15-85</td><td>118.3</td><td>151.8</td></tr>
+<tr><td class="l">37-94</td><td>45</td><td>15-85</td><td>119.7</td><td>151.1</td></tr>
+<tr><td class="l">20-45, 65-94</td><td>60, 60</td><td>15-85</td><td>119.8</td><td>150.2</td></tr>
+<tr><td class="l">0-94</td><td>0 > 60</td><td>15-85</td><td>119.9</td><td>152.8</td></tr>
+<tr><td class="l">20-94</td><td>45</td><td>15-85</td><td>120.0</td><td>149.4</td></tr>
+<tr><td class="l">55-94</td><td>60</td><td>15-85</td><td>120.3</td><td>154.2</td></tr>
+<tr><td class="l">20-45, 45-65, 65-94</td><td>60, 30, 60</td><td>15-85</td><td>121.5</td><td>151.2</td></tr>
+<tr><td class="l">37-94</td><td>60</td><td>15-85</td><td>121.8</td><td>153.0</td></tr>
+<tr><td class="l">20-94</td><td>60</td><td>15-85</td><td>122.2</td><td>150.8</td></tr></tbody></table></details>
+<p class="fig-note">The walls keep at least <span class="num">2 mm</span>. Second vibration at <span class="num">2,445 rpm</span>, third at <span class="num">2,568 rpm</span>. In the table the height runs from <span class="num">0</span> at the foot to <span class="num">100</span> at the tip.</p></figure>
+</div></div>
+</section>
+
+<section class="vs-own an turbofan-s" id="turbofan-spinup" aria-labelledby="turbofan-spinup-h">
+<div class="an-h"><h2 id="turbofan-spinup-h">Five seconds to full power</h2></div>
+<p class="an-rev">Rotors · Next layout, never drawn, with <span class="num">Rev D</span> rotor weights. Step by step model of both shafts · 29 Dec 2026</p>
+<div class="an-grid wide"><div class="tf-say">
+<p class="tf-lead">An airliner engine has to get from <span class="num">15 %</span> to <span class="num">95 %</span> of its take-off thrust in <span class="num">5 s</span>. That’s the US rule for airliner engines, not my own limit. So I calculated how long the next layout takes.</p>
+<p class="tf-res not">Not met: <span class="num">7.4 s</span> with the drawn engine’s rotor weights. With the layout’s own turbine, weighed by hand, <span class="num">7.2 to 7.3 s</span>.</p>
+<p>The large fan and its shaft store a lot of energy, and the burner can only add heat until the compressor is pushed too hard.</p>
+<p>Letting air out behind the compressor gave nothing. Closing its vanes gave <span class="num">0.4 s</span> at most. More burner heat gets it to <span class="num">6.8 s</span>, but that pushes the compressor past the highest point it was tested at.</p>
+<p>It needs a lighter fan blade, such as carbon fibre, and rotors drawn for this layout.</p>
+<p class="vs-must">Calculated, not tested. Heat soaked up by the metal is left out, so a real engine would be slower.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">On a geared engine model published by NASA, my method gives <span class="num">3.56 s</span>, and NASA’s own run gives <span class="num">3.58 s</span>. That’s a model too, not a measured engine.</p>
+<p class="fine">Sources: times, my own shaft model, December <span class="num">2026</span>, from rotor weights of the drawn engine and a hand weight for the next layout’s booster and fan. Rule: <span class="num">14 CFR 33.73(b)</span>. NASA engine: <span class="num">AGTF30</span>, Chapman and Litt, <span class="num">NASA/TM-2017-219569</span>, and its published model files. Compressor limit: tests of GE’s Energy Efficient Engine compressor, <span class="num">NASA CR-168245</span>, <span class="num">1983</span>.</p></details>
+</div>
+<div>
+<figure class="fig" id="turbofan-fig-spin"><p class="fig-t">The spin-up, in real time</p><p class="fig-s">The bars show the time that passes, not how the thrust rises.</p>
+<div class="fig-ctl turbofan-only"><button type="button" class="btn" data-play>Run</button><label class="turbofan-wide"><span class="turbofan-clock"></span><input type="range" min="0" max="8" step="0.05" value="8" aria-label="Time since the lever moved"></label></div><ul class="turbofan-rows turbofan-race turbofan-only"></ul><p class="turbofan-lim turbofan-only">The rule, <span class="num">5 s</span></p><details class="fb" open><summary>Values as a table</summary><table><caption>Time to <span class="num">95 %</span> of take-off thrust</caption><thead><tr><th class="l">Case</th><th>Seconds</th><th>Compressor push, times normal (at most <span class="num">1.04</span>)</th></tr></thead>
+<tbody><tr><td class="l">The next layout, as weighed</td><td>7.36</td><td>1.037</td></tr>
+<tr><td class="l">with a lighter high-pressure rotor, not shown to hold</td><td>6.96</td><td>1.040</td></tr>
+<tr><td class="l">with more burner heat, over the compressor limit, so not allowed</td><td>6.79</td><td>1.044</td></tr>
+<tr><td class="l">NASA engine model, my method</td><td>3.56</td><td>1.031</td></tr>
+<tr><td class="l">NASA engine model, NASA’s own run</td><td>3.58</td><td>not compared</td></tr></tbody></table></details></figure>
+<figure class="fig" id="turbofan-fig-load"><p class="fig-t">More heat is faster, until the compressor says no</p><p class="fig-s">Only the green corner meets both limits. The next layout never enters it.</p>
+<img decoding="async" class="turbofan-still" src="./assets-bb033d75cd/img/turbofan/turbofan_spinup_still.webp" alt="Chart: the next layout needs about seven seconds, over the 5 s rule. The NASA engine model gets under it" width="1000" height="574" loading="lazy"><div class="plot"></div><div class="keys"><span data-slot="1"><i></i>The next layout</span><span data-slot="0"><i></i>NASA engine model, more heat to the right</span></div><details class="fb" open><summary>Values as a table</summary><table><caption>The same two models with more burner heat</caption><thead><tr><th class="l">Case</th><th>Extra heat, K</th><th>Compressor push</th><th>Seconds</th></tr></thead>
+<tbody><tr><td class="l">NASA engine model</td><td>100</td><td>1.017</td><td>6.78</td></tr>
+<tr><td class="l">NASA engine model</td><td>200</td><td>1.031</td><td>3.56</td></tr>
+<tr><td class="l">NASA engine model</td><td>300</td><td>1.044</td><td>2.58</td></tr>
+<tr><td class="l">NASA engine model</td><td>400</td><td>1.055</td><td>2.16</td></tr>
+<tr><td class="l">NASA engine model</td><td>500</td><td>1.066</td><td>1.94</td></tr>
+<tr><td class="l">NASA engine model</td><td>700</td><td>1.069</td><td>1.78</td></tr>
+<tr><td class="l">The next layout</td><td>200</td><td>1.037</td><td>7.36</td></tr>
+<tr><td class="l">The next layout</td><td>240</td><td>1.044</td><td>6.79</td></tr>
+<tr><td class="l">The same, lighter high-pressure rotor</td><td>200</td><td>1.040</td><td>6.96</td></tr></tbody></table></details>
+<p class="fig-note">The burner never goes above its take-off temperature. The NASA case starts at <span class="num">13.8 %</span> thrust, not <span class="num">15 %</span>.</p></figure>
+</div></div>
+</section>
+
+<section class="vs-own an turbofan-s" id="turbofan-dampers" aria-labelledby="turbofan-dampers-h">
+<div class="an-h"><h2 id="turbofan-dampers-h">The shafts need dampers I couldn’t find</h2></div>
+<p class="an-rev">Rotors · Next layout, never drawn. Beam model of both shafts · 29 Dec 2026</p>
+<div class="an-grid wide"><div class="tf-say">
+<p class="tf-lead">On the way to full speed, both shafts run through critical speeds, where any shaking gets magnified. I allow <span class="num">2.5 times</span> at most, and oil film dampers have to keep it there.</p>
+<p class="tf-res not">Not shown. With the one published damper value I found, two of four rotor weights go over the limit. All four stay under it only with the stronger dampers I asked for.</p>
+<p>It would take a measured damper about ten times stronger than the one on the test rig, room for it in the engine, and oil that stays at its temperature.</p>
+<p class="vs-must">Calculated, not tested. The runs carry an earlier fan weight, not the final fan’s.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">Against a published rotor with known critical speeds, <span class="num">23</span> of <span class="num">24</span> came out within <span class="num">1 %</span>, and one is <span class="num">1.14 %</span> low. Against <span class="num">44</span> damped cases with exact answers, all are within <span class="num">0.61 %</span>.</p>
+<p class="fine">Sources: magnification, my own beam model, December <span class="num">2026</span>; the damper strengths asked for are my own search. Published damper: the damping Pratt &amp; Whitney calculated a large engine would need, <span class="num">NASA CR-165503</span>, <span class="num">1981</span>. Measured damper: Texas A&amp;M Turbomachinery Laboratory, report <span class="num">TRC-SFD-01-17</span>, <span class="num">2017</span>. Known rotor: Nelson and McVaugh, <span class="num">1976</span>, as reprinted in Ansys test case <span class="num">VM247</span>. Limit: common practice after <span class="num">API 684</span>.</p></details>
+</div>
+<div>
+<figure class="fig" id="turbofan-fig-damp"><p class="fig-t">Weaker dampers, larger shaking</p><p class="fig-s">Largest magnification at any critical speed in the running range, for four sets of rotor weights.</p>
+<img decoding="async" class="turbofan-still" src="./assets-bb033d75cd/img/turbofan/turbofan_dampers_still.webp" alt="Chart: with the published damper strength two of four cases go over the limit of 2.5" width="1000" height="826" loading="lazy"><div class="fig-ctl turbofan-only"></div><ul class="turbofan-rows turbofan-only"></ul><p class="turbofan-lim turbofan-only">Limit, <span class="num">2.5 times</span></p><p class="turbofan-read turbofan-only" aria-live="polite"></p><div class="turbofan-only turbofan-more"><p class="fig-t">How strong is that damper?</p><p class="fig-s">Damping, kN s/m</p><ul class="turbofan-rows turbofan-str"></ul></div><details class="fb" open><summary>Values as a table</summary><table><caption>Largest magnification (at most <span class="num">2.5</span>)</caption><thead><tr><th class="l">Rotor weights</th><th>Dampers as asked for</th><th>Six tenths of that</th><th>At most <span class="num">53 kN s/m</span></th></tr></thead>
+<tbody><tr><td class="l">Lightest</td><td>1.76</td><td>1.91</td><td>2.30</td></tr>
+<tr><td class="l">Middle</td><td>1.50</td><td>1.92</td><td>2.45</td></tr>
+<tr><td class="l"><span class="num">Rev D</span> parts</td><td>1.35</td><td>1.93</td><td>2.57</td></tr>
+<tr><td class="l">Heaviest</td><td>1.37</td><td>2.14</td><td>2.71</td></tr></tbody></table></details>
+<p class="fig-note">The runs carry an earlier fan weight, not the final fan’s.</p></figure>
+</div></div>
+</section>
+
+<section class="vs-own an turbofan-s" id="turbofan-notches" aria-labelledby="turbofan-notches-h">
+<div class="an-h"><h2 id="turbofan-notches-h">Testing my stress model on three notches</h2></div>
+<p class="an-rev">Checks · Check of the method used on the turbine rotor. No engine part · 29 Dec 2026</p>
+<div class="an-grid wide"><div class="tf-say">
+<p class="tf-lead">Stress peaks sit in small corners, so I wanted to know if my model finds them. I gave it three notches with a known answer and allowed <span class="num">10 %</span>.</p>
+<p class="tf-res not">Two of three. The round hollow and the deep groove end within <span class="num">0.1 %</span> of the exact answer. The stepped bar does not meet the limit: <span class="num">14 %</span> above a published formula.</p>
+<p>The stepped bar has no exact answer, only a formula fitted to data. The model’s own value stops moving as the mesh gets finer. A newer formula, from <span class="num">2026</span>, is within <span class="num">3 %</span> of both my models, but I set my limit against the older one, so it stays a miss. The foot of the fan blade rests on that kind of corner too. Its model reads <span class="num">16 %</span> above the same formula, where I allow <span class="num">10 %</span>, so that’s a miss as well. The blade shapes use the same solver with a different mesh.</p>
+<p class="vs-must">Calculated, not tested. This checks my method, not an engine part.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">I worked out the two exact answers again from the equations and tested them, instead of copying them. The newer formula puts the older one <span class="num">12 %</span> too low for this bar.</p>
+<p class="fine">Sources: peak values, my own finite element model, December <span class="num">2026</span>. Exact answers: my own derivation in the form of Papkovich and Neuber. Stepped bar: fit from Pilkey, Peterson’s Stress Concentration Factors, <span class="num">2005</span>, as printed by amesweb.info. Newer formula: Oda, Takahata, Yamashita and Noda, Journal of Japan Society for Design Engineering, <span class="num">2026</span>.</p></details>
+</div>
+<div>
+<figure class="fig" id="turbofan-fig-notch"><p class="fig-t">Finer mesh, closer answer</p><p class="fig-s">How far each notch is from its known answer.</p>
+<img decoding="async" class="turbofan-still" src="./assets-bb033d75cd/img/turbofan/turbofan_notches_still.webp" alt="Chart: two notches end within 0.1 % of the exact answer, the stepped bar stays 14 % above its formula" width="1000" height="548" loading="lazy"><div class="plot"></div><div class="keys"><span data-slot="1"><i></i>Round hollow</span><span data-slot="3"><i></i>Deep groove</span><span data-slot="2"><i></i>Stepped bar</span></div><div class="turbofan-sk"><div><svg viewBox="0 0 120 84" aria-hidden="true"><path class="turbofan-metal" fill-rule="evenodd" d="M4 8H116V76H4ZM60 32a10 10 0 1 0 .1 0Z"/></svg>Round hollow in a large body</div><div><svg viewBox="0 0 120 84" aria-hidden="true"><path class="turbofan-metal" d="M4 8H46Q60 44 74 8H116V76H74Q60 40 46 76H4Z"/></svg>Deep groove in a bar</div><div><svg viewBox="0 0 120 84" aria-hidden="true"><path class="turbofan-metal" d="M4 8H56V18Q56 24 62 24H116V60H62Q56 60 56 66V76H4Z"/></svg>Bar with a step</div></div><details class="fb" open><summary>Values as a table</summary><table><caption>Peak stress over mean stress, and the difference from the known answer</caption><thead><tr><th class="l">Elements across the radius</th><th>Round hollow (<span class="num">2.045</span>)</th><th>Deep groove (<span class="num">2.068</span>)</th><th>Stepped bar (<span class="num">1.860</span>)</th></tr></thead>
+<tbody><tr><td class="l">3</td><td>2.029, -0.81 %</td><td>2.024, -2.11 %</td><td>2.048, +10.10 %</td></tr>
+<tr><td class="l">6</td><td>2.045, -0.02 %</td><td>2.061, -0.35 %</td><td>2.121, +14.02 %</td></tr>
+<tr><td class="l">12</td><td>2.047, +0.09 %</td><td>2.069, +0.04 %</td><td>2.120, +13.96 %</td></tr></tbody></table></details></figure>
+</div></div>
+</section>
+
+<p class="vx-end"><a href="./turbofan3d.html">Turbofan</a></p>
+</main>
+<script type="module" src="./assets-bb033d75cd/js/turbofan_foot.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/turbofan_drum.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/turbofan_shapes.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/turbofan_hollow.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/turbofan_spinup.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/turbofan_dampers.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/turbofan_notches.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/fold.js"></script>
+</body>
+</html>

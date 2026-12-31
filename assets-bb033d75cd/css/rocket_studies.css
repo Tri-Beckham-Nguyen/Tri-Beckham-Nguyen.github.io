@@ -1,0 +1,15 @@
+/* what the rocket studies need beyond study.css and v10_studies.css; same colours and type */
+.rz svg .rz-l { fill: none; stroke: #7d8894; stroke-width: 2; stroke-linejoin: round; } .rz svg .rz-l.on { stroke-width: 3; } .rz svg .rz-l.dim { opacity: 0.4; } .rz svg .rz-l.dash { stroke-dasharray: 5 4; stroke-width: 1.6; }
+.rz svg .lim { stroke: var(--lit); stroke-width: 1.5; stroke-dasharray: 6 4; } .rz svg text.lim-t { fill: var(--lit); font-weight: 600; } .rz svg .ref { stroke: #8b939d; stroke-dasharray: 2 4; } .rz svg text.ref-t { fill: #aeb6bf; }
+.rz svg text.tl { paint-order: stroke; stroke: #0b0d10; stroke-width: 5px; } .rz svg text.v { fill: var(--ink); font-weight: 650; font-size: 13.5px; } .rz svg .rg { stroke: #d5dade; stroke-width: 1.3; }
+.rz-k { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 8px 0 0; font-size: 0.88rem; color: var(--ink-2); } .rz-k span { display: inline-flex; align-items: center; gap: 8px; } .rz-k i { width: 20px; height: 3px; background: currentColor; } .rz-k i.d { width: 10px; height: 10px; border-radius: 50%; } .rz-k i.t { height: 0; background: none; border-top: 2px dashed var(--lit); }
+.rz .vs-n b.no { color: var(--lit); } .rz-t { position: absolute; left: 12px; bottom: 10px; margin: 0; font-size: 0.86rem; color: var(--ink-2); max-width: 80%; pointer-events: none; }
+.rz-b { width: 100%; border-collapse: collapse; margin: 12px 0 0; font-size: 0.92rem; font-variant-numeric: tabular-nums; } .rz-b th { font-weight: 500; text-align: left; color: var(--mute); } .rz-b :is(th, td) { padding: 6px 8px 6px 0; border-top: 1px solid var(--rule); vertical-align: top; } .rz-b :is(th, td):not(:first-child) { text-align: right; } .rz-b td { color: var(--ink-2); } .rz-b b { font-weight: 650; color: var(--ink); }
+.vs.rz.off .rz-k { display: none; }
+.rz-w .rz-d h4 { font-weight: 650; font-size: 1.25rem; line-height: 1.25; margin: 24px 0 10px; color: var(--ink); } .rz .row, .rz .pick { cursor: pointer; } .rz-w .vs-g svg { cursor: default; } .vs-g svg.rz-j { height: 322px; cursor: default; }
+@media (max-width: 860px) { .rz-b { font-size: 0.86rem; } .rz-b thead th { font-size: 0.78rem; line-height: 1.2; } .rz-w .rz-d h4 { margin-top: 8px; } }
+.rz-b td { white-space: nowrap; }
+/* colours of the keys */
+.rz-k .b { color: #4d9bf0; } .rz-k .o { color: #e8793a; } .rz-k .w { color: #eef0ee; } .rz-k .y { color: #ffcf87; } .rz-k i.z { height: 9px; } .rz-k .free { color: #5a4d38; } .rz-k .gas { color: #161a20; outline: 1px solid #7d8894; } .rz-k i.ring { width: 13px; height: 13px; border-radius: 50%; background: none; border: 2px solid #fff; }
+/* picture, buttons and chart in one view on a wide screen */
+@media (min-width: 861px) { .rz .vs-v { height: clamp(300px, min(34vw, 100svh - 520px), 460px); } .rz .vs-g svg { height: clamp(240px, 100svh - 610px, 330px); } .rz .vs-g svg.rz-j { height: 322px; } }

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(()=>{const own=u=>String(u).startsWith(location.origin+'/')&&/\/assets[^/]*\//.test(u),f=window.fetch.bind(window);let on=0;
+window.fetch=async(a,o)=>{const u=a&&a.url||new URL(a,location.href).href,m=o&&o.method||a&&a.method||'GET';if(!own(u)||m!=='GET')return f(a,o);try{const r=await f(a,o);if(r.ok)return r}catch(e){if(e&&e.name==='AbortError')throw e}return f(u,{cache:'reload',signal:o&&o.signal})};
+const code=async()=>{if(on++)return false;try{const k='again '+location.pathname;if(+sessionStorage.getItem(k)>Date.now()-6e4)return false;sessionStorage.setItem(k,Date.now())}catch(e){return false}
+const L=new Set([...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href).concat(performance.getEntriesByType('resource').map(e=>e.name)).filter(u=>own(u)&&/\.(js|css)$/.test(u)));
+if(!await f(location.href,{cache:'reload'}).then(r=>r.ok,()=>false))return false;for(let i=0;i<9;i++){const g=await Promise.all([...L].map(u=>f(u,{cache:'reload'}).then(r=>r.status,()=>0)));if(!g.includes(404))break;if(i<8)await new Promise(r=>setTimeout(r,2500))}location.reload();return true};window.__again=code;
+addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t.dataset.again&&own(t.currentSrc||t.src)){t.dataset.again=1;f(t.currentSrc||t.src,{cache:'reload'}).then(r=>{if(r.ok)t.src=t.src}).catch(()=>0)}}else if(n==='SCRIPT'||n==='LINK'&&t.rel==='stylesheet'||/does not provide an export|dynamically imported module|Importing a module/.test(e.message||''))code()},true)})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electric drive studies · Tri Nguyen</title>
+<meta name="description" content="Seven calculations behind my electric drive unit, to turn and to change: motor, rotor, cooling and gears. Calculated, not tested.">
+<link rel="preload" as="font" type="font/woff2" href="./assets-bb033d75cd/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets-bb033d75cd/css/hero3d.css">
+<link rel="stylesheet" href="./assets-bb033d75cd/css/project3d.css">
+<link rel="stylesheet" href="./assets-bb033d75cd/css/study.css">
+<link rel="stylesheet" href="./assets-bb033d75cd/css/v10_studies.css">
+<link rel="stylesheet" href="./assets-bb033d75cd/css/studies_fold.css">
+<link rel="stylesheet" href="./assets-bb033d75cd/css/electric_studies.css">
+<script type="importmap">{"imports":{"three":"./assets-bb033d75cd/vendor/three/build/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#electric-prius">Skip to the first study</a>
+<header class="top"><a class="who" href="./index.html">Tri Nguyen</a><nav aria-label="Primary"><a href="./projects3d.html">Projects</a><a href="./about3d.html">About</a><a href="./about3d.html#contact">Contact</a></nav></header>
+<main>
+<div class="vx-top"><p class="kicker"><a href="./electric3d.html">Electric drive unit</a></p><h1>Electric drive studies</h1><p>Seven calculations behind my electric drive unit, a personal design study. Calculated, not tested. If something did not meet my limit, it says so.</p>
+<nav aria-label="Studies"><a href="#electric-prius">Testing my field program on a real Prius motor</a><a href="#electric-magnet-choice">Choosing where the magnets go</a><a href="#electric-sleeve">Keeping the magnets on at 36,000 rpm</a><a href="#electric-magnet-heat">Can it run at 150 kW without a break?</a><a href="#electric-shaft-oil">A shaft that stirs its own oil</a><a href="#electric-cooling-plate">Four plates to cool the switches</a><a href="#electric-gear-teeth">At full torque the gear teeth meet my limits, the bearing doesn’t</a></nav></div>
+<section class="vs electric-s off" id="electric-prius" aria-labelledby="electric-fp-h"><h3 id="electric-fp-h">Testing my field program on a real Prius motor</h3><p class="vx-d">Motor · 29 Dec 2026</p>
+<p class="vs-l">All my motor results come from my own field program. So I gave it a motor that others had already measured, the one in the fourth-generation Toyota Prius. My answers were saved before I opened the measured curves.</p>
+<div class="vs-s">
+<div><img decoding="async" class="electric-p" src="./assets-bb033d75cd/img/electric/electric_prius_still.webp" alt="Torque of the Prius motor against current angle, measured and calculated" loading="lazy" width="1000" height="540"><svg class="electric-c" data-torque role="img" aria-label="Torque of the Prius motor against current angle, measured and calculated"></svg><div class="electric-key"><span><i class="dot"></i>measured</span><span><i class="a"></i>my own field program</span><span><i class="thin"></i>thin grey: the other currents</span></div>
+<div class="vs-u" data-live><span role="group" data-box aria-label="Current, amperes"></span></div>
+<label class="vs-i"><span>Current angle</span><input type="range" min="0" max="16" step="1" aria-label="Current angle"><span data-ang></span></label></div>
+<div class="vs-g"><p class="vs-n"><span>measured <b data-m></b> N m</span><span>calculated <b data-o></b> N m</span></p><svg class="low" data-err role="img" aria-label="Difference between calculated and measured torque in percent"></svg>
+<p class="vs-w" data-say aria-live="polite"></p>
+<p class="electric-res"><b>At all six currents, the highest torque is within 1.7 % of the measurement; I allowed 5 %.</b> Of the points that count, the worst is 5.8 % off; I allowed 10 %.</p>
+<p class="vs-w">Measured values read off figure 9 of Gierczynski and others, <a href="https://doi.org/10.3390/en17194796">Energies 2024, 17, 4796</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, redrawn here.</p></div>
+</div>
+<p class="vs-w vs-must">Calculated. This checks torque and voltage, not losses or temperatures. The motor is a car maker’s, and none of my own has been measured.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">Points under 30 % of the highest torque don’t count, a rule I set before. Of the other 64, the one at 25 A and 50 degrees is hidden in the printed figure, so 63 were compared. The voltage without load came out 1.5 to 4.5 % low. My torque leaves mechanical losses out. The paper’s title: "Modeling of the Fourth-Generation Toyota Prius Traction Machine as the Reference for Future Designs". Allowed differences: my own choice.</p></details></section>
+
+<section class="vs electric-s off" id="electric-magnet-choice" aria-labelledby="electric-sb-h"><h3 id="electric-sb-h">Choosing where the magnets go</h3><p class="vx-d">Motor · 28 Dec 2026</p>
+<p class="vs-l">I sized two motors for 250 kW: one with the magnets on the rotor, one with them buried inside it. I wrote the rule first: if the weights are within 10 %, the one that’s easier to spin up wins.</p>
+<div class="vs-s">
+<div><div class="vs-v"><img decoding="async" src="./assets-bb033d75cd/img/electric/electric_magnet_choice_still.webp" alt="The two motors as outlines to scale, end view and side view: the surface motor is narrower and longer" loading="lazy" width="1000" height="753"><canvas role="img" aria-label="The two motors drawn to scale as end view and side view, with a marker that turns as each speeds up under the same push"></canvas></div>
+<div class="vs-u" data-live><button type="button" class="btn" data-play>Push both again</button></div>
+<p class="vs-w">Outlines to scale. Both rotors get the same push, felt at the gearbox shaft. The surface motor gains speed twice as fast, since its rotor resists only half as much there.</p></div>
+<div class="vs-g"><div class="vs-u" data-live><span role="group" aria-label="Compare"><button type="button" data-k="0" aria-pressed="true">Spin-up</button><button type="button" data-k="1" aria-pressed="false">Smoothness</button><button type="button" data-k="2" aria-pressed="false">Torque</button><button type="button" data-k="3" aria-pressed="false">Weight</button></span></div>
+<p class="electric-h">First motor, 21 turns and 145 mm long</p><div data-cmp></div><p class="vs-w" data-say aria-live="polite"></p>
+<p class="electric-res"><b>The surface motor won: the weights are 0.5 % apart, and it has half the inertia.</b></p>
+<p class="electric-h">Then a mistake showed up. Voltage without load at 31,500 rpm:</p><div data-volt></div>
+<p class="electric-res not"><b>Magnets get stronger when they’re cold. I had only checked the voltage hot, where it was fine. Cold, it was 1,028 V, and my limit was 1,000 V: not met.</b> So I took three turns off each winding and made the motor 15 mm longer. Now it gives 972 V, and that’s the motor drawn on this site.</p></div>
+</div>
+<p class="vs-w vs-must">Calculated, not tested. The upper bars compare the first surface motor with the buried one, and I only tried the buried kind with flat magnets, not in a V.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">The comparison was made with the first motor (21 turns, 145 mm long). Repeated with the changed one (18 turns, 160 mm), the weights are 2.5 % apart, so the choice stands. The buried motor’s voltage with cold magnets was not checked. Weights include gears and an equal allowance for the case. Calculated with my own field program. Limits and choosing rule: my own choice. Magnet data: maker’s sheet for RECOMA 33E.</p></details></section>
+
+<section class="vs electric-s off" id="electric-sleeve" aria-labelledby="electric-sl-h"><h3 id="electric-sl-h">Keeping the magnets on at 36,000 rpm</h3><p class="vx-d">Rotor · 28 Dec 2026</p>
+<p class="vs-l">The magnets sit on the outside of the shaft, so at speed they basically want to fly off. A carbon-fibre sleeve holds them. My first one did not meet its limits, because the edge of each magnet pressed into it. Two small changes fixed that, on paper.</p>
+<div class="vs-s">
+<div><div class="vs-v"><img decoding="async" src="./assets-bb033d75cd/img/electric/electric_sleeve_still.webp" alt="Calculated pressure in the glass and carbon over the edges of two magnets" loading="lazy" width="1000" height="753"><canvas role="img" aria-label="Cut through the edges of two magnet pieces, the glass layer and the carbon sleeve, coloured by calculated stress"></canvas><span class="vs-r" hidden></span></div>
+<div class="vs-k"><div data-bar></div><span data-lo></span><span data-hi></span></div>
+<div class="vs-u" data-live><span role="group" aria-label="Colour"><button type="button" data-f="8" aria-pressed="false">Pull along the fibres</button><button type="button" data-f="9" aria-pressed="true">Pressure on the sleeve</button></span><span role="group" aria-label="View"><button type="button" data-z="0" aria-pressed="true">Magnet edge</button><button type="button" data-z="1" aria-pressed="false">Wider</button></span></div>
+<p class="vs-w">The final sleeve, cut across the shaft, at 36,000 rpm and hot. Touch or point at it to read the stress.</p></div>
+<div class="vs-g"><div class="vs-u" data-live><span role="group" aria-label="Sleeve version"><button type="button" data-s="0" aria-pressed="false">Carbon only</button><button type="button" data-s="1" aria-pressed="false">Glass added</button><button type="button" data-s="2" aria-pressed="true">Edge ground too</button></span></div>
+<p class="electric-h">Pull along the carbon fibres, MPa. Limit 933</p><div data-hoop></div><p class="electric-h">Pressure across the fibres, MPa. Limit 100</p><div data-rad></div>
+<p class="vs-w" data-say aria-live="polite"></p>
+<p class="electric-res"><b>With both changes, the pull is 815 MPa against 933, and the pressure 82 against 100.</b> With the edge ground 0.01 mm too deep and softer glass, it’s 853 and 91.</p>
+<p class="vs-w">I calculated it twice, with my own program and with CalculiX, a free stress program. They differ by at most 0.9 %. Both use the same assumed inputs, so this checks the arithmetic, not the material.</p></div>
+</div>
+<p class="vs-w vs-must">Calculated, not tested. The strength of the carbon is assumed, and how strong the glass layer still is at 130 °C is not known.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">For the 250 kW motor drawn on this site. Still open: fatigue, the rotor’s ends, and whether 0.02 mm can be ground on a finished magnet. Pressure limit for the glass: my own choice, below the 168 to 189 MPa measured at room temperature by <a href="https://www.montana.edu/composites/documents/3D%20Static%20Property%20Report.pdf">Samborsky, Mandell and Agastra, Montana State University</a>. Limits of the carbon: that assumed strength with a factor of 1.5. The picture shows the CalculiX result, the bars my own program’s.</p></details></section>
+
+<section class="vs electric-s off" id="electric-magnet-heat" aria-labelledby="electric-mh-h"><h3 id="electric-mh-h">Can it run at 150 kW without a break?</h3><p class="vx-d">Rotor · 28 to 31 Dec 2026</p>
+<p class="vs-l">Not the way I first designed it. The inverter’s switching heats the magnets, and the sleeve around them keeps that heat in. Go through the changes and watch the range shrink.</p>
+<div class="vs-s">
+<div><img decoding="async" class="electric-p" src="./assets-bb033d75cd/img/electric/electric_magnet_heat_still.webp" alt="Range of magnet temperature for each version against the 150 degree limit" loading="lazy" width="1000" height="540"><svg class="electric-c electric-still" role="img" aria-label="Range of magnet temperature for each version against the 150 degree limit"></svg>
+<div class="vs-u" data-live><span role="group" aria-label="Change"><button type="button" data-prev>Back</button><button type="button" data-next>Next change</button></span></div>
+<p class="vs-w">Bar: from the kindest to the harshest assumptions. White mark: the middle.</p></div>
+<div class="vs-g"><p class="vs-n"><span>middle <b data-mid></b> °C</span><span>range <b data-rng></b> °C</span></p><p class="vs-w" data-say aria-live="polite"></p>
+<p class="electric-res not"><b>As first designed, the limit was not met: 289 °C in the middle case against 150.</b> Even the kindest case was at 188 °C.</p>
+<p class="electric-h">The motor drawn on this site</p>
+<p class="electric-res"><b>With oil through the shaft and faster switching, the middle case is 128 °C.</b> The harshest is still 159, so running without a break is not established.</p>
+<p class="vs-w">Cutting the magnets into more pieces is a common cure. Here it made things worse: 129 °C instead of 121.</p></div>
+</div>
+<p class="vs-w vs-must">Calculated, not tested. 576 °C is every harsh assumption at once, not a prediction. How well the oil cools the shaft is assumed, and how it gets in and out is not designed yet.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">For the 250 kW motor drawn on this site, 150 kW at 30,000 rpm. The switching frequency for running without a break is not decided. The wide range comes from what I had to assume: how well the oil cools the bore, the glue, and how far the magnets’ eddy currents spread. For the later motor, a second calculation of the heat flow agrees within 2 °C, but it uses the same assumed cooling. Nothing has been measured. The working limit is 130 °C. Limits: my own choice for this magnet grade.</p></details></section>
+
+<section class="vs electric-s off" id="electric-shaft-oil" aria-labelledby="electric-so-h"><h3 id="electric-so-h">A shaft that stirs its own oil</h3><p class="vx-d">Rotor · 29 Dec 2026</p>
+<p class="vs-l">At 30,000 rpm, the oil in the shaft is pressed outwards with about 10,000 times its weight. Warm oil is lighter, so it goes to the middle, and cold oil takes its place at the wall. Basically, the shaft stirs its own coolant.</p>
+<div class="vs-s">
+<div><div class="vs-v"><img decoding="async" src="./assets-bb033d75cd/img/electric/electric_shaft_oil_still.webp" alt="Calculated temperature of the oil in a cut through the spinning shaft" loading="lazy" width="1000" height="753"><canvas role="img" aria-label="Cut through the oil in the spinning shaft, coloured by temperature: thin warm streams leave the wall for the middle"></canvas></div>
+<div class="vs-k"><div data-bar></div><span data-lo></span><span data-hi></span></div>
+<div class="vs-u" data-live><button type="button" class="btn" data-play>Stop turning</button></div>
+<p class="vs-w">One moment of the calculated flow, bore 20 mm across. The picture turns as one piece for show; the pattern itself is a still.</p></div>
+<div class="vs-g"><svg role="img" aria-label="Heat transfer from wall to oil over time"></svg><div class="electric-key"><span><i class="a"></i>30,000 rpm, 250 W</span><span><i class="d"></i>20,000 rpm, 250 W</span><span><i class="c"></i>30,000 rpm, 100 W</span></div>
+<p class="electric-res"><b>The oil takes heat from the wall at 1,844 to 2,360 W/m²K. I had assumed 600.</b></p>
+<p class="vs-w">I didn’t take all of the good news. The lowest result was lowered by the 11 % my method reads high, and the middle case only went up to 998. The harsh case stayed at 500, so the harshest magnet temperature did not change.</p>
+<p class="vs-w">On a simpler ring that others had simulated, my program reads 4 to 11 % high; I allowed 15 %. OpenFOAM, a free flow program, gave the same ring within 3 %.</p></div>
+</div>
+<p class="vs-w vs-must">Calculated, not tested. This is a smaller 150 kW motor of the same family, not the one drawn on this site.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">Calculated in two dimensions with my own flow program. Left out: oil that arrives without spin, flow along the shaft, its ends and holes, oil thinning as it warms, a bore that is not quite full, and the core of 3 mm across. Ring case: <a href="https://arxiv.org/pdf/2104.03709">Wang and others, arXiv 2104.03709</a>. The 600 came from a published formula used outside its range.</p></details></section>
+
+<section class="vs electric-s off" id="electric-cooling-plate" aria-labelledby="electric-cp-h"><h3 id="electric-cp-h">Four plates to cool the switches</h3><p class="vx-d">Inverter and faults · 28 to 30 Dec 2026</p>
+<p class="vs-l">The inverter’s switches sit on a plate with water in fine channels. It took four versions, and twice it was my own mistake that sent me back.</p>
+<div class="vs-s">
+<div><img decoding="async" class="electric-p" src="./assets-bb033d75cd/img/electric/electric_cooling_plate_still.webp" alt="Cut through the plate’s channels, drawn to scale" loading="lazy" width="1000" height="540"><svg class="electric-c electric-still" data-cut role="img" aria-label="Cut through the plate’s channels, drawn to scale"></svg>
+<div class="vs-u" data-live><span role="group" aria-label="Version"><button type="button" data-n="0" aria-pressed="false">First</button><button type="button" data-n="1" aria-pressed="false">Copper</button><button type="button" data-n="2" aria-pressed="false">New modules</button><button type="button" data-n="3" aria-pressed="true">Aluminium</button></span></div>
+<p class="vs-w" data-size></p></div>
+<div class="vs-g"><p class="electric-h">Hottest switch at 200 N m, °C. Limit 150</p><div data-b></div><p class="vs-w" data-say aria-live="polite"></p>
+<p class="electric-res not"><b>The first plate did not meet the limit: 153 °C.</b> I had first counted 150, because I forgot the metal over the channels.</p>
+<p class="electric-res"><b>The plate drawn now gives 119.5 °C against 150, and 130.5 in the fault against 175.</b> Its fastest water moves at 1.45 m/s, limit 1.5.</p></div>
+</div>
+<p class="vs-w vs-must">Calculated by hand, not tested. The fault case uses my calculated fault current, which is not established. The 3D model on this site still shows an older plate.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">For the 250 kW unit. The water flow has not been simulated, so uneven flow between channels is not covered. The first two versions carry the smaller modules, the last two the larger ones, so the drop from 139.5 to 108 °C comes mostly from the modules. Water at 65 °C for the first two plates, and at 70 °C, which is harder, for the last two. Limit of 150 °C: my own choice. The 1.5 m/s: the most <a href="https://www.manualslib.com/manual/3728998/Danfoss-Mche.html?page=11">Danfoss recommends</a> for its aluminium coolers (2024).</p></details></section>
+
+<section class="vs electric-s off" id="electric-gear-teeth" aria-labelledby="electric-gt-h"><h3 id="electric-gt-h">At full torque the gear teeth meet my limits, the bearing doesn’t</h3><p class="vx-d">Gears · 28 Dec 2026, bearing 31 Dec 2026</p>
+<p class="vs-l">Two pairs of gears turn 14.2 turns of the motor into one at the output. A tooth can break off at its root or wear pits into its face, so I checked both.</p>
+<div class="vs-s">
+<div><div class="vs-v"><img decoding="async" src="./assets-bb033d75cd/img/electric/electric_gear_teeth_still.webp" alt="The four gears of the two stages in mesh" loading="lazy" width="1000" height="753"><canvas role="img" aria-label="The four gears turning together, drawn with their real numbers of teeth"></canvas></div>
+<div class="vs-u" data-live><button type="button" class="btn" data-play>Stop</button><span role="group" aria-label="Look at"><button type="button" data-z="0" aria-pressed="true">Both stages</button><button type="button" data-z="1" aria-pressed="false">First pair</button><button type="button" data-z="2" aria-pressed="false">Second pair</button></span></div>
+<p class="vs-w">Tooth shapes to scale, slowed down. Blue pair first, violet pair second, on the same middle shaft.</p></div>
+<div class="vs-g"><p class="electric-h">Safety against a tooth breaking. At least 1.4</p><div data-root></div><p class="electric-h">Safety against pitting. At least 1.0</p><div data-flank></div>
+<table class="electric-t"><tbody><tr><th scope="row">First pair</th><td>23 and 94 teeth</td><td>42 mm wide</td></tr><tr><th scope="row">Second pair</th><td>23 and 80 teeth</td><td>60 mm wide</td></tr></tbody></table>
+<p class="electric-res"><b>Both pairs stay above both limits, with the full 200 N m treated as if it never stopped.</b> The second pair is the closer one: 1.66 and 1.19.</p>
+<p class="electric-res not"><b>The bearing beside the small gear does not meet its life: 80 hours of the 500 I asked for.</b> The gear hangs out past it. Held on both sides, it would last 527 hours by the same sum. That’s little to spare, and it’s not in the 3D model yet.</p></div>
+</div>
+<p class="vs-w vs-must">Calculated by hand, not tested. The strength of the steel is assumed, and whether such a bearing may run at 30,000 rpm is not established. These gears are not checked for the torque peak of a short circuit. On a later version of the motor and gears, a short between two phases gives about 500 N m at the first pair, by calculation. My limit there is 256 N m: not met. The fault currents behind it are not established.</p>
+<details class="vs-how"><summary>How I calculated this</summary><p class="fine">For the two gear stages drawn on this site. Hand calculation in the form of ISO 6336, with simplified factors. Assumed strength of the steel: 1,500 MPa on the face, 1,000 MPa at the root. Depending on how stiff the parts are and how fast the swinging dies down, the peak in a short circuit is between about 350 and 740 N m. Also not checked: scuffing, stress from the gears’ own rotation, how much the housing gives, and noise. Safety limits and 500 hours: my own choice.</p></details></section>
+
+<p class="vx-end"><a href="./electric3d.html">Electric drive unit</a></p>
+</main>
+<script type="module" src="./assets-bb033d75cd/js/electric_prius.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/electric_magnet_choice.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/electric_sleeve.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/electric_magnet_heat.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/electric_shaft_oil.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/electric_cooling_plate.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/electric_gear_teeth.js"></script>
+<script type="module" src="./assets-bb033d75cd/js/fold.js"></script>
+</body>
+</html>
