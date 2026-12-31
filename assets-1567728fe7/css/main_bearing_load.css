@@ -1,5 +1,0 @@
-/* The bearing viewer. Goes after study.css. */
-.mb .vs-v { background: #0e1217; height: clamp(380px, min(44vw, 100svh - 250px), 580px); } .mb .vs-v canvas { cursor: default; opacity: 1; } .mb.ready .vs-v > img { display: none; }
-.mb .vs-n b { min-width: 2.2em; text-align: right; } .mb .vs-n b[data-ang] { min-width: 2.5em; } .mb .vs-g svg { height: 330px; }
-.mb-l { fill: none; stroke: var(--s1); stroke-width: 2.6; stroke-linejoin: round; } .mb-o { fill: none; stroke: #59636f; stroke-width: 1.2; } .mb .mb-m { stroke: #aeb6bf; stroke-dasharray: 6 4; } .mb .vs-g .mb-p { fill: none; stroke: #e9edf1; stroke-width: 1.6; } .mb .vs-g .mb-n { fill: var(--lit); stroke: #0b0d10; stroke-width: 1.5; }
-@media (max-width: 860px) { .mb .vs-v { height: min(98vw, 470px); } .mb .vs-g svg { height: 290px; } }

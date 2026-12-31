@@ -1,9 +1,0 @@
-/* The cam viewer. Goes after study.css. */
-.cc .vs-v { background: #0e1217; height: clamp(320px, min(35vw, 100svh - 420px), 450px); } .cc .vs-v canvas { cursor: default; opacity: 1; } .cc.ready .vs-v > img { display: none; }
-.cc-s { position: absolute; left: 14px; bottom: 10px; margin: 0; color: var(--ink-2); font-size: 0.95rem; pointer-events: none; }
-.cc .vs-n b { min-width: 2.7em; text-align: right; } .cc .vs-n span:nth-child(2) b { min-width: 2.1em; } .cc .vs-g svg { height: 330px; }
-.cc-t { display: grid; grid-template-columns: auto repeat(3, 1fr); gap: 1px; margin: 10px 0 0; font-variant-numeric: tabular-nums; } .cc-t span { color: var(--ink-2); font-size: 0.9rem; padding: 6px 12px 6px 0; align-self: center; } .cc-t span:nth-child(-n+4) { padding: 0 0 4px 12px; }
-.cc-t button { font: inherit; font-size: 1.12rem; font-weight: 600; min-height: 42px; padding: 6px 12px; text-align: left; color: var(--ink); background: #151a20; border: 0; border-left: 5px solid var(--c); cursor: pointer; } .cc-t [aria-pressed="true"] { background: #eceff2; color: #0b0d10; }
-.cc-l { fill: none; stroke: #8b98a5; stroke-width: 1.6; } .cc .cc-r { stroke: #ffcf87; stroke-dasharray: 5 4; stroke-width: 1.4; } .cc .vs-g .cc-p { fill: none; stroke: #e9edf1; stroke-width: 1.6; } .cc .vs-g .cc-n { fill: var(--lit); stroke: #0b0d10; stroke-width: 1.5; } .cc .vs-g .cc-n.no { fill: #8b98a5; }
-.vs.off :is(.cc-t, .cc-s) { display: none; }
-@media (max-width: 860px) { .cc .vs-v { height: min(88vw, 400px); } .cc .vs-g svg { height: 310px; } .cc-t span:nth-child(-n+4) { padding-left: 10px; } .cc-t button { padding: 6px 8px; } .cc .vs-n { gap: 2px 14px; } .cc .vs-n b { font-size: 1.3rem; } }

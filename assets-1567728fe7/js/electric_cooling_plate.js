@@ -1,9 +1,0 @@
-/* The cooling plate, version by version. Numbers: cold_plate_2.md, sim/s18_plate.json, sim/s31_plate.json (lines in HANDOVER.md). */
-import { json, near, nf, press } from './study.js';
-import { bars, el2, fit, words } from './electric_chart.js';
-const sec = document.querySelector('#electric-cooling-plate'), $ = (q) => sec.querySelector(q), $$ = (q) => [...sec.querySelectorAll(q)]; await near(sec);
-const D = await json('../data/electric/electric_cooling_plate.json'), W = words(D), V = D.plates.map((q) => ({ ...q, n: W('plate_' + q.key), s: W('say_' + q.key) })); sec.classList.replace('off', 'ready');
-let k = 3; const s = $('[data-cut]');
-function draw() { const v = V[k], w = s.clientWidth, h = s.clientHeight; if (!w || !h) return; const mm = Math.min(w / 16, (h - 70) / 13), wide = w / mm, put = (n, a, t) => s.append(el2(n, a, t)), y0 = 42, H = v.d * mm; s.replaceChildren(); s.setAttribute('viewBox', `0 0 ${w} ${h}`); put('text', { x: 0, y: 14, class: 'ti' }, W('title_cut', { wide: nf(wide) })); put('text', { x: w / 2, y: y0 - 6, 'text-anchor': 'middle' }, W('label_face')); put('rect', { x: 0, y: y0, width: w, height: v.top * mm + H, fill: v.c }); const p = v.w + v.f; for (let x = v.f / 2; x < wide; x += p) put('rect', { x: x * mm, y: y0 + v.top * mm, width: v.w * mm, height: H, fill: '#2f7fd6' }); put('rect', { x: 0, y: y0 + v.top * mm + H + 1.5, width: w, height: 2 * mm, fill: v.c, opacity: 0.7 }); put('text', { x: w / 2, y: y0 + v.top * mm + H + 2 * mm + 20, 'text-anchor': 'middle' }, W('label_lid'));
-  press($$('[data-n]'), $(`[data-n="${k}"]`)); bars($('[data-b]'), V.map((q) => ({ n: q.n, v: q.T, t: nf(q.T, 1), c: q.T > 150 ? 'b' : 'a' })), 170, 150, k); $('[data-say]').textContent = v.s; $('[data-size]').textContent = W('size', { width: nf(v.w, 1), depth: v.d, fin: nf(v.f, 1), top: v.top }); }
-$$('[data-n]').forEach((b) => b.addEventListener('click', () => { k = +b.dataset.n; draw(); })); fit(s, draw);
