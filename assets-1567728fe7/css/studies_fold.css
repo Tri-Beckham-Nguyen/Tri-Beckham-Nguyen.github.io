@@ -1,0 +1,5 @@
+/* The line that opens a study's small print */
+.vs-how { margin: 4px 0 0; max-width: 72ch } .vs-how summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; color: #9cc7ff; font-size: 16px; list-style: none }
+.vs-how summary::-webkit-details-marker { display: none } .vs-how summary::before { content: ''; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s } .vs-how[open] summary::before { transform: rotate(45deg) }
+.vs-how summary:hover { text-decoration: underline } .vs-how summary:focus-visible { outline: 2px solid #9cc7ff; outline-offset: 4px } .vs-how .fine { margin: 2px 0 8px }
+@media (prefers-reduced-motion: reduce) { .vs-how summary::before { transition: none } }
