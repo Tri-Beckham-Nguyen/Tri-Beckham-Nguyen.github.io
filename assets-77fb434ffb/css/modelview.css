@@ -1,0 +1,36 @@
+/* "The model" section (modelview.js). Loaded after hero3d.css and project3d.css, whose tokens and .fig, .view, .btn it uses. */
+.m3 .an-h h2.sm { margin: 0; }
+.m3-lede { margin-top: 12px; max-width: 62ch; color: var(--ink); }
+.m3-fig { margin-top: 16px; }
+.m3-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: max(360px, 62vh); overflow: hidden; border-radius: 4px;
+  background: radial-gradient(80% 85% at 50% 46%, #46505d 0%, #252c35 48%, #12161b 100%); }
+.m3-poster { display: block; position: absolute; inset: 0; }
+.m3-poster img { display: block; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.6s ease; }
+.m3-fig .view { display: block; position: absolute; inset: 0; margin: 0; aspect-ratio: auto; background: none; pointer-events: none; }
+.m3-fig.live .view { pointer-events: auto; }
+.m3-fig.live .m3-poster img { opacity: 0; }
+.m3-fig .zoom { top: 10px; right: 10px; visibility: hidden; }
+.m3-fig.live .zoom { visibility: visible; }
+.m3-ctl:empty { display: none; }
+.m3-ui { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; flex: 1 1 100%; }
+.m3-joints { display: grid; gap: 4px 28px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); flex: 1 1 100%; }
+.m3-sl { display: flex; align-items: center; gap: 12px; min-height: 40px; min-width: 0; }
+.m3-sl > span { flex: 0 0 6.2em; color: var(--ink); }
+.m3-sl input[type="range"] { flex: 1 1 auto; width: 240px; min-width: 0; min-height: 32px; margin: 0; }
+.m3-ui > .m3-sl { flex: 0 1 430px; }
+.m3-ui > .m3-sl > span { flex: 0 0 auto; }
+.m3-turn { min-width: 76px; }
+.m3-ui .btn:disabled { color: var(--mute); cursor: default; background: transparent; }
+.m3-msg { flex: 1 1 100%; margin: 0; min-height: 1.4em; color: var(--ink-2); font-size: 0.86rem; }
+.m3-msg:empty { min-height: 1.4em; }
+@media (min-width: 900px) { .m3-joints { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.broken .m3-ui { display: none; }
+@media (max-width: 619px) {
+  .m3-fig { padding: 10px 10px 12px; }
+  .m3-stage { aspect-ratio: 1 / 1; }
+  .m3-ui > .m3-sl { flex: 1 1 100%; }
+  .m3-joints { grid-template-columns: minmax(0, 1fr); }
+  .m3-fig .zoom { top: 6px; right: 6px; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .m3-poster img, .m3-fig .view canvas { transition: none; } }
+@media print { .m3-fig .view, .m3-ctl { display: none !important; } .m3-fig.live .m3-poster img { opacity: 1; } .m3-stage { background: #10141a; } }
