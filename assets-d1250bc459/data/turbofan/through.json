@@ -54,7 +54,7 @@
     {
      "k": "fan_d",
      "v": "2.40 m",
-     "tag": "our choice, as drawn",
+     "tag": "my choice, as drawn",
      "t": "Fan diameter"
     }
    ],
@@ -84,25 +84,25 @@
     {
      "k": "blades",
      "v": "22",
-     "tag": "our choice, as drawn",
+     "tag": "my choice, as drawn",
      "t": "Fan blades"
     },
     {
      "k": "ti",
      "v": "Ti-6Al-4V",
-     "tag": "our choice",
+     "tag": "my choice",
      "t": "Blade material"
     },
     {
      "k": "n1",
      "v": "2,500 rpm",
-     "tag": "design, our choice",
+     "tag": "design, my choice",
      "t": "Shaft speed"
     },
     {
      "k": "n1_range",
      "v": "735 to 2,625 rpm",
-     "tag": "idle from our blade vibration calculation, redline our choice",
+     "tag": "idle from my blade vibration calculation, redline my choice",
      "t": "Running range"
     }
    ],
@@ -132,13 +132,13 @@
     {
      "k": "struts",
      "v": "8",
-     "tag": "our choice, as drawn",
+     "tag": "my choice, as drawn",
      "t": "Frame struts"
     },
     {
      "k": "ogv",
      "v": "48",
-     "tag": "our choice, after our blade vibration calculation",
+     "tag": "my choice, after my blade vibration calculation",
      "t": "Outlet guide vanes"
     }
    ],
@@ -168,13 +168,13 @@
     {
      "k": "boost_mat",
      "v": "Ti-6Al-4V",
-     "tag": "our choice",
+     "tag": "my choice",
      "t": "Rotor and stator"
     },
     {
      "k": "n1",
      "v": "2,500 rpm",
-     "tag": "design, our choice",
+     "tag": "design, my choice",
      "t": "Shaft speed"
     }
    ],
@@ -204,31 +204,31 @@
     {
      "k": "n2",
      "v": "10,000 rpm",
-     "tag": "design, our choice",
+     "tag": "design, my choice",
      "t": "Shaft speed"
     },
     {
      "k": "opr",
      "v": "35.8",
-     "tag": "three ratios we assumed, multiplied",
+     "tag": "three ratios I assumed, multiplied",
      "t": "Overall pressure ratio"
     },
     {
      "k": "t3",
      "v": "896.5 K and 3,631.5 kPa",
-     "tag": "our cycle calculation from sea-level air, efficiencies assumed",
+     "tag": "my cycle calculation from sea-level air, efficiencies assumed",
      "t": "Air at its exit"
     },
     {
      "k": "gap",
      "v": "0.794 mm",
-     "tag": "smallest gap, measured in our cold CAD assembly",
+     "tag": "smallest gap, measured in my cold CAD assembly",
      "t": "Booster and compressor"
     },
     {
      "k": "hpc_mat",
      "v": "Inconel 718",
-     "tag": "our choice",
+     "tag": "my choice",
      "t": "Rotor and stator"
     }
    ],
@@ -262,19 +262,19 @@
     {
      "k": "t4",
      "v": "1,684 K",
-     "tag": "our chemistry calculation for Jet A, at the fuel flow of our earlier 1,650 K design",
+     "tag": "my chemistry calculation for Jet A, at the fuel flow of my earlier 1,650 K design",
      "t": "Burner exit temperature"
     },
     {
      "k": "far",
      "v": "0.0244",
-     "tag": "by mass, our heat balance; fuel heat and burner efficiency assumed",
+     "tag": "by mass, my heat balance; fuel heat and burner efficiency assumed",
      "t": "Fuel-air ratio"
     },
     {
      "k": "liner",
      "v": "Waspaloy",
-     "tag": "our choice",
+     "tag": "my choice",
      "t": "Liner"
     }
    ],
@@ -304,13 +304,13 @@
     {
      "k": "hpt",
      "v": "2 stages of 60 blades",
-     "tag": "our choice, as drawn",
+     "tag": "my choice, as drawn",
      "t": "Rotor"
     },
     {
      "k": "hpt_mat",
      "v": "Waspaloy",
-     "tag": "in the CAD model, standing in for CMSX-4, the material on our drawing",
+     "tag": "in the CAD model, standing in for CMSX-4, the material on my drawing",
      "t": "First-stage blades"
     }
    ],
@@ -340,7 +340,7 @@
     {
      "k": "lpt_mat",
      "v": "Inconel 718",
-     "tag": "our choice",
+     "tag": "my choice",
      "t": "Rotor and stator"
     }
    ],
@@ -390,7 +390,7 @@
     {
      "k": "lp_mass",
      "v": "1,607.5 kg",
-     "tag": "our CAD volumes times handbook density",
+     "tag": "my CAD volumes times handbook density",
      "t": "Rotor"
     },
     {
@@ -402,13 +402,13 @@
     {
      "k": "lp_shaft",
      "v": "Maraging steel",
-     "tag": "our choice",
+     "tag": "my choice",
      "t": "Shaft"
     },
     {
      "k": "lp_sched",
      "v": "735 / 2,500 / 2,625 rpm",
-     "tag": "idle from our blade vibration calculation, the rest our choice",
+     "tag": "idle from my blade vibration calculation, the rest my choice",
      "t": "Idle, design, redline"
     }
    ],
@@ -435,19 +435,19 @@
     {
      "k": "hp_mass",
      "v": "436.2 kg",
-     "tag": "our CAD volumes times handbook density",
+     "tag": "my CAD volumes times handbook density",
      "t": "Rotor"
     },
     {
      "k": "hp_shaft",
      "v": "Inconel 718",
-     "tag": "our choice",
+     "tag": "my choice",
      "t": "Shaft"
     },
     {
      "k": "hp_sched",
      "v": "6,000 / 10,000 / 10,500 rpm",
-     "tag": "our choice",
+     "tag": "my choice",
      "t": "Idle, design, redline"
     }
    ],
@@ -478,13 +478,13 @@
     {
      "k": "brg",
      "v": "5",
-     "tag": "our layout, as drawn",
+     "tag": "my layout, as drawn",
      "t": "Bearings"
     },
     {
      "k": "brg_mat",
      "v": "4340 steel",
-     "tag": "our choice",
+     "tag": "my choice",
      "t": "Races"
     }
    ],
@@ -857,7 +857,7 @@
  "sources": {
   "fan_d": {
    "shown": "2.40 m",
-   "tag": "our choice, as drawn",
+   "tag": "my choice, as drawn",
    "page": "turbofan3d.html",
    "words_on_that_page": [
     "Fan diameter",
@@ -867,7 +867,7 @@
   },
   "blades": {
    "shown": "22",
-   "tag": "our choice, as drawn",
+   "tag": "my choice, as drawn",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "22 fan blades"
@@ -875,7 +875,7 @@
   },
   "ti": {
    "shown": "Ti-6Al-4V",
-   "tag": "our choice",
+   "tag": "my choice",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "Fan blade 22 Ti-6Al-4V"
@@ -883,7 +883,7 @@
   },
   "n1": {
    "shown": "2,500 rpm",
-   "tag": "design, our choice",
+   "tag": "design, my choice",
    "page": "turbofan3d.html",
    "words_on_that_page": [
     "Low-pressure shaft",
@@ -893,7 +893,7 @@
   },
   "n1_range": {
    "shown": "735 to 2,625 rpm",
-   "tag": "idle from our blade vibration calculation, redline our choice",
+   "tag": "idle from my blade vibration calculation, redline my choice",
    "page": "turbofan3d.html",
    "words_on_that_page": [
     "idle, 735 rpm",
@@ -902,7 +902,7 @@
   },
   "struts": {
    "shown": "8",
-   "tag": "our choice, as drawn",
+   "tag": "my choice, as drawn",
    "page": "turbofan3d.html",
    "words_on_that_page": [
     "8 is the number of struts in the fan frame"
@@ -910,7 +910,7 @@
   },
   "ogv": {
    "shown": "48",
-   "tag": "our choice, after our blade vibration calculation",
+   "tag": "my choice, after my blade vibration calculation",
    "page": "turbofan3d.html",
    "words_on_that_page": [
     "48 the outlet guide vane count"
@@ -918,7 +918,7 @@
   },
   "boost_mat": {
    "shown": "Ti-6Al-4V",
-   "tag": "our choice",
+   "tag": "my choice",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "Booster rotor 1 Ti-6Al-4V",
@@ -927,7 +927,7 @@
   },
   "n2": {
    "shown": "10,000 rpm",
-   "tag": "design, our choice",
+   "tag": "design, my choice",
    "page": "turbofan3d.html",
    "words_on_that_page": [
     "10,000 rpm",
@@ -936,7 +936,7 @@
   },
   "opr": {
    "shown": "35.8",
-   "tag": "three ratios we assumed, multiplied",
+   "tag": "three ratios I assumed, multiplied",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "Design overall pressure ratio 35.8, an input"
@@ -944,7 +944,7 @@
   },
   "t3": {
    "shown": "896.5 K and 3,631.5 kPa",
-   "tag": "our cycle calculation from sea-level air, efficiencies assumed",
+   "tag": "my cycle calculation from sea-level air, efficiencies assumed",
    "page": "turbofan3d.html",
    "words_on_that_page": [
     "896.5 K and 3,631.5 kPa",
@@ -953,7 +953,7 @@
   },
   "gap": {
    "shown": "0.794 mm",
-   "tag": "smallest gap, measured in our cold CAD assembly",
+   "tag": "smallest gap, measured in my cold CAD assembly",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "Minimum rotor to stator clearance 0.794 mm as drawn"
@@ -961,7 +961,7 @@
   },
   "hpc_mat": {
    "shown": "Inconel 718",
-   "tag": "our choice",
+   "tag": "my choice",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "HP compressor rotor 1 Inconel 718"
@@ -969,7 +969,7 @@
   },
   "t4": {
    "shown": "1,684 K",
-   "tag": "our chemistry calculation for Jet A, at the fuel flow of our earlier 1,650 K design",
+   "tag": "my chemistry calculation for Jet A, at the fuel flow of my earlier 1,650 K design",
    "page": "turbofan3d.html",
    "words_on_that_page": [
     "Design burner exit temperature",
@@ -979,7 +979,7 @@
   },
   "far": {
    "shown": "0.0244",
-   "tag": "by mass, our heat balance; fuel heat and burner efficiency assumed",
+   "tag": "by mass, my heat balance; fuel heat and burner efficiency assumed",
    "page": "turbofan3d.html",
    "words_on_that_page": [
     "fuel-air ratio of 0.024399"
@@ -987,7 +987,7 @@
   },
   "liner": {
    "shown": "Waspaloy",
-   "tag": "our choice",
+   "tag": "my choice",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "Combustor liner 1 Waspaloy"
@@ -995,7 +995,7 @@
   },
   "hpt": {
    "shown": "2 stages of 60 blades",
-   "tag": "our choice, as drawn",
+   "tag": "my choice, as drawn",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "drawn with two stages of 60 blades"
@@ -1003,7 +1003,7 @@
   },
   "hpt_mat": {
    "shown": "Waspaloy",
-   "tag": "in the CAD model, standing in for CMSX-4, the material on our drawing",
+   "tag": "in the CAD model, standing in for CMSX-4, the material on my drawing",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "HP turbine blade, stage 1 60 Waspaloy"
@@ -1011,7 +1011,7 @@
   },
   "lpt_mat": {
    "shown": "Inconel 718",
-   "tag": "our choice",
+   "tag": "my choice",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "LP turbine rotor 1 Inconel 718"
@@ -1019,7 +1019,7 @@
   },
   "lp_mass": {
    "shown": "1,607.5 kg",
-   "tag": "our CAD volumes times handbook density",
+   "tag": "my CAD volumes times handbook density",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "LP rotor mass 1,607.5 kg"
@@ -1035,7 +1035,7 @@
   },
   "lp_shaft": {
    "shown": "Maraging steel",
-   "tag": "our choice",
+   "tag": "my choice",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "LP shaft 1 Maraging steel"
@@ -1043,7 +1043,7 @@
   },
   "lp_sched": {
    "shown": "735 / 2,500 / 2,625 rpm",
-   "tag": "idle from our blade vibration calculation, the rest our choice",
+   "tag": "idle from my blade vibration calculation, the rest my choice",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "LP shaft speed: idle, design, redline 735 / 2,500 / 2,625 rpm"
@@ -1051,7 +1051,7 @@
   },
   "hp_mass": {
    "shown": "436.2 kg",
-   "tag": "our CAD volumes times handbook density",
+   "tag": "my CAD volumes times handbook density",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "HP rotor mass 436.2 kg"
@@ -1059,7 +1059,7 @@
   },
   "hp_shaft": {
    "shown": "Inconel 718",
-   "tag": "our choice",
+   "tag": "my choice",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "HP shaft 1 Inconel 718"
@@ -1067,7 +1067,7 @@
   },
   "hp_sched": {
    "shown": "6,000 / 10,000 / 10,500 rpm",
-   "tag": "our choice",
+   "tag": "my choice",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "HP shaft speed: idle, design, redline 6,000 / 10,000 / 10,500 rpm"
@@ -1075,7 +1075,7 @@
   },
   "brg": {
    "shown": "5",
-   "tag": "our layout, as drawn",
+   "tag": "my layout, as drawn",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "Bearing races, inner and outer, bearings 1 to 5 10 4340 steel"
@@ -1083,7 +1083,7 @@
   },
   "brg_mat": {
    "shown": "4340 steel",
-   "tag": "our choice",
+   "tag": "my choice",
    "page": "turbofan_modules3d.html",
    "words_on_that_page": [
     "bearings 1 to 5 10 4340 steel"
