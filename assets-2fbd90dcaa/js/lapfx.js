@@ -12,7 +12,7 @@ const FINAL = HEAD + VIEW + IGN + CAR + `
 in vec2 v; out vec4 o;
 uniform sampler2D tMain, tDepth, tPrep, tAir, tSoft, tBloom, tShaft, tN;
 uniform mat4 wasVP; uniform vec2 px, res; uniform vec3 blur, carStep; /* shutter share of the frame, longest streak, depth of field */ uniform float focus; /* metres to what a long lens is set on, 0 = none */
-uniform float wet; uniform float alpha, time, rain, lens, heat, shaft, bloomK, expo, contrast, sat, green, grain, vig, aspect, toe; uniform vec3 tail, lowTint, highTint, sunCol;
+uniform float wet; uniform float enlarged, alpha, time, rain, lens, heat, shaft, bloomK, expo, contrast, sat, green, grain, vig, aspect, toe; uniform vec3 tail, lowTint, highTint, sunCol;
 float lum(vec3 c){ return dot(c, vec3(.2126, .7152, .0722)); }
 vec3 agx(vec3 c){ c = mat3(.842479, .0423282, .0423757, .0784336, .8784686, .0784336, .0792237, .0791661, .879143) * max(c, 0.);
   vec3 x = (log2(max(c, 1e-6)) + 12.47393) / 16.5; x = clamp((x - .606) * contrast + .606, 0., 1.); vec3 y = x * x, z = y * y;
@@ -33,9 +33,10 @@ vec3 sharp(vec2 u){ vec3 m = pick(u), a = pick(u + px * vec2(-.5, -.5)), b = pic
 #else
 #define sharp pick
 #endif
+/* the weakest step is not drawn with smoothed edges: here they are smoothed on the finished picture, and a picture drawn smaller is enlarged along a smooth curve, a little soft and never like stairs */ vec3 eased(vec2 u){ vec2 q = u / px - .5, f = fract(q), i = q - f, g = f * f, h = g * f, e = 1. - f, w0 = e * e * e / 6., w1 = (4. - 6. * g + 3. * h) / 6., w3 = h / 6., a = w0 + w1, b = 1. - a, p = (i - .5 + w1 / a) * px, r = (i + 1.5 + w3 / b) * px; return (sharp(p) * a.x + sharp(vec2(r.x, p.y)) * b.x) * a.y + (sharp(vec2(p.x, r.y)) * a.x + sharp(r) * b.x) * b.y; }
 void main(){ vec2 u = v; vec3 c; float z = 0.;
 #if TIER == 3
-  c = pick(u);
+  c = enlarged > 1.05 ? eased(u) : sharp(u);
 #else
   vec4 L = vec4(0.); if (lens > .01) { L = drops(v); u = clamp(u + L.xy, .001, .999); }
   float dz = textureLod(tDepth, u, 0.).r; z = lin(dz);
@@ -174,14 +175,14 @@ export async function build(ctx) {
   const eye = ctx.view, step3 = u(V3()), su = streaks.material.uniforms, pu = puffs.material.uniforms;
 
   /* the darkroom */
-  const F = { tPrep: u(null), tAir: u(none), tSoft: u(null), tBloom: u(none), tShaft: u(none), wasVP: u(new THREE.Matrix4()), carStep: step3, focus: u(0), px: u(V2()), res: u(V2()), blur: u(V3()), alpha: u(1), lens: u(0), heat: u(0), shaft: u(0), bloomK: u(0), expo: u(1), contrast: u(1), sat: u(1), green: u(0), grain: u(0.018), vig: u(0.20), toe: u(1), tail: u(V3()), lowTint: u(new THREE.Color()), highTint: u(new THREE.Color()) };
+  const F = { tPrep: u(null), tAir: u(none), tSoft: u(null), tBloom: u(none), tShaft: u(none), wasVP: u(new THREE.Matrix4()), carStep: step3, focus: u(0), px: u(V2()), res: u(V2()), blur: u(V3()), alpha: u(1), lens: u(0), heat: u(0), shaft: u(0), bloomK: u(0), enlarged: u(1), expo: u(1), contrast: u(1), sat: u(1), green: u(0), grain: u(0.018), vig: u(0.20), toe: u(1), tail: u(V3()), lowTint: u(new THREE.Color()), highTint: u(new THREE.Color()) };
   const last = [[0, 16, 0, 1], [1, 8, 1, 0], [2, 0, 1, 0], [3, 0, 1, 0]].map(([TIER, TAPS, FXAA, DOF]) => raw(FULL, FINAL, F, { ...PRE, defines: { TIER, TAPS, FXAA, DOF } })), full = u(V2()), prep = [10, 8].map((TAPS) => raw(FULL, PREP, { full, reach: u(1.5) }, { defines: { TAPS }, blending: THREE.NoBlending })), smooth = raw(FULL, SMOOTH, { tDepth: u(null) }, { blending: THREE.NoBlending }), down = raw(FULL, DOWN, { tMain: u(null), px: u(V2()), cut: u(V3()) }, { blending: THREE.NoBlending }), up = raw(FULL, UP, { tMain: u(null), px: u(V2()) }, { transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor }), beams = raw(FULL, SHAFT, { sunAt: u(V3()), tMain: u(null) }, { blending: THREE.NoBlending });
   { const s = new THREE.Scene(); for (const m of [...last, ...prep, smooth, down, up, beams]) { const o = new THREE.Mesh(tri, m); o.frustumCulled = false; s.add(o); } await r.compileAsync(s, flat); await r.compileAsync(airS, flat); await r.compileAsync(group, flat); s.clear(); }
 
-  let tier = 0, scale = 1, W = 0, H = 0, T = null, fresh = true, passes = 0; const HF = THREE.HalfFloatType, rt = (w, h, more = {}) => { const t = new THREE.WebGLRenderTarget(Math.max(1, Math.round(w)), Math.max(1, Math.round(h)), { type: HF, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, ...more }); t.texture.generateMipmaps = false; return t; }, buf = V2(), free = () => { if (!T) return; T.main.depthTexture.dispose(); for (const t of [T.main, T.a, T.b, T.air, T.shaft, ...T.mips]) t?.dispose(); T = null; };
-  const make = () => { free(); r.getDrawingBufferSize(buf); W = buf.x; H = buf.y; const s = Math.min(1, 1920 / W) * scale, w = Math.max(2, Math.round(W * s)), h = Math.max(2, Math.round(H * s)), q = tier === 1 ? 4 : 2, small = w < 700 ? 1 : 2;
+  let tier = 0, scale = 1, W = 0, H = 0, T = null, fresh = true, passes = 0; const HF = THREE.HalfFloatType, rt = (w, h, more = {}) => { const t = new THREE.WebGLRenderTarget(Math.max(1, Math.round(w)), Math.max(1, Math.round(h)), { type: HF, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, ...more }); t.texture.generateMipmaps = false; return t; }, buf = V2(), /* the shares of the steps were measured on a picture of 1463 x 560. A smaller one may keep as many pixels as that one has at the same step, up to its full size */ asShown = (k) => { r.getDrawingBufferSize(buf); return Math.min(1, k * Math.max(1, Math.sqrt(8.2e5 / (buf.x * buf.y)))); }, free = () => { if (!T) return; T.main.depthTexture.dispose(); for (const t of [T.main, T.a, T.b, T.air, T.shaft, ...T.mips]) t?.dispose(); T = null; };
+  const make = () => { free(); r.getDrawingBufferSize(buf); W = buf.x; H = buf.y; const s = Math.min(1, 1920 / W) * asShown(scale), w = Math.max(2, Math.round(W * s)), h = Math.max(2, Math.round(H * s)), q = tier === 1 ? 4 : 2, small = w < 700 ? 1 : 2;
     const main = rt(w, h, { depthBuffer: true, samples: tier === 0 ? 4 : 0 }); main.depthTexture = new THREE.DepthTexture(w, h, THREE.UnsignedIntType); main.depthTexture.minFilter = main.depthTexture.magFilter = THREE.NearestFilter; T = { w, h, main, a: tier < 2 ? rt(w / q, h / q) : null, b: tier < 2 ? rt(w / q, h / q) : null, air: tier < 3 ? rt(w / small, h / small) : null, shaft: tier < 2 ? rt(w / 4, h / 4) : null, mips: tier < 3 ? [4, 8, 16, 32, 64].map((k) => rt(w / k, h / k)) : [] };
-    S.tDepth.value = tier < 3 ? main.depthTexture : none; S.tMain.value = main.texture; F.px.value.set(1 / w, 1 / h); F.res.value.set(w, h); full.value.set(w, h); F.tPrep.value = T.b?.texture || none; F.tAir.value = T.air?.texture || none; F.tSoft.value = T.mips[0]?.texture || none; F.tBloom.value = T.mips[1]?.texture || none; F.tShaft.value = T.shaft?.texture || none; S.size.value.set((T.air || main).width / 2, (T.air || main).height / 2); S.useDepth.value = tier < 3 ? 1 : 0; su.size.value.set(w / 2, h / 2); puffs.material.depthTest = tier === 3; fresh = true; };
+    S.tDepth.value = tier < 3 ? main.depthTexture : none; S.tMain.value = main.texture; F.px.value.set(1 / w, 1 / h); F.enlarged.value = W / w; F.res.value.set(w, h); full.value.set(w, h); F.tPrep.value = T.b?.texture || none; F.tAir.value = T.air?.texture || none; F.tSoft.value = T.mips[0]?.texture || none; F.tBloom.value = T.mips[1]?.texture || none; F.tShaft.value = T.shaft?.texture || none; S.size.value.set((T.air || main).width / 2, (T.air || main).height / 2); S.useDepth.value = tier < 3 ? 1 : 0; su.size.value.set(w / 2, h / 2); puffs.material.depthTest = tier === 3; fresh = true; };
   const draw = (m, t) => { quad.material = m; r.setRenderTarget(t); r.render(quad, flat); passes++; };
 
   /* where the car is on the road, where it has been */
@@ -209,5 +210,5 @@ export async function build(ctx) {
     if (tier === 3) { mist.visible = false; r.setRenderTarget(T.main); r.render(airS, cam); mist.visible = true; passes++; }
     const m = last[tier]; F.alpha.value = alpha; m.blending = alpha < 1 ? THREE.CustomBlending : THREE.NoBlending; m.transparent = alpha < 1; draw(m, target); r.autoClear = was; F.wasVP.value.copy(vp); since = 0; fresh = cut = eye.cut = false; pu.tripod.value = eye.still ? 1 : 0; step3.value.set(0, 0, 0); };
   const setTier = (k) => { tier = k; streaks.geometry.instanceCount = [NL, 6500, 3500, 1200][k]; puffs.geometry.instanceCount = k < 3 ? NP : rags.length + 160; free(); };
-  return { group, frame, develop, tier: setTier, res: (v) => { if (v === scale) return; scale = v; free(); }, size: () => { free(); }, info: () => ({ passes, size: T ? [T.w, T.h] : null, streaks: streaks.geometry.instanceCount, puffs: puffs.geometry.instanceCount, rags: rags.length, lowest: +lowest.toFixed(1) }) };
+  return { group, frame, develop, tier: setTier, asShown, res: (v) => { if (v === scale) return; scale = v; free(); }, size: () => { free(); }, info: () => ({ passes, size: T ? [T.w, T.h] : null, streaks: streaks.geometry.instanceCount, puffs: puffs.geometry.instanceCount, rags: rags.length, lowest: +lowest.toFixed(1) }) };
 }

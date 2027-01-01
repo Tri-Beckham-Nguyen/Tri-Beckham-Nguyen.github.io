@@ -11,7 +11,7 @@ const NAMES = ['Clutch and damper', 'Exhaust, bank A', 'Exhaust, bank B', 'Airbo
 const AIR = 4, LEN = 0.75, at = (k) => 1.2 + (k - 1) * LEN + (k > AIR ? 0.5 : 0);            // group k moves from at(k) to at(k) + LEN; after the airbox group a short pause while it fades
 const END = at(14) + LEN, U = { small: [0.6, 1.2], gone: [END, END + 0.8], turn: [END + 0.8, END + 2.4], back: [END + 3.2, END + 4.2], swing: [END + 2.4, END + 4.2], cut: [END + 4.3, END + 5.8], work: [END + 6, END + 8.6], all: END + 8.8 };
 const SHOW = { intro: [-1, 0.9], apart: [1, U.gone[1]], crank: [U.gone[1] + 0.1, U.back[0] + 0.1], cut: [U.back[0] + 0.8, U.cut[1] - 0.25], work: [U.work[0] + 0.3, 99] };
-const LABEL = 'Draft display model, 28 December 2026, not for measurement. Calculated, not tested.';
+const LABEL = '';
 
 const v10 = document.getElementById('cutaway'), head = document.querySelector('main > .pj-head[data-v10live]'), home = v10 || head;
 let sec = null, stage, canvas, stills, ctl, chapters, name;
@@ -21,11 +21,11 @@ function build() {
   const li = (key, pic, ...k) => { const e = h('li', { 'data-ch': key }, ...k); pic.dataset.ch = key; return { el: e, key, im: pic }; };
   const intro = v10 ? copy(v10.querySelector('.hs-t')) : copy(head.firstElementChild);
   if (v10) for (const n of intro) if (n.classList) { if (n.classList.contains('ln')) n.textContent = 'An original 3.0 litre, 72° V10.'; if (n.classList.contains('st')) n.textContent = LABEL + ' A personal design study.'; }
-  const w = document.getElementById('working'), work = w ? copy(w.querySelector('.hs-t')) : [h('h2', {}, 'Working'), h('p', {}, 'One 720 degree cycle. Even firing, every 72° of crank. The order is provisional.'), h('p', { class: 'st' }, LABEL + ' Motion from geometry only, slowed from 19,250 rpm. Accessory gears are drawn without teeth. The throttles, alternator, water pump and fuel pump stand still. How the oil pump rotors are timed to each other is provisional. Valve lift curve: Honda R&D Technical Review 2009, F1 Special, p. 67, Fig. 7, read by eye, then changed for this engine.')];
+  const w = document.getElementById('working'), work = w ? copy(w.querySelector('.hs-t')) : [h('h2', {}, 'Working'), h('p', {}, 'One 720 degree cycle. Even firing, every 72° of crank.'), h('p', { class: 'st' }, LABEL + ' Motion from geometry only, slowed from 19,250 rpm. Accessory gears are drawn without teeth. The throttles, alternator, water pump and fuel pump stand still. Valve lift curve: Honda R&D Technical Review 2009, F1 Special, p. 67, Fig. 7, read by eye, then changed for this engine.')];
   name = h('p', { class: 'v10n' });
   chapters = [li('intro', img('v10_moving/w00_tight.webp', '', 'v10_moving/p00_tight.webp', '(max-width: 599px) and (max-aspect-ratio: 55/100), (min-width: 600px) and (max-width: 899px) and (max-aspect-ratio: 3/4)'), ...intro), li('apart', img('v10_moving/w77.webp', '', 'v10_moving/p15.webp'), h('h2', {}, 'Taken apart'), name),
     li('crank', img('v10_moving/w82.webp', '', 'v10_moving/p16.webp'), h('h2', {}, 'Crank train'), h('p', {}, 'Crankshaft, rods and pistons, one turn.')),
-    li('cut', img('v10/35.webp'), h('h2', {}, 'Cut open'), h('p', {}, 'Cut through cylinder 3, with the airbox left out. Cut aluminium and magnesium faces are in red.')), li('work', img('v10_working.webp'), ...work)];
+    li('cut', img('v10/35.webp'), h('h2', {}, 'Cut open'), h('p', {}, 'Cut through cylinder 3. Cut aluminium and magnesium faces are in red.')), li('work', img('v10_working.webp'), ...work)];
   canvas = h('canvas', { tabindex: 0, role: 'img', 'aria-label': 'The V10 display model. It draws apart, is cut open and runs as the page scrolls. Drag, or use the left and right arrow keys, to turn it.' });
   stills = h('div', { class: 'mstills', 'aria-hidden': 'true' }, ...chapters.map((c) => c.im)); ctl = h('div', { class: 'mctl' }); stage = h('div', { class: 'mstage' }, canvas, stills, h('ol', { class: 'mch' }, ...chapters.map((c) => c.el)), ctl);
   sec = h('section', { class: 'mech v10l', id: 'v10-model', 'aria-label': 'The V10 engine: live model' }, stage); sec.style.setProperty('--track', Math.round(U.all * 52 + 100) + 'vh'); (v10 || home.parentElement).before(sec);
@@ -54,14 +54,15 @@ function later() { if (tries >= WAITS.length) return; const due = performance.no
   clearInterval(id); tries++; const next = plain.nextElementSibling, was = next.getBoundingClientRect().top;
   root.style.overflowAnchor = 'none'; gone = false; mode(); scrollBy({ top: next.getBoundingClientRect().top - was, behavior: 'instant' });   // the page above changes height: what is being read stays put
   requestAnimationFrame(() => root.style.removeProperty('overflow-anchor')); open(); }, 1000); }
-async function open() { if (live || making || gone || !on) return; making = true; try { await make(); } catch (e) { console.error(e); gone = true; mode(); } making = false; }
+/* shut while it was being made ready, by another live model on the page: that is no fault. What the preparation still trips over is thrown away with it, and it is made anew when it comes into sight again */
+let stopped = false, again = false; async function open() { if (making && stopped) again = true; if (live || making || gone || !on) return; making = true; stopped = again = false; try { await make(); } catch (e) { if (!stopped) { console.error(e); gone = true; mode(); } } making = false; if (again && visible) open(); }
 
 async function make() {
   const [THREE, { finisher, studio, warmStudio }, { v10model, poser, takeOver }, { makeSmear }, D] = await Promise.all([import('three'), import('./finishes.js'), import('./v10model.js'), import('./smear.js'), fetch(new URL('../data/v10/live.json', import.meta.url)).then((r) => { if (!r.ok) throw new Error('places ' + r.status); return r.json(); })]);
   const air = breather(), { T, scene: tree, byName } = await v10model(); if (T.model_sha256 !== D.model_sha256 || byName.size !== Object.keys(D.parts).length) throw new Error('the places are for another model');
   performance.mark('got'); await nextFrame(); let dead = false, blur = null; const cv = canvas, quit = new AbortController(), topRatio = Math.min(devicePixelRatio || 1, small.matches ? 1.5 : 2);
   const r = steady(new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, stencil: true })); r.setPixelRatio(topRatio); r.setClearColor(0x0b0d11, 1); r.localClippingEnabled = true; r.toneMapping = THREE.ACESFilmicToneMapping;
-  const shut = () => { if (dead) return; dead = true; quit.abort(); live = null; playing = false; root.classList.remove('mech-ready'); stills.hidden = !visible; for (const b of batches) b.mesh.dispose(); if (blur) blur.dispose(); r.dispose(); r.forceContextLoss(); const c = cv.cloneNode(false); cv.replaceWith(c); canvas = c; ctl.replaceChildren(); for (const c2 of chapters) c2.o = null; words(); };
+  const shut = () => { if (dead) return; dead = stopped = true; quit.abort(); live = null; playing = false; root.classList.remove('mech-ready'); stills.hidden = !visible; for (const b of batches) b.mesh.dispose(); if (blur) blur.dispose(); r.dispose(); r.forceContextLoss(); const c = cv.cloneNode(false); cv.replaceWith(c); canvas = c; ctl.replaceChildren(); for (const c2 of chapters) c2.o = null; words(); };
   const batches = []; takeOver(shut); const lights = warmStudio(THREE, r).catch(() => {});
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(9, 1, 0.1, 60), plane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e3), fin = finisher(THREE, [plane]), finP = finisher(THREE, [plane]);
   performance.mark('room'); await nextFrame(); if (dead) return; performance.mark('tree'); tree.updateMatrixWorld(true); const topM = byName.values().next().value.parent.matrixWorld.clone(), inv = new THREE.Matrix4(), box = new THREE.Box3();

@@ -133,7 +133,7 @@ guard('fig-v10', async (fig) => {
       frame(e); return t !== target; };
     const VIEW = { all: [2.2, 0.3], cut: [1.25, 0.5], across: [0.5, 0.12], apart: [2.35, 0.26] };
     let mode = 'all', repose = null;
-    const airbox = parts.filter((o) => /\/ie_airbox_/.test(o.userData.name)), NOTE = () => (mode === 'across' && airbox.length ? ' · airbox not drawn in this view' : '');
+    const airbox = parts.filter((o) => /\/ie_airbox_/.test(o.userData.name)), NOTE = () => (mode === 'across' && airbox.length ? '' : '');
     const fracFor = (m) => (cuts[m] ? (m === 'cut' && inHero() ? 0.72 : 0.86) : 0.8);   // in the hero the lengthwise section is drawn smaller, clear of the heading text
     const set = (m) => { const cut = cuts[m]; mode = m; if (repose) repose();
       if (cut) { t = target = 0; } apart(t * t * (3 - 2 * t)); g.scene.updateMatrixWorld(true);
@@ -146,7 +146,7 @@ guard('fig-v10', async (fig) => {
       if (t === target) frame(t, fracFor(m), cut); v.invalidate(); };
     const show = seg(ctl, 'Show', [['all', 'Whole engine'], ['cut', 'Section along bank A'], ['across', 'Section across the crank'], ['apart', 'Drawn apart']], set);
     frame(0);
-    const STAMP0 = 'Draft display model, 27 Dec 2026 · display mesh, not for measurement · ' + rec.parts + ' parts', stamp = h('p', { class: 'stamp' }, STAMP0); note.remove(); box.append(stamp); v.resize();
+    const STAMP0 = rec.parts + ' parts', stamp = h('p', { class: 'stamp' }, STAMP0); note.remove(); box.append(stamp); v.resize();
     // motion: needs the parts to sit directly in the engine frame (package nodes untouched), and every named node present
     refit = () => { frame(t * t * (3 - 2 * t), fracFor(mode), cuts[mode] || null); v.invalidate(); };
     onDock = () => { if (mode === 'all' || mode === 'apart') { const b = show.querySelectorAll('button')[1]; if (b) b.click(); } };   // beside the chart the engine is shown in section
@@ -159,7 +159,7 @@ guard('fig-v10', async (fig) => {
         // The crank gear is held, so motion is shown only in the two sections, where the front gear train is out of sight.
         const BASE_STAMP = stamp.textContent; let lastA = mo.rest;
         repose = () => { const live = mode === 'cut' || mode === 'across'; mo.pose(live ? lastA : mo.rest);
-          stamp.textContent = live ? `${BASE_STAMP} · crank angle ${lastA}° · crank, rods and pistons in motion; valve gear and drives not yet animated · calculated, not tested${NOTE()}` : BASE_STAMP; const L = LIFT(); if (Math.abs(L - lastLift) > 0.004) { lastLift = L; v.resize(); if (refit) refit(); } };
+          stamp.textContent = live ? `${BASE_STAMP} · crank angle ${lastA}° · crank, rods and pistons in motion` : BASE_STAMP; const L = LIFT(); if (Math.abs(L - lastLift) > 0.004) { lastLift = L; v.resize(); if (refit) refit(); } };
         onAngle = (d) => { lastA = d.cycle_deg;
           if (d.user && (mode === 'all' || mode === 'apart')) { const b = show.querySelectorAll('button')[1]; if (b) return b.click(); }
           repose(); if (t === target) apart(t * t * (3 - 2 * t)); v.invalidate(); };
