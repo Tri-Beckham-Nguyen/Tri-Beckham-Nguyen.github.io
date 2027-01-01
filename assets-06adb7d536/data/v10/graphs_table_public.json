@@ -1,0 +1,570 @@
+{
+ "made_from": "graphs_table.md, corrected 31 Dec 2026",
+ "laps": "dry",
+ "engine": "target",
+ "rows": [
+  {
+   "id": "model",
+   "graph": "My lap model",
+   "channels": [],
+   "result": "not met",
+   "on": {
+    "v10": {
+     "state": "too slow",
+     "line": "On a real 2017 lap my model came out about 13 % too slow. My limit was 2 %.",
+     "source": "the measured speed curve of a Formula One car at Shanghai, Heilmeier and others, EVER 2019"
+    },
+    "spa": {
+     "state": "too slow",
+     "line": "On a real 2017 lap my model came out about 13 % too slow. My limit was 2 %.",
+     "source": "the measured speed curve of a Formula One car at Shanghai, Heilmeier and others, EVER 2019"
+    }
+   },
+   "name": "my lap model"
+  },
+  {
+   "id": "top",
+   "graph": "Speed",
+   "channels": [
+    "speed_kmh"
+   ],
+   "result": "not met",
+   "on": {
+    "v10": {
+     "state": "too high",
+     "line": "Top speed 328 km/h. Reports from Hangar Straight say 305 to 315. Today's layout, not 2005's.",
+     "source": "drivers' laps on Crash.net and Autosport, and the Brembo circuit card for Silverstone, 2005 season data"
+    },
+    "spa": {
+     "state": "fits",
+     "line": "Top speed 329 km/h, a driver reported 330. Before Eau Rouge I reach 319. The fastest car in the 2005 speed trap there had 317, exact place not given.",
+     "source": "a driver's lap on Crash.net, year not given; the trap: Autosport, 2005"
+    }
+   },
+   "name": "top speed",
+   "note": "Top speed fits at Spa only, so I count it as not fitting."
+  },
+  {
+   "id": "corners_spa",
+   "graph": "Speed",
+   "channels": [
+    "speed_kmh"
+   ],
+   "result": "not met",
+   "on": {
+    "spa": {
+     "state": "partly",
+     "line": "Les Combes, Malmedy, Rivage and Pouhon are within 10 %. La Source is 13 to 41 % too fast and Fagnes 8 to 11 %. Stavelot is 13 to 22 % too slow.",
+     "source": "reports on Crash.net, in the 2005 preview of Autosport, and by a team engineer in 2005"
+    }
+   },
+   "name": "corner speeds at Spa"
+  },
+  {
+   "id": "corners_v10",
+   "graph": "Speed",
+   "channels": [
+    "speed_kmh"
+   ],
+   "result": "not met",
+   "on": {
+    "v10": {
+     "state": "partly",
+     "line": "It's today's layout, not 2005's, so only four corners compare. Stowe and Luffield are within 10 %. Copse is 19 % too fast, Becketts 10 to 14 % too slow. The reports differ by up to 30 %.",
+     "source": "reports on Crash.net and Autosport, partly on V8 cars of 2006"
+    }
+   },
+   "name": "corner speeds at Silverstone"
+  },
+  {
+   "id": "rpm_high",
+   "graph": "Engine speed",
+   "channels": [
+    "engine_speed_rpm"
+   ],
+   "result": "met",
+   "on": {
+    "v10": {
+     "state": "fits",
+     "line": "My highest is within 5 % of the 19,100 to 19,300 rpm Honda measured. The rev limit is my own input, so this is a weak check.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 14"
+    },
+    "spa": {
+     "state": "fits",
+     "line": "My highest is within 5 % of the 19,100 to 19,300 rpm Honda measured. The rev limit is my own input, so this is a weak check.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 14"
+    }
+   },
+   "name": "highest engine speed"
+  },
+  {
+   "id": "rpm_low",
+   "graph": "Engine speed",
+   "channels": [
+    "engine_speed_rpm"
+   ],
+   "result": "not met",
+   "on": {
+    "v10": {
+     "state": "too high",
+     "line": "My lowest is 14,057 rpm. Honda measured about 10,000 in one slow corner, on another circuit.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 14"
+    },
+    "spa": {
+     "state": "too high",
+     "line": "My lowest is 11,427 rpm. Honda measured about 10,000 in one slow corner, on another circuit.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 14"
+    }
+   },
+   "name": "lowest engine speed"
+  },
+  {
+   "id": "upshift",
+   "graph": "Engine speed",
+   "channels": [
+    "engine_speed_rpm"
+   ],
+   "result": "not met",
+   "on": {
+    "v10": {
+     "state": "too high",
+     "line": "It drops 3,270 to 3,650 rpm at an upshift. Honda measured 1,750 to 3,050. That's a difference between the cars: I have six gears like Renault in 2005, Honda had seven.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, papers 14, 16 and 26; gears: Autosport, November 2005"
+    },
+    "spa": {
+     "state": "too high",
+     "line": "It drops 3,270 to 3,650 rpm at an upshift. Honda measured 1,750 to 3,050. That's a difference between the cars: I have six gears like Renault in 2005, Honda had seven.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, papers 14, 16 and 26; gears: Autosport, November 2005"
+    }
+   },
+   "name": "drop at an upshift"
+  },
+  {
+   "id": "gear",
+   "graph": "Gear",
+   "channels": [
+    "gear"
+   ],
+   "result": "not met",
+   "on": {
+    "v10": {
+     "state": "fits",
+     "line": "Becketts and Luffield are in the reported gear. At Copse two reports say 6th like mine, one of 2006 says 5th. My top gear is 6, like Renault's in 2005, the reports name 7.",
+     "source": "drivers' laps and previews, partly without a year; Renault's six gears: Autosport, November 2005"
+    },
+    "spa": {
+     "state": "partly",
+     "line": "5 of 7 corners are in the reported gear. My limit was 3 of 4. Pouhon and Stavelot are one off. My top gear is 6, like Renault's in 2005, the reports name 7.",
+     "source": "drivers' laps and previews, partly without a year; Renault's six gears: Autosport, November 2005"
+    }
+   },
+   "name": "gears",
+   "note": "Gears fit at Silverstone only, and only three corners compare there, so I count it as not fitting."
+  },
+  {
+   "id": "throttle",
+   "graph": "Throttle",
+   "channels": [
+    "throttle_0_to_1"
+   ],
+   "result": "not met",
+   "on": {
+    "v10": {
+     "state": "no public data",
+     "line": "Full throttle for 50 % of the lap. I found no figure for Silverstone that I could read in full.",
+     "source": ""
+    },
+    "spa": {
+     "state": "too low",
+     "line": "Full throttle for 53 % of the lap. Honda puts Spa in its class of 70 % and more.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 6"
+    }
+   },
+   "name": "share of full throttle"
+  },
+  {
+   "id": "brake",
+   "graph": "Brake",
+   "channels": [
+    "brake_0_to_1"
+   ],
+   "result": "not met",
+   "on": {
+    "v10": {
+     "state": "too high",
+     "line": "I brake for 18.9 % of the lap. The brake card says 14 %. Today's layout, not 2005's.",
+     "source": "Brembo circuit card for Silverstone, 2005 season data"
+    },
+    "spa": {
+     "state": "no public data",
+     "line": "My only figure for this is from Silverstone.",
+     "source": ""
+    }
+   },
+   "name": "share of braking"
+  },
+  {
+   "id": "brake_g",
+   "graph": "Forwards",
+   "channels": [
+    "forward_g"
+   ],
+   "result": "not met",
+   "on": {
+    "v10": {
+     "state": "too high",
+     "line": "Braking reaches 6.3 g. The brake card has 4.3 at most. Today's layout, not 2005's.",
+     "source": "Brembo circuit card for Silverstone, 2005 season data"
+    },
+    "spa": {
+     "state": "too high",
+     "line": "Braking reaches 6.6 g. Honda writes up to 5.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 20"
+    }
+   },
+   "name": "braking g"
+  },
+  {
+   "id": "drive_g",
+   "graph": "Forwards",
+   "channels": [
+    "forward_g"
+   ],
+   "result": null,
+   "on": {
+    "v10": {
+     "state": "no public data",
+     "line": "Pulling away: I found no measured figure from those years.",
+     "source": ""
+    },
+    "spa": {
+     "state": "no public data",
+     "line": "Pulling away: I found no measured figure from those years.",
+     "source": ""
+    }
+   }
+  },
+  {
+   "id": "side_g",
+   "graph": "Sideways",
+   "channels": [
+    "sideways_g"
+   ],
+   "result": null,
+   "on": {
+    "v10": {
+     "state": "no public data",
+     "line": "I found no measured figure from those years.",
+     "source": ""
+    },
+    "spa": {
+     "state": "no public data",
+     "line": "I found no measured figure from those years.",
+     "source": ""
+    }
+   }
+  },
+  {
+   "id": "rear_fast",
+   "graph": "Rear wheels",
+   "channels": [
+    "load_rear_left_N",
+    "load_rear_right_N"
+   ],
+   "result": "not met",
+   "on": {
+    "v10": {
+     "state": "too high",
+     "line": "At 310 km/h each rear wheel carries 7.2 kN. Honda measured 6.0 to 6.2 in 2005, circuit not named. I had no limit for this one, so I used the one for downforce, 15 %.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 22"
+    },
+    "spa": {
+     "state": "too high",
+     "line": "At 310 km/h each rear wheel carries 7.2 kN. Honda measured 6.0 to 6.2 in 2005, circuit not named. I had no limit for this one, so I used the one for downforce, 15 %.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 22"
+    }
+   },
+   "name": "rear load at speed"
+  },
+  {
+   "id": "rear_slow",
+   "graph": "Rear wheels",
+   "channels": [
+    "load_rear_left_N",
+    "load_rear_right_N"
+   ],
+   "result": null,
+   "on": {
+    "v10": {
+     "state": "not judged",
+     "line": "In slow corners my outer rear wheel carries 2.5 to 3.2 kN, Honda measured 3.5 to 4.4. I had set no limit for this.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 22"
+    },
+    "spa": {
+     "state": "not judged",
+     "line": "In slow corners my outer rear wheel carries 2.5 to 3.2 kN, Honda measured 3.5 to 4.4. I had set no limit for this.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 22"
+    }
+   }
+  },
+  {
+   "id": "downforce",
+   "graph": "Downforce",
+   "channels": [
+    "downforce_N"
+   ],
+   "result": "met",
+   "on": {
+    "v10": {
+     "state": "fits",
+     "line": "13.0 kN at 250 km/h. Honda gives 12.5 for an older car.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 4, car of 2001 to 2002"
+    },
+    "spa": {
+     "state": "fits",
+     "line": "13.0 kN at 250 km/h. Honda gives 12.5 for an older car.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 4, car of 2001 to 2002"
+    }
+   },
+   "name": "downforce"
+  },
+  {
+   "id": "oil",
+   "graph": "Oil pressure",
+   "channels": [
+    "oil_pressure_bar",
+    "oil_pressure_worst_bar"
+   ],
+   "result": null,
+   "on": {
+    "v10": {
+     "state": "my own input",
+     "line": "The 9 bar is from the 900 kPa Honda set. I found no public trace along a lap.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 7"
+    },
+    "spa": {
+     "state": "my own input",
+     "line": "The 9 bar is from the 900 kPa Honda set. Mine dips to 6.8 at low engine speed. I found no public trace along a lap.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 7"
+    }
+   }
+  },
+  {
+   "id": "water",
+   "graph": "Water and oil",
+   "channels": [
+    "water_temp_C"
+   ],
+   "result": null,
+   "on": {
+    "v10": {
+     "state": "my own input",
+     "line": "Water: about 120 °C, from a report. The heat that goes into it is assumed.",
+     "source": "Autosport, on the V8 years"
+    },
+    "spa": {
+     "state": "my own input",
+     "line": "Water: about 120 °C, from a report. The heat that goes into it is assumed.",
+     "source": "Autosport, on the V8 years"
+    }
+   }
+  },
+  {
+   "id": "water_swing",
+   "graph": "Water and oil",
+   "channels": [
+    "water_temp_C"
+   ],
+   "result": "not met",
+   "on": {
+    "v10": {
+     "state": "fits",
+     "line": "Water rises and falls by 11.0 °C. Another car measured 7.8, and I allowed 1.5 times that. The heat behind mine is assumed.",
+     "source": "a Dallara car, Modelica Conference 2023, circuit not named"
+    },
+    "spa": {
+     "state": "too high",
+     "line": "Water rises and falls by 12.5 °C. Another car measured 7.8, and I allowed 1.5 times that. The heat behind mine is assumed.",
+     "source": "a Dallara car, Modelica Conference 2023, circuit not named"
+    }
+   },
+   "name": "rise and fall of the water",
+   "note": "The water's rise and fall fits at Silverstone only, so I count it as not fitting. The heat going into the water is assumed, and it decides this result: with a low share the swing fits, with the middle and the high one it doesn't."
+  },
+  {
+   "id": "oil_temp",
+   "graph": "Water and oil",
+   "channels": [
+    "oil_temp_C"
+   ],
+   "result": null,
+   "on": {
+    "v10": {
+     "state": "my own input",
+     "line": "Oil: 130 °C, 20 above a report. I found no public figure for its rise and fall.",
+     "source": "Autosport, on the V8 years"
+    },
+    "spa": {
+     "state": "my own input",
+     "line": "Oil: 130 °C, 20 above a report. I found no public figure for its rise and fall.",
+     "source": "Autosport, on the V8 years"
+    }
+   }
+  },
+  {
+   "id": "fuelp",
+   "graph": "Fuel pressure",
+   "channels": [
+    "fuel_pressure_bar"
+   ],
+   "result": null,
+   "on": {
+    "v10": {
+     "state": "my own input",
+     "line": "The 50 bar is the pressure Honda used in 2005. I found no public figure for its rise and fall.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 15"
+    },
+    "spa": {
+     "state": "my own input",
+     "line": "The 50 bar is the pressure Honda used in 2005. I found no public figure for its rise and fall.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 15"
+    }
+   }
+  },
+  {
+   "id": "afr",
+   "graph": "Air-fuel ratio",
+   "channels": [
+    "air_fuel_ratio"
+   ],
+   "result": null,
+   "on": {
+    "v10": {
+     "state": "my own input",
+     "line": "13.1 is Honda's setting for best power.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 14"
+    },
+    "spa": {
+     "state": "my own input",
+     "line": "13.1 is Honda's setting for best power.",
+     "source": "Honda R&D Technical Review 2009, F1 Special, paper 14"
+    }
+   }
+  },
+  {
+   "id": "fuel",
+   "graph": "Fuel used",
+   "channels": [
+    "fuel_used_pct_of_lap"
+   ],
+   "result": "not met",
+   "on": {
+    "v10": {
+     "state": "too low",
+     "line": "My car uses less per kilometre than a report on Silverstone 2005, by more than the 10 % I allowed. Today's layout, not 2005's.",
+     "source": "Autosport, July 2005"
+    },
+    "spa": {
+     "state": "no public data",
+     "line": "My only figure for this is from Silverstone.",
+     "source": ""
+    }
+   },
+   "name": "fuel used"
+  },
+  {
+   "id": "disc_high",
+   "graph": "Front brake disc",
+   "channels": [
+    "brake_disc_front_C"
+   ],
+   "result": "not met",
+   "on": {
+    "v10": {
+     "state": "too low",
+     "line": "My highest is 759 °C. The brake card says 900 and doesn't say if that was measured. Today's layout, not 2005's.",
+     "source": "Brembo circuit card for Silverstone, 2005 season data"
+    },
+    "spa": {
+     "state": "not compared",
+     "line": "My highest is 812 °C. I found no figure for Spa. On twelve other circuits the brake cards say 850 to 1,000 and don't say if that was measured.",
+     "source": "Brembo circuit cards, 2005 season data"
+    }
+   },
+   "name": "hottest brake disc"
+  },
+  {
+   "id": "disc_low",
+   "graph": "Front brake disc",
+   "channels": [
+    "brake_disc_front_C"
+   ],
+   "result": null,
+   "on": {
+    "v10": {
+     "state": "no public data",
+     "line": "Coolest point: I found no figure from those years.",
+     "source": ""
+    },
+    "spa": {
+     "state": "no public data",
+     "line": "Coolest point: I found no figure from those years.",
+     "source": ""
+    }
+   }
+  },
+  {
+   "id": "gap",
+   "graph": "Gap",
+   "channels": [
+    "gap_m"
+   ],
+   "result": null,
+   "on": {
+    "v10": {
+     "state": "nothing to compare",
+     "line": "It's the difference between two laps, so there's nothing to compare.",
+     "source": ""
+    },
+    "spa": {
+     "state": "nothing to compare",
+     "line": "It's the difference between two laps, so there's nothing to compare.",
+     "source": ""
+    }
+   }
+  }
+ ],
+ "strips": {
+  "speed_kmh": {
+   "v10": {
+    "line": "Today's layout, not 2005's. Stowe and Luffield fit. Top speed is 4 to 8 % too high and Copse 19 % too fast, Becketts is too slow.",
+    "source": "reports by drivers and the press, and a brake card"
+   },
+   "spa": {
+    "line": "Top speed and 4 of 7 corners fit. La Source is at least 13 % too fast, Stavelot at least 13 % too slow.",
+    "source": "reports by drivers and the press"
+   }
+  },
+  "engine_speed_rpm": {
+   "v10": {
+    "line": "My highest fits, but the rev limit is my own input. My lowest is too high, and it drops too far at an upshift.",
+    "source": "Honda R&D Technical Review 2009, F1 Special, papers 14, 16 and 26"
+   },
+   "spa": {
+    "line": "My highest fits, but the rev limit is my own input. My lowest is too high, and it drops too far at an upshift.",
+    "source": "Honda R&D Technical Review 2009, F1 Special, papers 14, 16 and 26"
+   }
+  },
+  "water_temp_C": {
+   "v10": {
+    "line": "Both levels are my own input. The water's rise and fall fits what another car measured, but its heat is assumed.",
+    "source": "Autosport for the levels, Modelica Conference 2023 for the rise and fall"
+   },
+   "spa": {
+    "line": "Both levels are my own input. The water's rise and fall is larger than I allowed, and its heat is assumed.",
+    "source": "Autosport for the levels, Modelica Conference 2023 for the rise and fall"
+   }
+  }
+ },
+ "date": "2026-12-31"
+}

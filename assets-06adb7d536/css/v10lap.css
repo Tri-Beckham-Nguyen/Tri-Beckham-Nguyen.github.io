@@ -94,3 +94,5 @@
 .lap-ledes { display: grid; gap: 0 36px; margin: 14px 0 22px; } .lap-ledes .lap-lede { margin: 0; } .lap-ledes .lap-lede + .lap-lede { margin-top: 10px; }
 @media (min-width: 1180px) { .lap-ledes { grid-template-columns: minmax(0, 72ch) minmax(0, 72ch); max-width: calc(100% - 360px); } .lap-ledes .lap-lede + .lap-lede { margin-top: 0; } }
 @media (min-width: 1500px) { .lap-ledes { max-width: calc(100% - 440px); } }
+/* Follow before the film scene is there */
+.lap.ready.later:not(.map2, .flat) .lap-3d.chase .lap-wait { opacity: 1; place-items: start center; padding-top: 14px; } .lap-wait span { padding: 5px 14px; border-radius: 4px; background: rgb(11 13 16 / 0.82); color: #fff; }
