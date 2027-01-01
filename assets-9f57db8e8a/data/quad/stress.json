@@ -1,0 +1,12 @@
+{
+ "arm": {
+  "nodes": 61617,
+  "load_N": 20.6,
+  "largest_drawn_MPa": 21.247
+ },
+ "plate": {
+  "nodes": 108657,
+  "load_N": 24.525,
+  "largest_drawn_MPa": 2.321
+ }
+}

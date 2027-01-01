@@ -1,0 +1,58 @@
+{
+ "title": "Turbofan burner heat balance: numbers behind the calculation note",
+ "revision": "Burner study at the Rev C design point; adopted into Rev D",
+ "basis": "A personal design study. Results are calculated, not tested.",
+ "inputs": {
+  "burner_exit_temperature_K": 1684.0,
+  "fuel_heating_value_MJ_kg": 43.0,
+  "cp_cold_J_kgK": 1005.0,
+  "gamma_cold": 1.4,
+  "cp_hot_J_kgK": 1148.0,
+  "gamma_hot": 1.3333,
+  "cp_products_fit_J_kgK": 1271.05,
+  "efficiency": {
+   "burner": 0.995
+  }
+ },
+ "burner_study_at_rev_C_point": {
+  "fuel_air_ratio": 0.024289,
+  "T3_K": 896.517,
+  "p3_kPa": 3631.488,
+  "exit_temperature_K": {
+   "earlier_relation": 1650.0,
+   "equilibrium_n_dodecane": 1708.0,
+   "equilibrium_scaled_to_jet_a_heating_value": 1684.4,
+   "constant_hot_cp": 1810.4,
+   "adiabatic_flame": 1712.0,
+   "liquid_fuel": 1701.6
+  },
+  "slope_K_per_unit_fuel_air_ratio": 29417,
+  "slope_K_per_unit_burner_efficiency": 796,
+  "efficiency_sweep": [
+   {
+    "efficiency": 0.97,
+    "exit_temperature_K": 1688.1
+   },
+   {
+    "efficiency": 0.98,
+    "exit_temperature_K": 1696.1
+   },
+   {
+    "efficiency": 0.99,
+    "exit_temperature_K": 1704.1
+   },
+   {
+    "efficiency": 0.995,
+    "exit_temperature_K": 1708.0
+   },
+   {
+    "efficiency": 0.999,
+    "exit_temperature_K": 1711.2
+   },
+   {
+    "efficiency": 1.0,
+    "exit_temperature_K": 1712.0
+   }
+  ]
+ }
+}
