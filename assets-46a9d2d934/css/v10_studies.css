@@ -8,3 +8,4 @@
 /* The lesson under Studies on the rocket, electric drive and turbofan pages */
 .vx .vx-lesson { max-width: 62ch; margin: 18px 0 30px; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.45; color: var(--ink); }
 .vx .vx-foot { margin: 22px 0 0; color: var(--ink-2); }
+.vx h2 + .vx-g { margin-top: 30px; }

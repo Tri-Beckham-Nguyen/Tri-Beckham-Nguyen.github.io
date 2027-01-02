@@ -11,14 +11,14 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Electric drive studies · Tri Nguyen</title>
 <meta name="description" content="Six calculations behind my electric drive unit, to turn and to change: motor, rotor, cooling and gears.">
-<link rel="preload" as="font" type="font/woff2" href="./assets-3a04cff977/fonts/big-shoulders-display-latin.woff2" crossorigin>
-<link rel="stylesheet" href="./assets-3a04cff977/css/hero3d.css">
-<link rel="stylesheet" href="./assets-3a04cff977/css/project3d.css">
-<link rel="stylesheet" href="./assets-3a04cff977/css/study.css">
-<link rel="stylesheet" href="./assets-3a04cff977/css/v10_studies.css">
-<link rel="stylesheet" href="./assets-3a04cff977/css/studies_fold.css">
-<link rel="stylesheet" href="./assets-3a04cff977/css/electric_studies.css">
-<script type="importmap">{"imports":{"three":"./assets-3a04cff977/vendor/three/build/three.module.min.js"}}</script>
+<link rel="preload" as="font" type="font/woff2" href="./assets-46a9d2d934/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets-46a9d2d934/css/hero3d.css">
+<link rel="stylesheet" href="./assets-46a9d2d934/css/project3d.css">
+<link rel="stylesheet" href="./assets-46a9d2d934/css/study.css">
+<link rel="stylesheet" href="./assets-46a9d2d934/css/v10_studies.css">
+<link rel="stylesheet" href="./assets-46a9d2d934/css/studies_fold.css">
+<link rel="stylesheet" href="./assets-46a9d2d934/css/electric_studies.css">
+<script type="importmap">{"imports":{"three":"./assets-46a9d2d934/vendor/three/build/three.module.min.js"}}</script>
 </head>
 <body>
 <a class="skip" href="#electric-prius">Skip to the first study</a>
@@ -29,7 +29,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs electric-s off" id="electric-prius" aria-labelledby="electric-fp-h"><h3 id="electric-fp-h">Testing my field program on a real Prius motor</h3><p class="vx-d">Motor · 29 Dec 2026</p>
 <p class="vs-l">All my motor results come from my own field program. So I gave it a motor that others had already measured, the one in the fourth-generation Toyota Prius. My answers were saved before I opened the measured curves.</p>
 <div class="vs-s">
-<div><img decoding="async" class="electric-p" src="./assets-3a04cff977/img/electric/electric_prius_still.webp" alt="Torque of the Prius motor against current angle, measured and calculated" loading="lazy" width="1000" height="540"><svg class="electric-c" data-torque role="img" aria-label="Torque of the Prius motor against current angle, measured and calculated"></svg><div class="electric-key"><span><i class="dot"></i>measured</span><span><i class="a"></i>my own field program</span><span><i class="thin"></i>thin grey: the other currents</span></div>
+<div><img decoding="async" class="electric-p" src="./assets-46a9d2d934/img/electric/electric_prius_still.webp" alt="Torque of the Prius motor against current angle, measured and calculated" loading="lazy" width="1000" height="540"><svg class="electric-c" data-torque role="img" aria-label="Torque of the Prius motor against current angle, measured and calculated"></svg><div class="electric-key"><span><i class="dot"></i>measured</span><span><i class="a"></i>my own field program</span><span><i class="thin"></i>thin grey: the other currents</span></div>
 <div class="vs-u" data-live><span role="group" data-box aria-label="Current, amperes"></span></div>
 <label class="vs-i"><span>Current angle</span><input type="range" min="0" max="16" step="1" aria-label="Current angle"><span data-ang></span></label></div>
 <div class="vs-g"><p class="vs-n"><span>measured <b data-m></b> N m</span><span>calculated <b data-o></b> N m</span></p><svg class="low" data-err role="img" aria-label="Difference between calculated and measured torque in percent"></svg>
@@ -43,7 +43,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs electric-s off" id="electric-magnet-choice" aria-labelledby="electric-sb-h"><h3 id="electric-sb-h">Choosing where the magnets go</h3><p class="vx-d">Motor · 28 Dec 2026</p>
 <p class="vs-l">I sized two motors for 250 kW: one with the magnets on the rotor, one with them buried inside it. I wrote the rule first: if the weights are within 10 %, the one that’s easier to spin up wins.</p>
 <div class="vs-s">
-<div><div class="vs-v"><img decoding="async" src="./assets-3a04cff977/img/electric/electric_magnet_choice_still.webp" alt="The two motors as outlines to scale, end view and side view: the surface motor is narrower and longer" loading="lazy" width="1000" height="753"><canvas role="img" aria-label="The two motors drawn to scale as end view and side view, with a marker that turns as each speeds up under the same push"></canvas></div>
+<div><div class="vs-v"><img decoding="async" src="./assets-46a9d2d934/img/electric/electric_magnet_choice_still.webp" alt="The two motors as outlines to scale, end view and side view: the surface motor is narrower and longer" loading="lazy" width="1000" height="753"><canvas role="img" aria-label="The two motors drawn to scale as end view and side view, with a marker that turns as each speeds up under the same push"></canvas></div>
 <div class="vs-u" data-live><button type="button" class="btn" data-play>Push both again</button></div>
 <p class="vs-w">Outlines to scale. Both rotors get the same push, felt at the gearbox shaft. The surface motor gains speed twice as fast, since its rotor resists only half as much there.</p></div>
 <div class="vs-g"><div class="vs-u" data-live><span role="group" aria-label="Compare"><button type="button" data-k="0" aria-pressed="true">Spin-up</button><button type="button" data-k="1" aria-pressed="false">Smoothness</button><button type="button" data-k="2" aria-pressed="false">Torque</button><button type="button" data-k="3" aria-pressed="false">Weight</button></span></div>
@@ -58,7 +58,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs electric-s off" id="electric-sleeve" aria-labelledby="electric-sl-h"><h3 id="electric-sl-h">Keeping the magnets on at 36,000 rpm</h3><p class="vx-d">Rotor · 28 Dec 2026</p>
 <p class="vs-l">The magnets sit on the outside of the shaft, so at speed they basically want to fly off. A carbon-fibre sleeve holds them. The edge of each magnet presses into it, so I made two small changes.</p>
 <div class="vs-s">
-<div><div class="vs-v"><img decoding="async" src="./assets-3a04cff977/img/electric/electric_sleeve_still.webp" alt="Calculated pressure in the glass and carbon over the edges of two magnets" loading="lazy" width="1000" height="753"><canvas role="img" aria-label="Cut through the edges of two magnet pieces, the glass layer and the carbon sleeve, coloured by calculated stress"></canvas><span class="vs-r" hidden></span></div>
+<div><div class="vs-v"><img decoding="async" src="./assets-46a9d2d934/img/electric/electric_sleeve_still.webp" alt="Calculated pressure in the glass and carbon over the edges of two magnets" loading="lazy" width="1000" height="753"><canvas role="img" aria-label="Cut through the edges of two magnet pieces, the glass layer and the carbon sleeve, coloured by calculated stress"></canvas><span class="vs-r" hidden></span></div>
 <div class="vs-k"><div data-bar></div><span data-lo></span><span data-hi></span></div>
 <div class="vs-u" data-live><span role="group" aria-label="Colour"><button type="button" data-f="8" aria-pressed="false">Pull along the fibres</button><button type="button" data-f="9" aria-pressed="true">Pressure on the sleeve</button></span><span role="group" aria-label="View"><button type="button" data-z="0" aria-pressed="true">Magnet edge</button><button type="button" data-z="1" aria-pressed="false">Wider</button></span></div>
 <p class="vs-w">The final sleeve, cut across the shaft, at 36,000 rpm and hot. Touch or point at it to read the stress.</p></div>
@@ -76,7 +76,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs electric-s off" id="electric-shaft-oil" aria-labelledby="electric-so-h"><h3 id="electric-so-h">A shaft that stirs its own oil</h3><p class="vx-d">Rotor · 29 Dec 2026</p>
 <p class="vs-l">At 30,000 rpm, the oil in the shaft is pressed outwards with about 10,000 times its weight. Warm oil is lighter, so it goes to the middle, and cold oil takes its place at the wall. Basically, the shaft stirs its own coolant.</p>
 <div class="vs-s">
-<div><div class="vs-v"><img decoding="async" src="./assets-3a04cff977/img/electric/electric_shaft_oil_still.webp" alt="Calculated temperature of the oil in a cut through the spinning shaft" loading="lazy" width="1000" height="753"><canvas role="img" aria-label="Cut through the oil in the spinning shaft, coloured by temperature: thin warm streams leave the wall for the middle"></canvas></div>
+<div><div class="vs-v"><img decoding="async" src="./assets-46a9d2d934/img/electric/electric_shaft_oil_still.webp" alt="Calculated temperature of the oil in a cut through the spinning shaft" loading="lazy" width="1000" height="753"><canvas role="img" aria-label="Cut through the oil in the spinning shaft, coloured by temperature: thin warm streams leave the wall for the middle"></canvas></div>
 <div class="vs-k"><div data-bar></div><span data-lo></span><span data-hi></span></div>
 <div class="vs-u" data-live><button type="button" class="btn" data-play>Stop turning</button></div>
 <p class="vs-w">One moment of the calculated flow, bore 20 mm across. The picture turns as one piece for show; the pattern itself is a still.</p></div>
@@ -91,7 +91,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs electric-s off" id="electric-cooling-plate" aria-labelledby="electric-cp-h"><h3 id="electric-cp-h">Four plates to cool the switches</h3><p class="vx-d">Inverter and faults · 28 to 30 Dec 2026</p>
 <p class="vs-l">The inverter’s switches sit on a plate with water in fine channels. It took four versions.</p>
 <div class="vs-s">
-<div><img decoding="async" class="electric-p" src="./assets-3a04cff977/img/electric/electric_cooling_plate_still.webp" alt="Cut through the plate’s channels, drawn to scale" loading="lazy" width="1000" height="540"><svg class="electric-c electric-still" data-cut role="img" aria-label="Cut through the plate’s channels, drawn to scale"></svg>
+<div><img decoding="async" class="electric-p" src="./assets-46a9d2d934/img/electric/electric_cooling_plate_still.webp" alt="Cut through the plate’s channels, drawn to scale" loading="lazy" width="1000" height="540"><svg class="electric-c electric-still" data-cut role="img" aria-label="Cut through the plate’s channels, drawn to scale"></svg>
 <div class="vs-u" data-live><span role="group" aria-label="Version"><button type="button" data-n="0" aria-pressed="false">First</button><button type="button" data-n="1" aria-pressed="false">Copper</button><button type="button" data-n="2" aria-pressed="false">New modules</button><button type="button" data-n="3" aria-pressed="true">Aluminium</button></span></div>
 <p class="vs-w" data-size></p></div>
 <div class="vs-g"><p class="electric-h">Hottest switch at 200 N m, °C. Limit 150</p><div data-b></div><p class="vs-w" data-say aria-live="polite"></p>
@@ -104,7 +104,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs electric-s off" id="electric-gear-teeth" aria-labelledby="electric-gt-h"><h3 id="electric-gt-h">How close the gear teeth come to breaking</h3><p class="vx-d">Gears · 28 Dec 2026</p>
 <p class="vs-l">Two pairs of gears turn 14.2 turns of the motor into one at the output. A tooth can break off at its root or wear pits into its face, so I calculated both.</p>
 <div class="vs-s">
-<div><div class="vs-v"><img decoding="async" src="./assets-3a04cff977/img/electric/electric_gear_teeth_still.webp" alt="The four gears of the two stages in mesh" loading="lazy" width="1000" height="753"><canvas role="img" aria-label="The four gears turning together, drawn with their real numbers of teeth"></canvas></div>
+<div><div class="vs-v"><img decoding="async" src="./assets-46a9d2d934/img/electric/electric_gear_teeth_still.webp" alt="The four gears of the two stages in mesh" loading="lazy" width="1000" height="753"><canvas role="img" aria-label="The four gears turning together, drawn with their real numbers of teeth"></canvas></div>
 <div class="vs-u" data-live><button type="button" class="btn" data-play>Stop</button><span role="group" aria-label="Look at"><button type="button" data-z="0" aria-pressed="true">Both stages</button><button type="button" data-z="1" aria-pressed="false">First pair</button><button type="button" data-z="2" aria-pressed="false">Second pair</button></span></div>
 <p class="vs-w">Tooth shapes to scale, slowed down. Blue pair first, violet pair second, on the same middle shaft.</p></div>
 <div class="vs-g"><p class="electric-h">Safety against a tooth breaking. At least 1.4</p><div data-root></div><p class="electric-h">Safety against pitting. At least 1.0</p><div data-flank></div>
@@ -117,12 +117,12 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 
 <p class="vx-end"><a href="./electric3d.html">Electric drive unit</a></p>
 </main>
-<script type="module" src="./assets-3a04cff977/js/electric_prius.js"></script>
-<script type="module" src="./assets-3a04cff977/js/electric_magnet_choice.js"></script>
-<script type="module" src="./assets-3a04cff977/js/electric_sleeve.js"></script>
-<script type="module" src="./assets-3a04cff977/js/electric_shaft_oil.js"></script>
-<script type="module" src="./assets-3a04cff977/js/electric_cooling_plate.js"></script>
-<script type="module" src="./assets-3a04cff977/js/electric_gear_teeth.js"></script>
-<script type="module" src="./assets-3a04cff977/js/fold.js"></script>
+<script type="module" src="./assets-46a9d2d934/js/electric_prius.js"></script>
+<script type="module" src="./assets-46a9d2d934/js/electric_magnet_choice.js"></script>
+<script type="module" src="./assets-46a9d2d934/js/electric_sleeve.js"></script>
+<script type="module" src="./assets-46a9d2d934/js/electric_shaft_oil.js"></script>
+<script type="module" src="./assets-46a9d2d934/js/electric_cooling_plate.js"></script>
+<script type="module" src="./assets-46a9d2d934/js/electric_gear_teeth.js"></script>
+<script type="module" src="./assets-46a9d2d934/js/fold.js"></script>
 </body>
 </html>
