@@ -11,13 +11,13 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3D-printed robotic arm · Tri Nguyen</title>
 <meta name="description" content="I am designing and building this 3D-printed arm, with five joints and a gripper, and writing its inverse-kinematics control in Python. A personal project, in progress.">
-<link rel="preload" as="font" type="font/woff2" href="./assets-cc4a0d145f/fonts/big-shoulders-display-latin.woff2" crossorigin>
-<link rel="stylesheet" href="./assets-cc4a0d145f/css/hero3d.css">
-<link rel="stylesheet" href="./assets-cc4a0d145f/css/project3d.css">
-<link rel="stylesheet" href="./assets-cc4a0d145f/css/scroll.css">
-<link rel="stylesheet" href="./assets-cc4a0d145f/css/modelview.css">
-<script type="importmap">{"imports":{"three":"./assets-cc4a0d145f/vendor/three/build/three.module.min.js"}}</script>
-<link rel="stylesheet" href="./assets-cc4a0d145f/css/fold.css">
+<link rel="preload" as="font" type="font/woff2" href="./assets-20affea706/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets-20affea706/css/hero3d.css">
+<link rel="stylesheet" href="./assets-20affea706/css/project3d.css">
+<link rel="stylesheet" href="./assets-20affea706/css/scroll.css">
+<link rel="stylesheet" href="./assets-20affea706/css/modelview.css">
+<script type="importmap">{"imports":{"three":"./assets-20affea706/vendor/three/build/three.module.min.js"}}</script>
+<link rel="stylesheet" href="./assets-20affea706/css/fold.css">
 </head>
 <body>
 <a class="skip" href="#s1">Skip to the text</a>
@@ -27,27 +27,27 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 </header>
 <main>
 <section class="mech story" aria-label="3D-printed robotic arm: the story"><div class="mstage">
-<ol class="mch"><li data-ch="intro"><p class="kicker">Project · 2026</p><h1><span style="white-space:nowrap">3D-printed</span> robotic arm</h1><p class="pj-lede">I am designing and building this 3D-printed arm, with five joints and a gripper, and writing its inverse-kinematics control in Python. A personal project, in progress.</p><img src="./assets-cc4a0d145f/img/arm/arm_gripper_top.webp" alt="Top view of the arm: the two-finger gripper, and the Raspberry Pi with its servo board and battery pack on the printed tray" width="1448" height="1086"></li><li data-ch="c1"><h2>Gripper</h2><p>Hobby servos drive the joints and a two-finger gripper. The links are 3D-printed.</p><img decoding="async" src="./assets-cc4a0d145f/img/arm/arm_gripper_close.webp" alt="The printed arm and its two-finger gripper, from above" loading="lazy" width="760" height="760"></li><li data-ch="c2"><h2>Electronics</h2><p>A Raspberry Pi with a servo board and a battery pack, on the printed tray beside the base.</p><img decoding="async" src="./assets-cc4a0d145f/img/arm/arm_electronics_close.webp" alt="The Raspberry Pi and servo board on the printed tray" loading="lazy" width="678" height="690"></li></ol></div></section>
+<ol class="mch"><li data-ch="intro"><p class="kicker">Project · 2026</p><h1><span style="white-space:nowrap">3D-printed</span> robotic arm</h1><p class="pj-lede">I am designing and building this 3D-printed arm, with five joints and a gripper, and writing its inverse-kinematics control in Python. A personal project, in progress.</p><img src="./assets-20affea706/img/arm/arm_gripper_top.webp" alt="Top view of the arm: the two-finger gripper, and the Raspberry Pi with its servo board and battery pack on the printed tray" width="1448" height="1086"></li><li data-ch="c1"><h2>Gripper</h2><p>Hobby servos drive the joints and a two-finger gripper. The links are 3D-printed.</p><img decoding="async" src="./assets-20affea706/img/arm/arm_gripper_close.webp" alt="The printed arm and its two-finger gripper, from above" loading="lazy" width="760" height="760"></li><li data-ch="c2"><h2>Electronics</h2><p>A Raspberry Pi with a servo board and a battery pack, on the printed tray beside the base.</p><img decoding="async" src="./assets-20affea706/img/arm/arm_electronics_close.webp" alt="The Raspberry Pi and servo board on the printed tray" loading="lazy" width="678" height="690"></li></ol></div></section>
 <div class="pj">
 
 <section class="an" id="s1" aria-labelledby="s1-h"><div class="an-h"><b>01</b><h2 id="s1-h">Work</h2></div><p class="an-rev">3D printing, Raspberry Pi, Python</p><dl class="mir wide"><div><dt>What it is</dt><dd>A robotic arm with five joints and a gripper that I am designing and fabricating, with inverse-kinematics control written in Python. It is a personal project and still in progress.</dd></div><div><dt>Build</dt><dd>The links, the round base and the electronics tray are 3D-printed. Hobby servos drive the joints and a two-finger gripper, and a Raspberry Pi with a servo board and a battery pack sits on the printed tray beside the base.</dd></div></dl></section>
 <section class="an m3" aria-labelledby="m3-h"><div class="an-h"><b>02</b><h2 id="m3-h" class="sm">The model</h2></div>
 <p class="m3-lede">Each slider moves one joint of the arm. A joint stops before two parts touch.</p>
 <figure class="fig m3-fig" id="fig-m3" data-kind="arm" data-model="robot_arm" data-size="0.3 MB">
-<div class="m3-stage"><picture class="m3-poster"><source media="(max-width: 619px)" srcset="./assets-cc4a0d145f/img/modelview/robot_arm_sq.webp" width="900" height="900"><img decoding="async" src="./assets-cc4a0d145f/img/modelview/robot_arm.webp" alt="" loading="lazy" width="1600" height="900"></picture>
+<div class="m3-stage"><picture class="m3-poster"><source media="(max-width: 619px)" srcset="./assets-20affea706/img/modelview/robot_arm_sq.webp" width="900" height="900"><img decoding="async" src="./assets-20affea706/img/modelview/robot_arm.webp" alt="" loading="lazy" width="1600" height="900"></picture>
 <div class="view"><canvas role="img" aria-label="3D model of the robot arm with its gripper, base and electronics tray. Drag or use the arrow keys to look around it."></canvas></div></div>
 <div class="fig-ctl m3-ctl"></div>
 <figcaption class="fig-note">Recreated from photographs.</figcaption>
 </figure>
 </section>
-<script type="module" src="./assets-cc4a0d145f/js/modelview.js"></script>
+<script type="module" src="./assets-20affea706/js/modelview.js"></script>
 
 <section class="nsrc" id="sources" aria-labelledby="nsrc-h"><details class="fold"><summary><h2 id="nsrc-h">Sources and method</h2> <span class="fold-h">4 entries</span></summary><dl><div><dt>Five joints and a gripper, in progress</dt><dd>My own build; my photos, November 2026</dd></div><div><dt>Inverse kinematics in Python</dt><dd>My own code</dd></div><div><dt>Servos, gripper, Raspberry Pi</dt><dd>The parts of my own arm, in my photos</dd></div><div><dt>3D-printed links, base and tray</dt><dd>My own printed parts, shown in my photos</dd></div></dl><p class="fine">The motion is an illustration, not the arm's control program.</p></details></section>
-<section class="cadd" id="cad" aria-labelledby="cad-h"><h2 id="cad-h">CAD files</h2><p>STEP files of the whole arm and its single parts. Rebuilt from photographs, 31 December 2026. My own design. Servos, Raspberry Pi, servo board, battery box and screws are simple stand-in shapes.</p><p><a class="btn" href="./assets-cc4a0d145f/cad/robot_arm_CAD_31Dec2026.zip" download>Download the ZIP (1.5 MB)</a></p></section>
+<section class="cadd" id="cad" aria-labelledby="cad-h"><h2 id="cad-h">CAD files</h2><p>STEP files of the whole arm and its single parts. Rebuilt from photographs, 31 December 2026. My own design. Servos, Raspberry Pi, servo board, battery box and screws are simple stand-in shapes.</p><p><a class="btn" href="./assets-20affea706/cad/robot_arm_CAD_31Dec2026.zip" download>Download the ZIP (1.5 MB)</a></p></section>
 <section class="pj-end"><h2>3D-printed robotic arm</h2><p>My photos of the arm (November 2026) and my résumé.</p><p class="pj-a"><a href="./projects3d.html">All projects</a></p></section>
 </div>
 </main>
-<script type="module" src="./assets-cc4a0d145f/js/story.js"></script>
+<script type="module" src="./assets-20affea706/js/story.js"></script>
 <script id="fold-js">(()=>{const show=()=>{let t=null;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!t||t.closest('.pit,.pit-src'))return;let n=0;const f=t.firstElementChild;if(f&&f.matches('details.fold')&&!f.open){f.open=true;n++}for(let d=t.closest('details');d;d=d.parentElement.closest('details'))if(!d.open){d.open=true;n++}if(n)t.scrollIntoView()};
 show();addEventListener('hashchange',show);addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]');if(a&&a.hash&&a.href===location.href)setTimeout(show)})})()</script>
 </body>

@@ -11,14 +11,14 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rocket engine studies · Tri Nguyen</title>
 <meta name="description" content="Seven calculations behind my rocket engine, to turn and to change: formulas, pump, injector and flight.">
-<link rel="preload" as="font" type="font/woff2" href="./assets-cc4a0d145f/fonts/big-shoulders-display-latin.woff2" crossorigin>
-<link rel="stylesheet" href="./assets-cc4a0d145f/css/hero3d.css">
-<link rel="stylesheet" href="./assets-cc4a0d145f/css/project3d.css">
-<link rel="stylesheet" href="./assets-cc4a0d145f/css/study.css">
-<link rel="stylesheet" href="./assets-cc4a0d145f/css/v10_studies.css">
-<link rel="stylesheet" href="./assets-cc4a0d145f/css/studies_fold.css">
-<link rel="stylesheet" href="./assets-cc4a0d145f/css/rocket_studies.css">
-<script type="importmap">{"imports":{"three":"./assets-cc4a0d145f/vendor/three/build/three.module.min.js"}}</script>
+<link rel="preload" as="font" type="font/woff2" href="./assets-20affea706/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets-20affea706/css/hero3d.css">
+<link rel="stylesheet" href="./assets-20affea706/css/project3d.css">
+<link rel="stylesheet" href="./assets-20affea706/css/study.css">
+<link rel="stylesheet" href="./assets-20affea706/css/v10_studies.css">
+<link rel="stylesheet" href="./assets-20affea706/css/studies_fold.css">
+<link rel="stylesheet" href="./assets-20affea706/css/rocket_studies.css">
+<script type="importmap">{"imports":{"three":"./assets-20affea706/vendor/three/build/three.module.min.js"}}</script>
 </head>
 <body>
 <a class="skip" href="#rocket-checks">Skip to the first study</a>
@@ -41,7 +41,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs rz rz-speeds off" id="rocket-speeds" aria-labelledby="rz-speeds-h"><h3 id="rz-speeds-h">The speeds where the pump’s rotor would bend</h3><p class="vx-d">Hydrogen pump · 29 Dec 2026</p>
 <p class="vs-l">Every shaft has speeds where it swings like a skipping rope, and the pump has to stay well away from them. It runs at 59,500 rpm, or up to 65,000 rpm with less heat from the cooling jacket. Move the speed until the rotor bends.</p>
 <div class="vs-s">
-<div><div class="vs-v"><img decoding="async" src="./assets-cc4a0d145f/img/rocket/rocket_speeds_still.webp" alt="The rotor of the hydrogen pump with its pump wheels on the left and turbine discs on the right, held at three places" loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="The rotor of the hydrogen pump. It bends when the chosen speed meets one of its bending speeds. Drag or use the arrow keys to turn the view."></canvas><p class="rz-t">Bending drawn much larger than life, slowed 4,000 times</p></div>
+<div><div class="vs-v"><img decoding="async" src="./assets-20affea706/img/rocket/rocket_speeds_still.webp" alt="The rotor of the hydrogen pump with its pump wheels on the left and turbine discs on the right, held at three places" loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="The rotor of the hydrogen pump. It bends when the chosen speed meets one of its bending speeds. Drag or use the arrow keys to turn the view."></canvas><p class="rz-t">Bending drawn much larger than life, slowed 4,000 times</p></div>
 <div class="vs-u"><span role="group" aria-label="Bending shape"><button type="button" data-mode="below" aria-pressed="true">First shape</button><button type="button" data-mode="above" aria-pressed="false">Second shape</button></span><button type="button" class="btn" data-play></button><span role="group" aria-label="View"><button type="button" data-view="closer" aria-label="Closer">+</button><button type="button" data-view="further" aria-label="Further">&minus;</button><button type="button" data-view="home">Reset view</button></span></div>
 <p class="rz-k"><span><i class="w"></i>ball bearings</span><span><i class="b"></i>hydrogen film</span><span><i class="y"></i>straight line</span></p></div>
 <div class="vs-g"><p class="vs-n"><span><b data-rpm></b> rpm</span></p><svg role="img" aria-label="Bending speeds of six revisions of the rotor. All lie outside the range that must stay free."></svg>
@@ -56,7 +56,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs rz rz-steady off" id="rocket-steady" aria-labelledby="rz-steady-h"><h3 id="rz-steady-h">Does the rotor calm down after a push?</h3><p class="vx-d">Hydrogen pump · 28 Dec 2026</p>
 <p class="vs-l">Hydrogen leaks through the narrow rings around the wheels, swirls, and pushes the shaft sideways. If that push beats the damping, a small wobble grows until something touches. The line is the middle of the shaft after a push.</p>
 <div class="vs-s">
-<div><div class="vs-v"><canvas role="img" aria-label="The path of the shaft’s middle after a push, spiralling in"></canvas><img decoding="async" src="./assets-cc4a0d145f/img/rocket/rocket_steady_still.webp" alt="The path of the shaft’s middle after a push, spiralling in" loading="lazy" width="1000" height="760"><p class="rz-t">Size of the push is not to scale</p></div>
+<div><div class="vs-v"><canvas role="img" aria-label="The path of the shaft’s middle after a push, spiralling in"></canvas><img decoding="async" src="./assets-20affea706/img/rocket/rocket_steady_still.webp" alt="The path of the shaft’s middle after a push, spiralling in" loading="lazy" width="1000" height="760"><p class="rz-t">Size of the push is not to scale</p></div>
 <div class="vs-u"><span role="group" aria-label="What changes"><button type="button" data-set="ring" aria-pressed="true">Sideways force</button><button type="button" data-set="film" aria-pressed="false">Film damping</button></span><button type="button" class="btn" data-again>Push again</button></div></div>
 <div class="vs-g"><p class="vs-n"><span>decrement <b data-d></b></span><span>halves in <b data-half></b> turns</span></p><svg role="img" aria-label="How fast a disturbance dies out against the chosen value, with its limit"></svg>
 <label class="vs-i"><span></span><input type="range" data-x><span></span></label>
@@ -69,7 +69,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs rz rz-spin off" id="rocket-spin" aria-labelledby="rz-spin-h"><h3 id="rz-spin-h">Keeping the pump wheels in one piece</h3><p class="vx-d">Hydrogen pump · 30 Dec 2026</p>
 <p class="vs-l">At 65,000 rpm, a pump wheel is basically trying to pull itself apart. So I hollowed out the backs, thickened the blades and moved the drive teeth.</p>
 <div class="vs-s">
-<div><div class="vs-v"><img decoding="async" src="./assets-cc4a0d145f/img/rocket/rocket_spin_still.webp" alt="A pump impeller with a third cut away, coloured by stress. White rings mark the highest stress, in the bore." loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="A pump impeller coloured by stress, with a third cut away and white rings at the highest stress. Drag or use the arrow keys to turn the view."></canvas><p class="rz-t">White ring: highest stress</p></div>
+<div><div class="vs-v"><img decoding="async" src="./assets-20affea706/img/rocket/rocket_spin_still.webp" alt="A pump impeller with a third cut away, coloured by stress. White rings mark the highest stress, in the bore." loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="A pump impeller coloured by stress, with a third cut away and white rings at the highest stress. Drag or use the arrow keys to turn the view."></canvas><p class="rz-t">White ring: highest stress</p></div>
 <div class="vs-k"><div></div><span>0</span><span>above 600 MPa</span><em>Stress in the metal at the chosen speed</em></div>
 <div class="vs-u"><span role="group" aria-label="Shape"><button type="button" data-shape="first" aria-pressed="true">First shape</button><button type="button" data-shape="now" aria-pressed="false">Shape now</button></span><span role="group" aria-label="Impeller"><button type="button" data-part="1" aria-pressed="false">First impeller</button><button type="button" data-part="2" aria-pressed="true">Second impeller</button></span><button type="button" class="btn" data-cut>Close it</button><button type="button" class="btn" data-play></button><span role="group" aria-label="View"><button type="button" data-view="closer" aria-label="Closer">+</button><button type="button" data-view="further" aria-label="Further">&minus;</button><button type="button" data-view="home">Reset view</button></span></div></div>
 <div class="vs-g"><p class="vs-n"><span><b data-mpa></b> MPa</span><span>strength over stress <b data-m></b></span></p><svg role="img" aria-label="Highest stress against speed, first shape and shape now"></svg>
@@ -85,7 +85,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs rz rz-joint off" id="rocket-joint" aria-labelledby="rz-joint-h"><h3 id="rz-joint-h">Getting the torque into the second pump wheel</h3><p class="vx-d">Hydrogen pump · 29 Dec 2026</p>
 <p class="vs-l">The second impeller takes up to 123 N m from a shaft only 30 mm thick. So I compared six ideas.</p>
 <div class="vs-s">
-<div><div class="vs-v"><img decoding="async" src="./assets-cc4a0d145f/img/rocket/rocket_joint_still.webp" alt="The whole pump wheel seen from behind; in its hub three slots for keys, their loaded sides marked in yellow" loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="The hub of the impeller, with the sides that carry the torque in yellow. Drag or use the arrow keys to turn the view."></canvas><p class="rz-t"><span data-cap></span></p></div>
+<div><div class="vs-v"><img decoding="async" src="./assets-20affea706/img/rocket/rocket_joint_still.webp" alt="The whole pump wheel seen from behind; in its hub three slots for keys, their loaded sides marked in yellow" loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="The hub of the impeller, with the sides that carry the torque in yellow. Drag or use the arrow keys to turn the view."></canvas><p class="rz-t"><span data-cap></span></p></div>
 <div class="vs-u"><span role="group" aria-label="Joint"><button type="button" data-i2="0" aria-pressed="true">Three keys</button><button type="button" data-i2="5" aria-pressed="false">24 teeth</button></span><span role="group" aria-label="Ideas"><button type="button" data-prev>Previous idea</button><button type="button" data-next>Next idea</button></span><button type="button" class="btn" data-whole></button><span role="group" aria-label="View"><button type="button" data-view="closer" aria-label="Closer">+</button><button type="button" data-view="further" aria-label="Further">&minus;</button><button type="button" data-view="home">Reset view</button></span></div>
 <p class="rz-k"><span><i class="d y"></i>sides that carry the torque</span></p></div>
 <div class="vs-g"><svg class="rz-j" role="img" aria-label="Pressure on the flanks for six ideas against the limit"></svg><p class="vs-w" data-idea aria-live="polite"></p></div>
@@ -97,7 +97,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs rz rz-posts off" id="rocket-posts" aria-labelledby="rz-posts-h"><h3 id="rz-posts-h">60 oxygen passages were blocked</h3><p class="vx-d">Injector · 29 Dec 2026</p>
 <p class="vs-l">In my first dome, 60 of the 331 oxygen passages were blocked by its rim. So I widened it, and added a check that looks through every hole.</p>
 <div class="vs-s">
-<div><div class="vs-v"><img decoding="async" src="./assets-cc4a0d145f/img/rocket/rocket_posts_still.webp" alt="The oxygen dome cut in half above the plate with its posts; the outer ring of posts is marked because the dome’s rim blocks it" loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="The oxygen dome cut in half above the plate with its posts. Blocked posts are yellow, open ones blue. Drag or use the arrow keys to turn the view."></canvas></div>
+<div><div class="vs-v"><img decoding="async" src="./assets-20affea706/img/rocket/rocket_posts_still.webp" alt="The oxygen dome cut in half above the plate with its posts; the outer ring of posts is marked because the dome’s rim blocks it" loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="The oxygen dome cut in half above the plate with its posts. Blocked posts are yellow, open ones blue. Drag or use the arrow keys to turn the view."></canvas></div>
 <div class="vs-u"><span role="group" aria-label="Dome"><button type="button" data-r="a" aria-pressed="true">First dome</button><button type="button" data-r="b" aria-pressed="false">Dome now</button></span><span role="group" aria-label="View"><button type="button" data-view="closer" aria-label="Closer">+</button><button type="button" data-view="further" aria-label="Further">&minus;</button><button type="button" data-view="home">Reset view</button></span></div>
 <p class="rz-k"><span><i class="d b"></i>open</span><span><i class="d y"></i>blocked</span><span><i class="w"></i>edge of the hollow</span></p></div>
 <div class="vs-g"><p class="vs-n"><span><b data-open></b> open</span><span><b data-shut></b> blocked</span></p><svg role="img" aria-label="Number of open posts against the radius of the dome’s hollow"></svg>
@@ -113,7 +113,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs rz rz-thrust off" id="rocket-thrust" aria-labelledby="rz-thrust-h"><h3 id="rz-thrust-h">Same burn, less thrust (or more)</h3><p class="vx-d">Flight · 30 Dec 2026</p>
 <p class="vs-l">My engine is designed for 120 kN of thrust. The other two are one step lower and one step higher. I calculated the same burn to orbit for all three, and all three get there. The weaker one just burns longer.</p>
 <div class="vs-s">
-<div><div class="vs-v"><img decoding="async" src="./assets-cc4a0d145f/img/rocket/rocket_thrust_still.webp" alt="Three calculated paths above the curved edge of the earth, ending on the same orbit" loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="Three calculated paths above the curved edge of the earth, ending on the same orbit. Drag or use the arrow keys to turn the view."></canvas><p class="rz-t">Heights and distances to scale</p></div>
+<div><div class="vs-v"><img decoding="async" src="./assets-20affea706/img/rocket/rocket_thrust_still.webp" alt="Three calculated paths above the curved edge of the earth, ending on the same orbit" loading="lazy" width="1000" height="760"><canvas tabindex="0" role="img" aria-label="Three calculated paths above the curved edge of the earth, ending on the same orbit. Drag or use the arrow keys to turn the view."></canvas><p class="rz-t">Heights and distances to scale</p></div>
 <div class="vs-u"><button type="button" class="btn" data-play></button><span role="group" aria-label="Thrust"><button type="button" data-kn="107" aria-pressed="false">107 kN</button><button type="button" data-kn="120" aria-pressed="true">120 kN</button><button type="button" data-kn="132" aria-pressed="false">132 kN</button></span><span role="group" aria-label="View"><button type="button" data-view="closer" aria-label="Closer">+</button><button type="button" data-view="further" aria-label="Further">&minus;</button><button type="button" data-view="home">Reset view</button></span></div></div>
 <div class="vs-g"><p class="vs-n"><span><b data-h></b> km up</span><span><b data-v></b> km/s</span></p><svg role="img" aria-label="Height against time for three thrusts"></svg>
 <label class="vs-i"><span>Time</span><input type="range" data-t><span></span></label>
@@ -126,13 +126,13 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 
 <p class="vx-end"><a href="./rocket3d.html">Rocket engine</a></p>
 </main>
-<script type="module" src="./assets-cc4a0d145f/js/rocket_checks.js"></script>
-<script type="module" src="./assets-cc4a0d145f/js/rocket_speeds.js"></script>
-<script type="module" src="./assets-cc4a0d145f/js/rocket_steady.js"></script>
-<script type="module" src="./assets-cc4a0d145f/js/rocket_spin.js"></script>
-<script type="module" src="./assets-cc4a0d145f/js/rocket_joint.js"></script>
-<script type="module" src="./assets-cc4a0d145f/js/rocket_posts.js"></script>
-<script type="module" src="./assets-cc4a0d145f/js/rocket_thrust.js"></script>
-<script type="module" src="./assets-cc4a0d145f/js/fold.js"></script>
+<script type="module" src="./assets-20affea706/js/rocket_checks.js"></script>
+<script type="module" src="./assets-20affea706/js/rocket_speeds.js"></script>
+<script type="module" src="./assets-20affea706/js/rocket_steady.js"></script>
+<script type="module" src="./assets-20affea706/js/rocket_spin.js"></script>
+<script type="module" src="./assets-20affea706/js/rocket_joint.js"></script>
+<script type="module" src="./assets-20affea706/js/rocket_posts.js"></script>
+<script type="module" src="./assets-20affea706/js/rocket_thrust.js"></script>
+<script type="module" src="./assets-20affea706/js/fold.js"></script>
 </body>
 </html>
