@@ -93,5 +93,7 @@
 @media (min-width: 1240px) and (max-width: 1599px) { .lap:has(> .lap-to.back) > h2 { font-size: min(4.2vw, 68px); } }
 
 .pit-lamps i.on:nth-child(n + 10) { background: #f2b134; }
+[data-mode='slim'] .pit-g .gw::before { content: 'gap to pole lap'; display: block; }
+.pit { overflow-x: clip; }
 
 .pit .pit-st b { color: var(--ink); }

@@ -11,19 +11,19 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>V10 studies · Tri Nguyen</title>
 <meta name="description" content="Calculations on the V10 engine, to turn and to change: crank twist and main bearing load.">
-<link rel="preload" as="font" type="font/woff2" href="./assets-1de52acd92/fonts/big-shoulders-display-latin.woff2" crossorigin>
-<link rel="stylesheet" href="./assets-1de52acd92/css/hero3d.css">
-<link rel="stylesheet" href="./assets-1de52acd92/css/project3d.css">
-<link rel="stylesheet" href="./assets-1de52acd92/css/study.css">
-<link rel="stylesheet" href="./assets-1de52acd92/css/main_bearing_load.css">
-<link rel="stylesheet" href="./assets-1de52acd92/css/rod_bolt_joint.css">
-<link rel="stylesheet" href="./assets-1de52acd92/css/cam_contact.css">
-<link rel="stylesheet" href="./assets-1de52acd92/css/oil_pressure.css">
-<link rel="stylesheet" href="./assets-1de52acd92/css/coolant_flow.css">
-<link rel="stylesheet" href="./assets-1de52acd92/css/exhaust_side_force.css">
-<link rel="stylesheet" href="./assets-1de52acd92/css/v10_studies.css">
-<script type="importmap">{"imports":{"three":"./assets-1de52acd92/vendor/three/build/three.module.min.js"}}</script>
-<link rel="stylesheet" href="./assets-1de52acd92/css/fold.css">
+<link rel="preload" as="font" type="font/woff2" href="./assets-75751f2761/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets-75751f2761/css/hero3d.css">
+<link rel="stylesheet" href="./assets-75751f2761/css/project3d.css">
+<link rel="stylesheet" href="./assets-75751f2761/css/study.css">
+<link rel="stylesheet" href="./assets-75751f2761/css/main_bearing_load.css">
+<link rel="stylesheet" href="./assets-75751f2761/css/rod_bolt_joint.css">
+<link rel="stylesheet" href="./assets-75751f2761/css/cam_contact.css">
+<link rel="stylesheet" href="./assets-75751f2761/css/oil_pressure.css">
+<link rel="stylesheet" href="./assets-75751f2761/css/coolant_flow.css">
+<link rel="stylesheet" href="./assets-75751f2761/css/exhaust_side_force.css">
+<link rel="stylesheet" href="./assets-75751f2761/css/v10_studies.css">
+<script type="importmap">{"imports":{"three":"./assets-75751f2761/vendor/three/build/three.module.min.js"}}</script>
+<link rel="stylesheet" href="./assets-75751f2761/css/fold.css">
 </head>
 <body>
 <a class="skip" href="#crank-torsion">Skip to the first study</a>
@@ -34,7 +34,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs ct off" id="crank-torsion" aria-labelledby="ct-h"><h3 id="ct-h">How the crank twists</h3><p class="vx-d">Crank train · Revision 2 · 29 Dec 2026</p>
 <p class="vs-l">A crank isn’t as stiff as it looks. It can twist back and forth in two shapes, each at its own frequency. The engine’s pulses come in several rhythms, called orders. They all get faster with speed, so they meet those frequencies one after another. Move the speed until a crossing lights up.</p>
 <div class="vs-s">
-<div><div class="vs-v"><img decoding="async" src="./assets-1de52acd92/img/v10/crank_torsion_still.webp" alt="The crank twisted in its own shape: one end blue, the other orange, grey between them where it stays still" loading="lazy" width="1000" height="700"><canvas tabindex="0" role="img" aria-label="The crank twisting to and fro, coloured by the way each part turns. Drag or use the arrow keys to turn the view."></canvas></div>
+<div><div class="vs-v"><img decoding="async" src="./assets-75751f2761/img/v10/crank_torsion_still.webp" alt="The crank twisted in its own shape: one end blue, the other orange, grey between them where it stays still" loading="lazy" width="1000" height="700"><canvas tabindex="0" role="img" aria-label="The crank twisting to and fro, coloured by the way each part turns. Drag or use the arrow keys to turn the view."></canvas></div>
 <div class="vs-u"><button type="button" class="btn" data-play>Pause</button><span role="group" aria-label="Shape"><button type="button" data-mode aria-pressed="false"></button><button type="button" data-mode aria-pressed="true"></button></span><span role="group" aria-label="View"><button type="button" data-view="closer" aria-label="Closer">+</button><button type="button" data-view="further" aria-label="Further">&minus;</button><button type="button" data-view="home">Reset view</button></span></div>
 <svg class="ct-t" role="img" aria-label="Twist along the crank, from the cam drive to the clutch"></svg>
 <div class="vs-k"><div></div><span>turns one way</span><span>the other way</span></div></div>
@@ -48,7 +48,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <section class="vs mb off" id="main-bearing-load" aria-labelledby="mb-h"><h3 id="mb-h">What main bearing 3 has to carry</h3><p class="vx-d">Crank train · Revision 1 · 29 Dec 2026</p>
 <p class="vs-l">The arrow is the push of the crank on the block. It grows and swings as the crank turns, and its tip draws the line. Drag the curve to any crank angle.</p>
 <div class="vs-s">
-<div><div class="vs-v"><img decoding="async" src="./assets-1de52acd92/img/v10/main_bearing_load_still.webp" alt="A cut through the block at main bearing 3 with the crank in it, an arrow for the load and the closed line its tip draws over the cycle" loading="lazy" width="1000" height="919"><canvas role="img" aria-label="The crank turning in a cut through the block at main bearing 3, with the load as an arrow"></canvas></div>
+<div><div class="vs-v"><img decoding="async" src="./assets-75751f2761/img/v10/main_bearing_load_still.webp" alt="A cut through the block at main bearing 3 with the crank in it, an arrow for the load and the closed line its tip draws over the cycle" loading="lazy" width="1000" height="919"><canvas role="img" aria-label="The crank turning in a cut through the block at main bearing 3, with the load as an arrow"></canvas></div>
 <div class="vs-u"><button type="button" class="btn" data-play>Pause</button><button type="button" class="btn" data-top>Highest load</button><span role="group" aria-label="Engine speed"><button type="button" data-rate aria-pressed="false"></button><button type="button" data-rate aria-pressed="true"></button></span></div>
 <p class="vs-w" data-split></p></div>
 <div class="vs-g"><p class="vs-n"><span><b data-now></b> kN</span><span>crank angle <b data-ang></b></span></p><svg aria-hidden="true"></svg>
@@ -64,8 +64,8 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <p class="vx-end"><a href="./v10_3d.html#studies">All V10 studies</a> <a href="./v10_3d.html">V10 engine</a></p>
 <section class="nsrc mid" id="sources" aria-labelledby="nsrc-h"><details class="fold"><summary><h2 id="nsrc-h">Sources and method</h2> <span class="fold-h">3 entries</span></summary><dl><div><dt>Twist crossings, 4,000 to 19,250 rpm</dt><dd>My calculation from the drawn crank, typical steel values</dd></div><div><dt>Bearing loads 45.6 and 41.8 kN</dt><dd>My calculation from CAD masses and my cycle pressure</dd></div><div><dt>Gas force about 7 tonnes</dt><dd>Gotou and Yanagisawa, Honda R&amp;D Technical Review, 2009</dd></div></dl><p class="fine">Personal design study, calculated. Draft display model, 28 December 2026.</p></details></section>
 </main>
-<script type="module" src="./assets-1de52acd92/js/crank_torsion.js"></script>
-<script type="module" src="./assets-1de52acd92/js/main_bearing_load.js"></script>
+<script type="module" src="./assets-75751f2761/js/crank_torsion.js"></script>
+<script type="module" src="./assets-75751f2761/js/main_bearing_load.js"></script>
 <script id="fold-js">(()=>{const show=()=>{let t=null;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!t||t.closest('.pit,.pit-src'))return;let n=0;const f=t.firstElementChild;if(f&&f.matches('details.fold')&&!f.open){f.open=true;n++}for(let d=t.closest('details');d;d=d.parentElement.closest('details'))if(!d.open){d.open=true;n++}if(n)t.scrollIntoView()};
 show();addEventListener('hashchange',show);addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]');if(a&&a.hash&&a.href===location.href)setTimeout(show)})})()</script>
 </body>
