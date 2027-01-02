@@ -97,3 +97,16 @@
 .pit { overflow-x: clip; }
 
 .pit .pit-st b { color: var(--ink); }
+
+/* the switch in place */
+#lapbox { position: relative; }
+#lapbox:fullscreen { background: #0b0d10; overflow: hidden; }
+.lap.lap-cover { position: absolute; top: 0; left: 0; right: 0; margin: 0; padding-top: 0; border: 0; min-height: 0; z-index: 7; pointer-events: none; }
+.lap.lap-cover:has(.pit.fixed) { z-index: 70; }
+.lap-cover .pit-3d canvas { filter: brightness(.5); }
+.lap-load { position: absolute; left: 0; right: 0; top: 50%; margin: -12px 0 0; text-align: center; color: #fff; font-weight: 600; z-index: 3; }
+.pit-3d, .lap-3d { position: relative; }
+.lap-load { left: 50%; right: auto; transform: translateX(-50%); padding: 3px 12px; border-radius: 4px; background: rgb(11 13 16 / .86); white-space: nowrap; pointer-events: none; }
+.lap-3d > .lap-load { top: 8px; margin: 0; }
+.pit-tr { display: none; }
+.pit-is-full .pit-tr { display: flex; } .pit-is-full .pit-ti h3 { display: none; }
