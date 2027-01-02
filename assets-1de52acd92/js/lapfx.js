@@ -210,5 +210,5 @@ export async function build(ctx) {
     if (tier === 3) { mist.visible = false; r.setRenderTarget(T.main); r.render(airS, cam); mist.visible = true; passes++; }
     const m = last[tier]; F.alpha.value = alpha; m.blending = alpha < 1 ? THREE.CustomBlending : THREE.NoBlending; m.transparent = alpha < 1; draw(m, target); r.autoClear = was; F.wasVP.value.copy(vp); since = 0; fresh = cut = eye.cut = false; pu.tripod.value = eye.still ? 1 : 0; step3.value.set(0, 0, 0); };
   const setTier = (k) => { tier = k; streaks.geometry.instanceCount = [NL, 6500, 3500, 1200][k]; puffs.geometry.instanceCount = k < 3 ? NP : rags.length + 160; free(); };
-  return { group, frame, develop, tier: setTier, asShown, res: (v) => { if (v === scale) return; scale = v; free(); }, size: () => { free(); }, info: () => ({ passes, size: T ? [T.w, T.h] : null, streaks: streaks.geometry.instanceCount, puffs: puffs.geometry.instanceCount, rags: rags.length, lowest: +lowest.toFixed(1) }) };
+  return { group, frame, develop, get depth() { return T ? T.main.depthTexture : null; }, tier: setTier, asShown, res: (v) => { if (v === scale) return; scale = v; free(); }, size: () => { free(); }, info: () => ({ passes, size: T ? [T.w, T.h] : null, streaks: streaks.geometry.instanceCount, puffs: puffs.geometry.instanceCount, rags: rags.length, lowest: +lowest.toFixed(1) }) };
 }

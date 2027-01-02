@@ -7,7 +7,7 @@
 .lap.pitted.pitted .lap-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 22px 34px; margin: 26px 0; } .lap.pitted .lap-side > [hidden] { display: none; } .lap.pitted .lap-gg + .lap-gs { margin-top: 0; }
 
 .pit-hold { height: var(--tall, 100vh); margin: 0 calc(-1 * clamp(16px, 4vw, 48px)); scroll-margin-top: var(--top, 0px); }
-.pit { --pole: #b79cff; --target: #ffb366; --warm: #f2b134; --panel: #101318; --plotbg: #0e1217; position: relative; box-sizing: border-box; height: 100%; background: var(--ground); color: var(--ink); font-size: 13px; line-height: 1.3; font-variant-numeric: tabular-nums; -webkit-user-select: none; user-select: none; }
+.pit { --pole: #b79cff; --target: #ffb366; --warm: #b4bac1; --panel: #101318; --plotbg: #0e1217; position: relative; box-sizing: border-box; height: 100%; background: var(--ground); color: var(--ink); font-size: 13px; line-height: 1.3; font-variant-numeric: tabular-nums; -webkit-user-select: none; user-select: none; }
 .pit *, .pit-src * { box-sizing: border-box; } .pit [hidden] { display: none !important; } .pit p, .pit h3 { margin: 0; max-width: none; } .pit :is(button, a, [tabindex]):focus-visible, .pit-src:focus-visible { outline: 2px solid #7fb2ff; outline-offset: 2px; }
 .pit h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 32px; line-height: 1; } .pit .g-pole { color: var(--pole); } .pit .g-target { color: var(--target); }
 .pit .btn, .pit .seg button { font-size: 13.5px; min-height: 36px; padding: 4px 11px; white-space: nowrap; } .pit .btn[aria-pressed='true'] { background: var(--ink); color: var(--ground); font-weight: 650; } .pit .btn[data-play] { min-width: 74px; background: var(--ink); color: var(--ground); font-weight: 650; }
@@ -90,5 +90,10 @@
 /* short wall: the words behind the gap's number, as on the hilly track, so the legend stays in its box in the rain too; speed's number clear of the line above it */ [data-mode='wide'] .pit:not(.roomy) .pit-g > b { display: inline; font-size: 24px; } [data-mode='wide'] .pit:not(.roomy) .pit-g .gw, [data-mode='wide'] .pit:not(.roomy) .pit-g .gw span { display: inline; } [data-mode='wide'] .pit:not(.roomy) .pit-key p { line-height: 16px; } [data-mode='wide'] .pit:not(.roomy) .pit-g .se { margin-top: 0; } [data-mode='wide'] .pit:not(.roomy) .px.h2:has(.by) .vs b { font-size: 25px; } [data-mode='wide'] .pit:not(.roomy) .px.h2:has(.by) .vs { padding-bottom: 1px; }
 
 .pit .pit-vb { min-width: 124px; }
+@media (min-width: 1240px) and (max-width: 1599px) { .lap:has(> .lap-to.back) > h2 { font-size: min(4.2vw, 68px); } }
+
+.pit-lamps i.on:nth-child(n + 10) { background: #f2b134; }
+[data-mode='slim'] .pit-g .gw::before { content: 'gap to pole lap'; display: block; }
+.pit { overflow-x: clip; }
 
 .pit .pit-st b { color: var(--ink); }

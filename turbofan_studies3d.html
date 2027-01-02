@@ -11,15 +11,15 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Turbofan studies · Tri Nguyen</title>
 <meta name="description" content="Two calculations behind my turbofan, to turn and to change: the turbine drum and a check of the stress model.">
-<link rel="preload" as="font" type="font/woff2" href="./assets-20affea706/fonts/big-shoulders-display-latin.woff2" crossorigin>
-<link rel="stylesheet" href="./assets-20affea706/css/hero3d.css">
-<link rel="stylesheet" href="./assets-20affea706/css/project3d.css">
-<link rel="stylesheet" href="./assets-20affea706/css/study.css">
-<link rel="stylesheet" href="./assets-20affea706/css/v10_studies.css">
-<link rel="stylesheet" href="./assets-20affea706/css/studies_fold.css">
-<link rel="stylesheet" href="./assets-20affea706/css/turbofan_studies.css">
-<script type="importmap">{"imports":{"three":"./assets-20affea706/vendor/three/build/three.module.min.js"}}</script>
-<link rel="stylesheet" href="./assets-20affea706/css/fold.css">
+<link rel="preload" as="font" type="font/woff2" href="./assets-1de52acd92/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets-1de52acd92/css/hero3d.css">
+<link rel="stylesheet" href="./assets-1de52acd92/css/project3d.css">
+<link rel="stylesheet" href="./assets-1de52acd92/css/study.css">
+<link rel="stylesheet" href="./assets-1de52acd92/css/v10_studies.css">
+<link rel="stylesheet" href="./assets-1de52acd92/css/studies_fold.css">
+<link rel="stylesheet" href="./assets-1de52acd92/css/turbofan_studies.css">
+<script type="importmap">{"imports":{"three":"./assets-1de52acd92/vendor/three/build/three.module.min.js"}}</script>
+<link rel="stylesheet" href="./assets-1de52acd92/css/fold.css">
 </head>
 <body>
 <a class="skip" href="#turbofan-drum">Skip to the first study</a>
@@ -42,7 +42,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 </div>
 <div>
 <figure class="fig" id="turbofan-fig-drum"><p class="fig-t">Watch the wave race the shaft</p><p class="fig-s">Blue dot: the wave. Orange dot: the turning shaft. If they kept step, the ripple would grow.</p>
-<img decoding="async" class="turbofan-still" src="./assets-20affea706/img/turbofan/turbofan_drum_still.webp" alt="Chart: for every wall thickness the waves run at least 3.14 times as fast as the shaft" width="1000" height="441" loading="lazy"><div class="fig-ctl turbofan-only"></div><div class="turbofan-two"><div class="turbofan-side"></div><div class="plot"></div></div><p class="turbofan-read turbofan-only" aria-live="polite"></p><details class="fb"><summary>Values as a table</summary><table><caption>Wave speed over shaft speed at <span class="num">6,300 rpm</span> (at least <span class="num">1.15</span>)</caption><thead><tr><th class="l">Wall, mm</th><th>Weight, kg</th><th><span class="num">2</span> waves</th><th><span class="num">3</span></th><th><span class="num">4</span></th><th><span class="num">5</span></th><th><span class="num">6</span></th></tr></thead>
+<img decoding="async" class="turbofan-still" src="./assets-1de52acd92/img/turbofan/turbofan_drum_still.webp" alt="Chart: for every wall thickness the waves run at least 3.14 times as fast as the shaft" width="1000" height="441" loading="lazy"><div class="fig-ctl turbofan-only"></div><div class="turbofan-two"><div class="turbofan-side"></div><div class="plot"></div></div><p class="turbofan-read turbofan-only" aria-live="polite"></p><details class="fb"><summary>Values as a table</summary><table><caption>Wave speed over shaft speed at <span class="num">6,300 rpm</span> (at least <span class="num">1.15</span>)</caption><thead><tr><th class="l">Wall, mm</th><th>Weight, kg</th><th><span class="num">2</span> waves</th><th><span class="num">3</span></th><th><span class="num">4</span></th><th><span class="num">5</span></th><th><span class="num">6</span></th></tr></thead>
 <tbody><tr><td class="l">14</td><td>411</td><td>5.85</td><td>6.59</td><td>6.22</td><td>5.46</td><td>4.95</td></tr>
 <tr><td class="l">10</td><td>380</td><td>5.73</td><td>6.23</td><td>5.78</td><td>4.89</td><td>4.31</td></tr>
 <tr><td class="l">7</td><td>356</td><td>5.42</td><td>5.82</td><td>5.14</td><td>4.22</td><td>3.63</td></tr>
@@ -72,7 +72,7 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 </div>
 <div>
 <figure class="fig" id="turbofan-fig-notch"><p class="fig-t">Finer mesh, closer answer</p><p class="fig-s">How far each notch is from its known answer.</p>
-<img decoding="async" class="turbofan-still" src="./assets-20affea706/img/turbofan/turbofan_notches_still.webp" alt="Chart: two notches end within 0.1 % of the exact answer" width="1000" height="548" loading="lazy"><div class="plot"></div><div class="keys"><span data-slot="1"><i></i>Round hollow</span><span data-slot="3"><i></i>Deep groove</span></div><div class="turbofan-sk"><div><svg viewBox="0 0 120 84" aria-hidden="true"><path class="turbofan-metal" fill-rule="evenodd" d="M4 8H116V76H4ZM60 32a10 10 0 1 0 .1 0Z"/></svg>Round hollow in a large body</div><div><svg viewBox="0 0 120 84" aria-hidden="true"><path class="turbofan-metal" d="M4 8H46Q60 44 74 8H116V76H74Q60 40 46 76H4Z"/></svg>Deep groove in a bar</div></div><details class="fb"><summary>Values as a table</summary><table><caption>Peak stress over mean stress, and the difference from the known answer</caption><thead><tr><th class="l">Elements across the radius</th><th>Round hollow (<span class="num">2.045</span>)</th><th>Deep groove (<span class="num">2.068</span>)</th></tr></thead>
+<img decoding="async" class="turbofan-still" src="./assets-1de52acd92/img/turbofan/turbofan_notches_still.webp" alt="Chart: two notches end within 0.1 % of the exact answer" width="1000" height="548" loading="lazy"><div class="plot"></div><div class="keys"><span data-slot="1"><i></i>Round hollow</span><span data-slot="3"><i></i>Deep groove</span></div><div class="turbofan-sk"><div><svg viewBox="0 0 120 84" aria-hidden="true"><path class="turbofan-metal" fill-rule="evenodd" d="M4 8H116V76H4ZM60 32a10 10 0 1 0 .1 0Z"/></svg>Round hollow in a large body</div><div><svg viewBox="0 0 120 84" aria-hidden="true"><path class="turbofan-metal" d="M4 8H46Q60 44 74 8H116V76H74Q60 40 46 76H4Z"/></svg>Deep groove in a bar</div></div><details class="fb"><summary>Values as a table</summary><table><caption>Peak stress over mean stress, and the difference from the known answer</caption><thead><tr><th class="l">Elements across the radius</th><th>Round hollow (<span class="num">2.045</span>)</th><th>Deep groove (<span class="num">2.068</span>)</th></tr></thead>
 <tbody><tr><td class="l">3</td><td>2.029, -0.81 %</td><td>2.024, -2.11 %</td></tr>
 <tr><td class="l">6</td><td>2.045, -0.02 %</td><td>2.061, -0.35 %</td></tr>
 <tr><td class="l">12</td><td>2.047, +0.09 %</td><td>2.069, +0.04 %</td></tr></tbody></table></details></figure>
@@ -81,9 +81,9 @@ addEventListener('error',e=>{const t=e.target,n=t&&t.tagName;if(n==='IMG'){if(!t
 
 <p class="vx-end"><a href="./turbofan3d.html">Turbofan</a></p>
 </main>
-<script type="module" src="./assets-20affea706/js/turbofan_drum.js"></script>
-<script type="module" src="./assets-20affea706/js/turbofan_notches.js"></script>
-<script type="module" src="./assets-20affea706/js/fold.js"></script>
+<script type="module" src="./assets-1de52acd92/js/turbofan_drum.js"></script>
+<script type="module" src="./assets-1de52acd92/js/turbofan_notches.js"></script>
+<script type="module" src="./assets-1de52acd92/js/fold.js"></script>
 <script id="fold-js">(()=>{const show=()=>{let t=null;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!t||t.closest('.pit,.pit-src'))return;let n=0;const f=t.firstElementChild;if(f&&f.matches('details.fold')&&!f.open){f.open=true;n++}for(let d=t.closest('details');d;d=d.parentElement.closest('details'))if(!d.open){d.open=true;n++}if(n)t.scrollIntoView()};
 show();addEventListener('hashchange',show);addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]');if(a&&a.hash&&a.href===location.href)setTimeout(show)})})()</script>
 </body>
