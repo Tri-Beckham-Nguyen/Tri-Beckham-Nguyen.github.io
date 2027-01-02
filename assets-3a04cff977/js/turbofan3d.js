@@ -24,7 +24,7 @@ guard('fig-burner', async (fig) => {
   for (const [k, slot] of S) { line(f, c.map((p) => [p.fuel_air_ratio, p[k]]), slot); c.forEach((p) => dot(f, [p.fuel_air_ratio, p[k]], slot, 3)); }
   const fx = cp.study_fuel_air_ratio;
   f.svg.append(s('line', { class: 'ax', x1: f.X(fx), x2: f.X(fx), y1: f.m.t, y2: f.H - f.m.b, 'stroke-dasharray': '2 4' }), s('text', { class: 'lab', x: f.X(fx) + 6, y: f.m.t + 10 }, 'Rev C design point, ' + fx.toFixed(4)));
-  f.svg.append(s('circle', { class: 'ring', cx: f.X(fx), cy: f.Y(cp.T_jet_a_equal_heat_K), r: 5.5 }), s('text', { class: 'lab', x: f.X(fx) + 10, y: f.Y(cp.T_jet_a_equal_heat_K) + 16 }, `At the Jet A heating value, ${nf(cp.T_jet_a_equal_heat_K, 0)} K`));
+  f.svg.append(s('circle', { class: 'ring', cx: f.X(fx), cy: f.Y(cp.T_jet_a_equal_heat_K), r: 5.5 }), s('text', { class: 'lab', x: f.X(fx) + 10, y: f.Y(cp.T_jet_a_equal_heat_K) + 16 }, 'At the Jet A'), s('text', { class: 'lab', x: f.X(fx) + 10, y: f.Y(cp.T_jet_a_equal_heat_K) + 31 }, `heating value, ${nf(cp.T_jet_a_equal_heat_K, 0)} K`));
   reader(f, c.map((p) => { const at = Math.abs(p.fuel_air_ratio - fx) < 1e-6; return { x: p.fuel_air_ratio, head: 'Fuel-air ratio ' + p.fuel_air_ratio.toFixed(4) + (at ? ' (the Rev C design point)' : ''), marks: S.map((k) => [p.fuel_air_ratio, p[k[0]]]),
     rows: [...S.map(([k, slot, name]) => ({ slot, text: nf(p[k], 1) + ' K', sub: name })), ...(at ? [{ text: nf(cp.T_jet_a_equal_heat_K, 1) + ' K', sub: 'At the Jet A heating value (adopted)' }] : [])] }; }));
 });
